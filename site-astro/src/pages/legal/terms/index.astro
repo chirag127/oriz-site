@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Terms', href: '/legal/terms/' }];
+---
+
+<SiteLayout title="Terms of use | Oriz" description="Terms of use for Oriz, free tools and guides for India." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Terms of use</h1>
+    <p>Oriz is provided as is, without warranty. Tool results and guides are for information only and are not legal, tax or financial advice.</p>
+    <p>Check important results with an official source.</p>
+    <p>The code is MIT licensed.</p>
+  </article>
+</SiteLayout>

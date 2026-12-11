@@ -1,3 +1,12 @@
-import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-export default defineConfig({ site: 'https://oriz.in', base: '/', trailingSlash: 'always', build: { format: 'directory' }, vite: { plugins: [tailwindcss()] } });
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  site: 'https://oriz.in',
+  base: '/',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+  integrations: [react()],
+  vite: { plugins: [tailwindcss()] },
+});

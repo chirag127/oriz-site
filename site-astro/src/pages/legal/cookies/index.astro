@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Cookies', href: '/legal/cookies/' }];
+---
+
+<SiteLayout title="Cookie policy | Oriz" description="Cookie policy for Oriz, free tools and guides for India." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Cookie policy</h1>
+    <p>Oriz stores your theme choice and tool settings in your browser's local storage. These never leave your device.</p>
+    <p>If ads are shown, Google AdSense and its partners may set cookies to measure and personalize ads. You can opt out at <a class="underline" href="https://adssettings.google.com">Google Ad Settings</a>.</p>
+    <p>You can clear cookies and site data at any time in your browser settings.</p>
+  </article>
+</SiteLayout>

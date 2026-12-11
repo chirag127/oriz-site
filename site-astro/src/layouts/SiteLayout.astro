@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import type { NavItem } from '@chirag127/oriz-shell';
+import { APPS, SITE } from '../../../lib/site';
+
+export interface Props {
+  title: string;
+  description: string;
+  breadcrumbs?: readonly NavItem[];
+  noindex?: boolean;
+  showSidebar?: boolean;
+}
+
+const { title, description, breadcrumbs = [], noindex = false, showSidebar = true } = Astro.props;
+
+const headerNav: readonly NavItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Guides', href: '/blog/' },
+  { label: 'About', href: '/about/' },
+];
+
+const sidebarItems: readonly NavItem[] = [
+  { label: 'All categories', href: '/' },
+  ...APPS.map((a) => ({ label: a.name, href: a.href })),
+];
+
+const footerLinks: readonly NavItem[] = [
+  { label: 'Documents & PDF', href: '/pdf/' },
+  { label: 'Images', href: '/images/' },
+  { label: 'Money calculators', href: '/money/' },
+  { label: 'Developer tools', href: '/dev-tools/' },
+  { label: 'Guide hubs', href: '/blog/' },
+];
+
+const footerMore: readonly NavItem[] = [
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+  { label: 'Legal', href: '/legal/' },
+  { label: 'GitHub', href: SITE.repo },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  siteName={SITE.name}
+  siteUrl={SITE.url}
+  breadcrumbs={breadcrumbs}
+  noindex={noindex}
+>
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </Fragment>
+
+  <Header
+    slot="header"
+    name={SITE.name}
+    homeHref="/"
+    badge="OZ"
+    nav={headerNav}
+    navLabel="Primary"
+    allLabel="Home"
+  />
+
+  {showSidebar && <Sidebar slot="sidebar" items={sidebarItems} label="Tool categories" />}
+
+  <slot />
+
+  <Footer
+    slot="footer"
+    name={SITE.name}
+    blurb="Free, open-source browser tools and India-first guides. Your files stay on your device."
+    sectionTitle="Explore"
+    links={footerLinks}
+    more={footerMore}
+    credit="MIT open source."
+  />
+
+  <script slot="body-end" is:inline>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' });
+    }
+  </script>
+</BaseLayout>

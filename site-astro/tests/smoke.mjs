@@ -5,7 +5,7 @@ const ctx = await b.newContext(); const p = await ctx.newPage();
 let fail = 0;
 for (const w of [390, 1280]) { await p.setViewportSize({ width: w, height: 900 }); await p.goto(url, { waitUntil: 'networkidle' });
   if (!(await p.textContent('h1')).includes('Free tools')) { console.log('FAIL h1'); fail++; }
-  await p.screenshot({ path: `C:/ws/.playwright-cli/preview-home-${w}.png`, fullPage: true }); }
+  await p.screenshot({ path: `C:/ws/.playwright-cli/wave2-home-${w}.png`, fullPage: true }); }
 const axe = await new AxeBuilder({ page: p }).analyze();
 console.log('axe violations:', axe.violations.map(v => `${v.id}(${v.impact})`).join(', ') || 'none');
 fail += axe.violations.filter(v => ['serious','critical'].includes(v.impact)).length;

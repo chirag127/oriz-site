@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Privacy', href: '/legal/privacy/' }];
+---
+
+<SiteLayout title="Privacy policy | Oriz" description="Privacy policy for Oriz, free tools and guides for India." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Privacy policy</h1>
+    <p>Tools process data in your browser. We do not run a server that stores your files or inputs.</p>
+    <p>If you sign in, your settings, favorites and history are saved to your own Google Drive app folder.</p>
+    <p>This site may show ads from Google AdSense. Google and its partners may use cookies to show ads based on your visits. You can opt out at <a class="underline" href="https://adssettings.google.com">Google Ad Settings</a>.</p>
+    <p>We may use privacy-friendly analytics that count page views.</p>
+    <p>See also the <a class="underline" href="/legal/cookies/">cookie policy</a>.</p>
+  </article>
+</SiteLayout>
