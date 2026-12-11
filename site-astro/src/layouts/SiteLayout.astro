@@ -15,7 +15,7 @@ export interface Props {
   showSidebar?: boolean;
 }
 
-const { title, description, breadcrumbs = [], noindex = false, showSidebar = true } = Astro.props;
+const { title, description, breadcrumbs = [], noindex = false, showSidebar = false } = Astro.props;
 
 const headerNav: readonly NavItem[] = [
   { label: 'Home', href: '/' },
