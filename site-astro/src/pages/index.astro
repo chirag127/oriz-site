@@ -1,8 +1,9 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomeSearch from '../components/HomeSearch.tsx';
+import ToolGrid from '../components/ToolGrid.tsx';
 import { APPS, HUBS, SITE, TOP_TOOLS, hubHref } from '../../../lib/site';
-import { FileText, Image, Type, Code, IndianRupee, TrendingUp, CreditCard, GraduationCap, Palette, Gamepad2, ShieldCheck, GitBranch, BadgeCheck, UserX, ArrowRight, BookOpen, Search } from 'lucide-react';
+import { FileText, Image, Type, Code, IndianRupee, TrendingUp, CreditCard, GraduationCap, Palette, Gamepad2, ShieldCheck, Cpu, Download, Upload, Landmark, Receipt, Briefcase, Building2, Laptop, Bot, HeartPulse, Users, Home, UtensilsCrossed, Plane, Shirt, Sparkles, GitBranch, BadgeCheck, UserX, ArrowRight, BookOpen, Search } from 'lucide-react';
 
 const APP_ICONS: Record<string, any> = { documents: FileText, images: Image, text: Type, 'dev-tools': Code, money: IndianRupee, markets: TrendingUp, cards: CreditCard, learning: GraduationCap, design: Palette, play: Gamepad2 };
 const toolCount = APPS.reduce((n, a) => n + a.tools.length, 0);
@@ -11,6 +12,30 @@ const searchItems = [
   ...APPS.map((a) => ({ title: a.name, href: a.href, group: 'Category' })),
   ...HUBS.map((h) => ({ title: `${h.name} guides`, href: hubHref(h.slug), group: 'Guides' })),
 ];
+const DESC: Record<string, [string, string]> = {
+  merge: ['Combine', 'Join many PDFs into one file, in your order'], split: ['Scissors', 'Cut a PDF into parts or single pages'],
+  compress: ['Minimize2', 'Make a PDF smaller for email and portals'], 'pdf-to-images': ['Images', 'Save each page as a JPG or PNG'],
+  'images-to-pdf': ['ImagePlus', 'Turn photos and scans into one PDF'], rotate: ['RotateCw', 'Turn pages the right way up'],
+  reorder: ['ArrowUpDown', 'Drag pages into a new order'], 'delete-pages': ['Trash2', 'Remove pages you do not need'],
+  'extract-pages': ['FileOutput', 'Pull chosen pages into a new PDF'], 'extract-text': ['FileText', 'Copy all text out of a PDF'],
+  'extract-images': ['Image', 'Save every picture inside a PDF'], encrypt: ['Lock', 'Add a password to a PDF'],
+  decrypt: ['LockOpen', 'Remove a password you know'], invoice: ['ReceiptIndianRupee', 'GST invoice with CGST, SGST and IGST'],
+  resume: ['FileUser', 'ATS-friendly resume, saved on your device'],
+};
+const slugOf = (href: string) => href.split('/').filter(Boolean).pop() ?? '';
+const gridTools = APPS.flatMap((a) => a.tools.map((t) => { const d = DESC[slugOf(t.href)] ?? ['FileText', a.summary]; return { title: t.title, href: t.href, desc: d[1], icon: d[0], tag: t.href.startsWith('/pdf/') ? 'PDF' : 'Office' }; }));
+const live = APPS.filter((a) => a.tools.length);
+const planned = APPS.filter((a) => !a.tools.length);
+const HUB_ICONS: Record<string, any> = { invest: TrendingUp, tax: Receipt, banking: Landmark, careers: Briefcase, business: Building2, tech: Laptop, ai: Bot, gov: ShieldCheck, learn: GraduationCap, health: HeartPulse, family: Users, home: Home, food: UtensilsCrossed, travel: Plane, style: Shirt, leisure: Sparkles };
+const faq = [
+  ['Are the tools really free?', 'Yes. Every tool is free with no sign-up, no watermark and no daily limit.'],
+  ['Are my files uploaded?', 'No. PDF and image tools run in your browser. Your files never reach our servers.'],
+  ['Do the tools work offline?', 'Yes. After the first visit the site is cached, so most tools work without internet.'],
+  ['How are guides checked?', 'Money, tax, health and government guides cite official sources such as the Income Tax Department and RBI.'],
+  ['Is the code open source?', 'Yes. The whole site is MIT licensed on GitHub.'],
+];
+const faqLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const popular = ['Merge PDF', 'Compress PDF', 'Images to PDF', 'Invoice generator'].map((t) => gridTools.find((g) => g.title === t)!).filter(Boolean);
 const toolDesc = (href: string) => APPS.find((a) => a.tools.some((t) => t.href === href))?.name ?? '';
 const eyebrow = 'text-xs font-semibold uppercase tracking-wider text-primary';
 const card = 'group flex h-full gap-4 rounded-xl border bg-card p-5 text-card-foreground transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -26,58 +51,40 @@ const trust = [
     <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">Free tools and guides for India</h1>
     <p class="mx-auto max-w-2xl text-lg text-muted-foreground text-balance">PDF, image, money and developer tools that run in your browser. Your files never leave your device.</p>
     <HomeSearch client:load items={searchItems} />
-    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-      {trust.map(([Icon, label]) => <li class="inline-flex items-center gap-2"><Icon className="size-4 text-primary" aria-hidden="true" />{label}</li>)}
+    <p class="flex flex-wrap items-center justify-center gap-2 text-sm"><span class="text-muted-foreground">Popular:</span>{popular.map((t) => <a href={t.href} class="inline-flex h-9 items-center rounded-full border bg-background px-3 font-medium hover:border-primary/40 hover:bg-muted">{t.title}</a>)}</p>
+    <ul class="flex flex-wrap justify-center gap-2 text-sm">
+      {trust.map(([Icon, label]) => <li class="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-medium"><Icon className="size-4 text-primary" aria-hidden="true" />{label}</li>)}
     </ul>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="/tools/" class="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 font-medium text-primary-foreground hover:bg-primary/90">Browse all tools <ArrowRight className="size-4" aria-hidden="true" /></a>
-      <a href="/blog/" class="inline-flex h-11 items-center gap-2 rounded-md border bg-background px-5 font-medium hover:bg-muted"><BookOpen className="size-4" aria-hidden="true" />Read the guides</a>
+      <a href="/tools/" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary sm:w-auto px-5 font-medium text-primary-foreground hover:bg-primary/90">Browse all tools <ArrowRight className="size-4" aria-hidden="true" /></a>
+      <a href="/blog/" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border bg-background sm:w-auto px-5 font-medium hover:bg-muted"><BookOpen className="size-4" aria-hidden="true" />Read the guides</a>
     </div>
-    <p class="text-sm text-muted-foreground"><strong class="text-foreground">{toolCount}</strong> live tools · <strong class="text-foreground">{APPS.length}</strong> tool categories · <strong class="text-foreground">{HUBS.length}</strong> guide hubs · <strong class="text-foreground">0</strong> uploads</p>
   </section>
 
-  <section aria-labelledby="featured" class="py-12">
+  <section aria-labelledby="tools" class="py-12">
     <div class="mb-6 flex items-end justify-between gap-4">
-      <div><p class={eyebrow}>Popular</p><h2 id="featured" class="text-2xl font-semibold tracking-tight md:text-3xl">Featured tools</h2></div>
+      <div><p class={eyebrow}>{toolCount} live tools</p><h2 id="tools" class="text-2xl font-semibold tracking-tight md:text-3xl">All tools</h2></div>
       <a href="/tools/" class="text-sm font-medium text-primary hover:underline">View all →</a>
     </div>
-    <ul class="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-      {TOP_TOOLS.map((t) => {
-        const Icon = t.href.startsWith('/pdf/') ? FileText : t.href === '/invoice/' ? IndianRupee : GraduationCap;
-        return (
-          <li class="min-w-[75%] snap-start sm:min-w-0">
-            <a href={t.href} class={card}>
-              <span class={tile}><Icon className="size-5" aria-hidden="true" /></span>
-              <span class="min-w-0 flex-1">
-                <span class="flex items-center justify-between font-medium">{t.title}<ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" /></span>
-                <span class="mt-1 block text-sm text-muted-foreground">{toolDesc(t.href)} · Runs in your browser</span>
-              </span>
-            </a>
-          </li>
-        );
-      })}
+    <ToolGrid client:load tools={gridTools} />
+  </section>
+
+  <section aria-labelledby="planned" class="-mx-4 bg-muted/40 px-4 py-10 sm:-mx-6 sm:rounded-2xl sm:px-6">
+    <div class="mb-4"><p class={eyebrow}>Roadmap</p><h2 id="planned" class="text-xl font-semibold tracking-tight md:text-2xl">Coming soon ({planned.length} categories)</h2></div>
+    <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      {planned.map((a) => { const Icon = APP_ICONS[a.id] ?? Search; return (
+        <li><a href={a.href} title={a.summary} class="flex h-12 items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium hover:border-primary/40"><Icon className="size-4 text-primary" aria-hidden="true" />{a.name}</a></li>
+      ); })}
     </ul>
   </section>
 
-  <section aria-labelledby="cats" class="-mx-4 bg-muted/40 px-4 py-12 sm:-mx-6 sm:rounded-2xl sm:px-6">
-    <div class="mb-6"><p class={eyebrow}>Tools</p><h2 id="cats" class="text-2xl font-semibold tracking-tight md:text-3xl">Tool categories</h2></div>
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {APPS.map((a) => {
-        const Icon = APP_ICONS[a.id] ?? Search;
-        return (
-          <li>
-            <a href={a.href} class={card}>
-              <span class={tile}><Icon className="size-5" aria-hidden="true" /></span>
-              <span class="min-w-0 flex-1">
-                <span class="flex items-center justify-between gap-2 font-medium">{a.name}
-                  <span class="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">{a.tools.length ? `${a.tools.length} tools` : 'Coming soon'}</span></span>
-                <span class="mt-1 block text-sm text-muted-foreground">{a.summary}</span>
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+  <section aria-labelledby="how" class="py-12">
+    <div class="mb-6"><p class={eyebrow}>Private by design</p><h2 id="how" class="text-2xl font-semibold tracking-tight md:text-3xl">How it works</h2></div>
+    <ol class="grid gap-3 sm:grid-cols-3">
+      {([[Upload, '1. Pick a file', 'Choose a PDF or photo from your phone or computer.'], [Cpu, '2. Processed on your device', 'Your browser does the work. Nothing is uploaded.'], [Download, '3. Download', 'Save the result. Close the tab and it is gone.']] as const).map(([Icon, t, d]) => (
+        <li class="rounded-xl border bg-card p-5"><span class={tile}><Icon className="size-5" aria-hidden="true" /></span><h3 class="mt-3 text-base font-semibold">{t}</h3><p class="mt-1 text-sm leading-6 text-muted-foreground">{d}</p></li>
+      ))}
+    </ol>
   </section>
 
   <section aria-labelledby="hubs" class="py-12">
@@ -87,11 +94,11 @@ const trust = [
     </div>
     <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
       {HUBS.map((h, i) => (
-        <li class={i >= 8 ? 'hub-extra' : ''}>
-          <a href={hubHref(h.slug)} class="group block h-full rounded-xl border bg-card p-4 transition hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <span class="flex items-center gap-2 font-medium"><BookOpen className="size-4 text-primary" aria-hidden="true" />{h.name === 'Learning' ? 'Learning guides' : h.name}</span>
+        <li class={i >= 4 ? 'hub-extra' : ''}>
+          <a href={hubHref(h.slug)} class="group flex h-full flex-col rounded-xl border bg-card p-4 transition hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span class="flex items-center gap-2 font-medium">{(() => { const I = HUB_ICONS[h.slug] ?? BookOpen; return <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary"><I className="size-4" aria-hidden="true" /></span>; })()}{h.name === 'Learning' ? 'Learning guides' : h.name}</span>
             <span class="mt-1 line-clamp-2 block text-sm text-muted-foreground">{h.summary}</span>
-            {h.ymyl && <span class="mt-2 inline-block text-xs font-medium text-primary">Sources checked</span>}
+            <span class="mt-auto pt-3 text-xs font-medium">{h.ymyl ? <span class="inline-flex items-center gap-1 text-primary"><BadgeCheck className="size-3.5" aria-hidden="true" />Sources checked</span> : <span class="text-muted-foreground">Read guides →</span>}</span>
           </a>
         </li>
       ))}
@@ -101,17 +108,16 @@ const trust = [
     </details>
   </section>
 
-  <section aria-labelledby="about" class="grid gap-6 rounded-2xl border bg-card p-6 sm:grid-cols-[2fr_3fr] sm:p-8">
-    <div class="space-y-2">
+  <section aria-labelledby="faq" class="grid gap-6 rounded-2xl border bg-card p-6 sm:p-8 lg:grid-cols-[2fr_3fr]">
+    <div class="space-y-3">
       <p class={eyebrow}>About</p>
-      <h2 id="about" class="text-2xl font-semibold tracking-tight">Built for privacy</h2>
-      <p class="text-muted-foreground">Built by {SITE.owner}. MIT licensed on <a class="underline hover:text-foreground" href={SITE.repo}>GitHub</a>. <a class="underline hover:text-foreground" href="/about/">More about the project</a>.</p>
+      <h2 id="faq" class="text-2xl font-semibold tracking-tight">Questions</h2>
+      <p class="text-muted-foreground">Built by {SITE.owner}. Files uploaded to our servers: <strong class="text-foreground">0</strong>. MIT licensed on <a class="underline hover:text-foreground" href={SITE.repo}>GitHub</a>. <a class="underline hover:text-foreground" href="/about/">More about the project</a>.</p>
     </div>
-    <dl class="grid grid-cols-3 gap-4 text-center">
-      <div><dt class="text-sm text-muted-foreground">Live tools</dt><dd class="text-3xl font-bold">{toolCount}</dd></div>
-      <div><dt class="text-sm text-muted-foreground">Guide hubs</dt><dd class="text-3xl font-bold">{HUBS.length}</dd></div>
-      <div><dt class="text-sm text-muted-foreground">Uploads</dt><dd class="text-3xl font-bold">0</dd></div>
-    </dl>
+    <div class="divide-y">
+      {faq.map(([q, a]) => <details class="group py-3"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium">{q}<span class="text-primary transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="pt-1 text-sm leading-6 text-muted-foreground">{a}</p></details>)}
+    </div>
+    <script type="application/ld+json" set:html={faqLd} />
   </section>
 </SiteLayout>
 
