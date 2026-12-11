@@ -30,10 +30,7 @@ const sidebarItems: readonly NavItem[] = [
 ];
 
 const footerLinks: readonly NavItem[] = [
-  { label: 'Documents & PDF', href: '/pdf/' },
-  { label: 'Images', href: '/images/' },
-  { label: 'Money calculators', href: '/money/' },
-  { label: 'Developer tools', href: '/dev-tools/' },
+  ...APPS.map((a) => ({ label: a.name, href: a.href })),
   { label: 'Guide hubs', href: '/blog/' },
 ];
 

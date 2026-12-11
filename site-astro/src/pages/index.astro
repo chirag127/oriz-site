@@ -1,67 +1,124 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import HomeSearch from '../components/HomeSearch.tsx';
 import { APPS, HUBS, SITE, TOP_TOOLS, hubHref } from '../../../lib/site';
+import { FileText, Image, Type, Code, IndianRupee, TrendingUp, CreditCard, GraduationCap, Palette, Gamepad2, ShieldCheck, GitBranch, BadgeCheck, UserX, ArrowRight, BookOpen, Search } from 'lucide-react';
+
+const APP_ICONS: Record<string, any> = { documents: FileText, images: Image, text: Type, 'dev-tools': Code, money: IndianRupee, markets: TrendingUp, cards: CreditCard, learning: GraduationCap, design: Palette, play: Gamepad2 };
+const toolCount = APPS.reduce((n, a) => n + a.tools.length, 0);
+const searchItems = [
+  ...APPS.flatMap((a) => a.tools.map((t) => ({ title: t.title, href: t.href, group: a.name }))),
+  ...APPS.map((a) => ({ title: a.name, href: a.href, group: 'Category' })),
+  ...HUBS.map((h) => ({ title: `${h.name} guides`, href: hubHref(h.slug), group: 'Guides' })),
+];
+const toolDesc = (href: string) => APPS.find((a) => a.tools.some((t) => t.href === href))?.name ?? '';
+const eyebrow = 'text-xs font-semibold uppercase tracking-wider text-primary';
+const card = 'group flex h-full gap-4 rounded-xl border bg-card p-5 text-card-foreground transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+const tile = 'flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary';
+const trust = [
+  [ShieldCheck, 'Files never leave your device'], [UserX, 'No sign-up'], [GitBranch, 'Open source (MIT)'], [BadgeCheck, 'Sources cited'],
+] as const;
 ---
 
 <SiteLayout title={`${SITE.name}: free tools and guides for India`} description={SITE.description}>
-  <section class="space-y-4 border-b pb-10 pt-6 text-center">
-    <p class="text-sm font-medium text-muted-foreground">Free. Open source. No sign-up.</p>
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Free tools and guides for India</h1>
-    <p class="mx-auto max-w-2xl text-lg text-muted-foreground">{SITE.tagline}</p>
+  <section class="relative -mx-4 space-y-6 overflow-visible px-4 pb-12 pt-10 text-center sm:-mx-6 sm:px-6 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--primary)_10%,transparent),transparent_70%)]">
+    <p class={eyebrow}>Free. Open source. Made for India.</p>
+    <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">Free tools and guides for India</h1>
+    <p class="mx-auto max-w-2xl text-lg text-muted-foreground text-balance">PDF, image, money and developer tools that run in your browser. Your files never leave your device.</p>
+    <HomeSearch client:load items={searchItems} />
+    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+      {trust.map(([Icon, label]) => <li class="inline-flex items-center gap-2"><Icon className="size-4 text-primary" aria-hidden="true" />{label}</li>)}
+    </ul>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="/pdf/" class="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">Try PDF tools</a>
-      <a href="/blog/" class="inline-flex h-9 items-center rounded-md border bg-background px-4 text-sm font-medium hover:bg-muted">Read the guides</a>
+      <a href="/tools/" class="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 font-medium text-primary-foreground hover:bg-primary/90">Browse all tools <ArrowRight className="size-4" aria-hidden="true" /></a>
+      <a href="/blog/" class="inline-flex h-11 items-center gap-2 rounded-md border bg-background px-5 font-medium hover:bg-muted"><BookOpen className="size-4" aria-hidden="true" />Read the guides</a>
     </div>
+    <p class="text-sm text-muted-foreground"><strong class="text-foreground">{toolCount}</strong> live tools · <strong class="text-foreground">{APPS.length}</strong> tool categories · <strong class="text-foreground">{HUBS.length}</strong> guide hubs · <strong class="text-foreground">0</strong> uploads</p>
   </section>
 
-  <section aria-labelledby="cats" class="py-8">
-    <h2 id="cats" class="mb-4 text-2xl font-semibold tracking-tight">Tool categories</h2>
+  <section aria-labelledby="featured" class="py-12">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div><p class={eyebrow}>Popular</p><h2 id="featured" class="text-2xl font-semibold tracking-tight md:text-3xl">Featured tools</h2></div>
+      <a href="/tools/" class="text-sm font-medium text-primary hover:underline">View all →</a>
+    </div>
+    <ul class="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+      {TOP_TOOLS.map((t) => {
+        const Icon = t.href.startsWith('/pdf/') ? FileText : t.href === '/invoice/' ? IndianRupee : GraduationCap;
+        return (
+          <li class="min-w-[75%] snap-start sm:min-w-0">
+            <a href={t.href} class={card}>
+              <span class={tile}><Icon className="size-5" aria-hidden="true" /></span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center justify-between font-medium">{t.title}<ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" /></span>
+                <span class="mt-1 block text-sm text-muted-foreground">{toolDesc(t.href)} · Runs in your browser</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section aria-labelledby="cats" class="-mx-4 bg-muted/40 px-4 py-12 sm:-mx-6 sm:rounded-2xl sm:px-6">
+    <div class="mb-6"><p class={eyebrow}>Tools</p><h2 id="cats" class="text-2xl font-semibold tracking-tight md:text-3xl">Tool categories</h2></div>
     <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {APPS.map((a) => (
-        <li>
-          <a href={a.href} class="block h-full rounded-xl border bg-card p-5 text-card-foreground transition-colors hover:bg-muted">
-            <span class="font-medium">{a.name}</span>
-            <span class="mt-1 block text-sm text-muted-foreground">{a.summary}</span>
+      {APPS.map((a) => {
+        const Icon = APP_ICONS[a.id] ?? Search;
+        return (
+          <li>
+            <a href={a.href} class={card}>
+              <span class={tile}><Icon className="size-5" aria-hidden="true" /></span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center justify-between gap-2 font-medium">{a.name}
+                  <span class="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">{a.tools.length ? `${a.tools.length} tools` : 'Coming soon'}</span></span>
+                <span class="mt-1 block text-sm text-muted-foreground">{a.summary}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section aria-labelledby="hubs" class="py-12">
+    <div class="mb-6 flex items-end justify-between gap-4">
+      <div><p class={eyebrow}>Guides</p><h2 id="hubs" class="text-2xl font-semibold tracking-tight md:text-3xl">Guide hubs</h2></div>
+      <a href="/blog/" class="text-sm font-medium text-primary hover:underline">View all →</a>
+    </div>
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      {HUBS.map((h, i) => (
+        <li class={i >= 8 ? 'hub-extra' : ''}>
+          <a href={hubHref(h.slug)} class="group block h-full rounded-xl border bg-card p-4 transition hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span class="flex items-center gap-2 font-medium"><BookOpen className="size-4 text-primary" aria-hidden="true" />{h.name === 'Learning' ? 'Learning guides' : h.name}</span>
+            <span class="mt-1 line-clamp-2 block text-sm text-muted-foreground">{h.summary}</span>
+            {h.ymyl && <span class="mt-2 inline-block text-xs font-medium text-primary">Sources checked</span>}
           </a>
         </li>
       ))}
     </ul>
+    <details class="hubs-more mt-4 text-center sm:hidden">
+      <summary class="inline-flex h-11 cursor-pointer list-none items-center rounded-md border px-5 text-sm font-medium hover:bg-muted">Show all {HUBS.length} hubs</summary>
+    </details>
   </section>
 
-  <section aria-labelledby="featured" class="border-t py-8">
-    <h2 id="featured" class="mb-4 text-2xl font-semibold tracking-tight">Featured tools</h2>
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {TOP_TOOLS.map((t) => (
-        <li>
-          <a href={t.href} class="flex h-full items-center rounded-xl border bg-card p-5 text-sm font-medium transition-colors hover:bg-muted">{t.title}</a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section aria-labelledby="hubs" class="border-t py-8">
-    <h2 id="hubs" class="mb-4 text-2xl font-semibold tracking-tight">Guide hubs</h2>
-    <ul class="grid gap-3 sm:grid-cols-2">
-      {HUBS.map((h) => (
-        <li>
-          <a href={hubHref(h.slug)} class="block h-full rounded-xl border bg-card p-5 transition-colors hover:bg-muted">
-            <span class="font-medium">{h.name}</span>
-            <span class="mt-1 block text-sm text-muted-foreground">{h.summary}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section aria-labelledby="about" class="space-y-3 border-t py-8">
-    <h2 id="about" class="text-2xl font-semibold tracking-tight">About Oriz</h2>
-    <p class="max-w-3xl text-muted-foreground">
-      Oriz is a free, open-source set of tools for everyday work in India. The tools run in your browser, so your files
-      stay on your device. The guides cite primary sources and show when they were last checked.
-    </p>
-    <p class="max-w-3xl text-muted-foreground">
-      Built by {SITE.owner}. The code is MIT licensed on <a class="underline hover:text-foreground" href={SITE.repo}>GitHub</a>.
-      Read more <a class="underline hover:text-foreground" href="/about/">about the project</a>.
-    </p>
+  <section aria-labelledby="about" class="grid gap-6 rounded-2xl border bg-card p-6 sm:grid-cols-[2fr_3fr] sm:p-8">
+    <div class="space-y-2">
+      <p class={eyebrow}>About</p>
+      <h2 id="about" class="text-2xl font-semibold tracking-tight">Built for privacy</h2>
+      <p class="text-muted-foreground">Built by {SITE.owner}. MIT licensed on <a class="underline hover:text-foreground" href={SITE.repo}>GitHub</a>. <a class="underline hover:text-foreground" href="/about/">More about the project</a>.</p>
+    </div>
+    <dl class="grid grid-cols-3 gap-4 text-center">
+      <div><dt class="text-sm text-muted-foreground">Live tools</dt><dd class="text-3xl font-bold">{toolCount}</dd></div>
+      <div><dt class="text-sm text-muted-foreground">Guide hubs</dt><dd class="text-3xl font-bold">{HUBS.length}</dd></div>
+      <div><dt class="text-sm text-muted-foreground">Uploads</dt><dd class="text-3xl font-bold">0</dd></div>
+    </dl>
   </section>
 </SiteLayout>
+
+<style is:global>
+  @media (max-width: 639px) {
+    .hub-extra { display: none; }
+    section:has(.hubs-more[open]) .hub-extra { display: block; }
+    .hubs-more[open] { display: none; }
+  }
+</style>
