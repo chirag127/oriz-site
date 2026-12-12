@@ -1,0 +1,57 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { CATEGORY_HUBS, readMinutes } from '../../../lib/hubs';
+import type { Guide, Hub } from '../../../lib/hubs';
+
+export function getStaticPaths() {
+  return CATEGORY_HUBS.filter((h) => h.guide).map((hub) => ({
+    params: { cat: hub.id, slug: hub.guide!.slug },
+    props: { hub, guide: hub.guide! },
+  }));
+}
+
+const { hub, guide } = Astro.props as { hub: Hub; guide: Guide };
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: hub.name, href: `/${hub.id}/` },
+  { label: guide.title, href: `/${hub.id}/${guide.slug}/` },
+];
+---
+
+<SiteLayout title={`${guide.title} | Oriz`} description={guide.description} breadcrumbs={crumbs} showSidebar>
+  <article class="w-full px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center gap-2">
+      <Badge variant="secondary">{hub.name}</Badge>
+      <Badge variant="outline">{readMinutes(guide)} min read</Badge>
+      <span class="text-xs text-muted-foreground">Updated {guide.updated}</span>
+    </div>
+    <h1 class="mt-3 max-w-prose text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
+    <p class="mt-4 max-w-prose text-lg leading-relaxed">{guide.intro}</p>
+
+    {guide.sections.map((s) => (
+      <section class="mt-8">
+        <h2 class="max-w-prose text-2xl font-semibold">{s.heading}</h2>
+        {(s.body ?? []).map((p) => <p class="mt-3 max-w-prose text-lg leading-relaxed">{p}</p>)}
+        {s.list && <ul class="mt-3 max-w-prose list-disc space-y-2 pl-6 text-lg leading-relaxed">{s.list.map((i) => <li>{i}</li>)}</ul>}
+      </section>
+    ))}
+
+    <section class="mt-10 max-w-prose rounded-xl border bg-muted/40 p-4" aria-labelledby="check">
+      <h2 id="check" class="text-xl font-semibold">Checklist</h2>
+      <ul class="mt-3 space-y-2">
+        {guide.checklist.map((c) => <li class="flex gap-2"><span aria-hidden="true">&#9744;</span><span>{c}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="mt-8 max-w-prose" aria-labelledby="src">
+      <h2 id="src" class="text-xl font-semibold">Official sources</h2>
+      <ul class="mt-3 list-disc space-y-1 pl-6">
+        {guide.sources.map((s) => <li><a class="underline" href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a></li>)}
+      </ul>
+      <p class="mt-4 text-sm text-muted-foreground">This guide is general information, not professional advice. Rules and fees change, so confirm them on the official page before you act.</p>
+    </section>
+
+    <p class="mt-8"><a class="underline" href={`/${hub.id}/`}>Back to {hub.name}</a></p>
+  </article>
+</SiteLayout>

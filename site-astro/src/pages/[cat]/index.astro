@@ -1,0 +1,56 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { Card, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { CATEGORY_HUBS, readMinutes } from '../../lib/hubs';
+import type { Hub } from '../../lib/hubs';
+
+export function getStaticPaths() {
+  return CATEGORY_HUBS.map((hub) => ({ params: { cat: hub.id }, props: { hub } }));
+}
+
+const { hub } = Astro.props as { hub: Hub };
+const crumbs = [{ label: 'Home', href: '/' }, { label: hub.name, href: `/${hub.id}/` }];
+---
+
+<SiteLayout title={`${hub.name} | Oriz`} description={`${hub.blurb}. ${hub.intro}`} breadcrumbs={crumbs} showSidebar>
+  <div class="w-full px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center gap-3">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{hub.name}</h1>
+      {hub.guide ? <Badge>1 guide</Badge> : <Badge variant="secondary" className="text-muted-foreground">Coming soon</Badge>}
+    </div>
+    <p class="mt-3 max-w-prose text-lg text-muted-foreground">{hub.intro}</p>
+
+    {hub.guide ? (
+      <section aria-labelledby="first" class="mt-8">
+        <h2 id="first" class="mb-4 text-2xl font-semibold">Start here</h2>
+        <a href={`/${hub.id}/${hub.guide.slug}/`} class="block rounded-xl focus-visible:outline-2">
+          <Card className="transition-colors hover:bg-muted/50">
+            <CardHeader>
+              <div class="flex flex-wrap items-center gap-2">
+                <Badge variant="secondary">{readMinutes(hub.guide)} min read</Badge>
+                <span class="text-xs text-muted-foreground">Updated {hub.guide.updated}</span>
+              </div>
+              <CardTitle className="mt-2 text-xl">{hub.guide.title}</CardTitle>
+              <CardDescription>{hub.guide.description}</CardDescription>
+            </CardHeader>
+          </Card>
+        </a>
+      </section>
+    ) : (
+      <section aria-labelledby="hold" class="mt-8">
+        <h2 id="hold" class="mb-4 text-2xl font-semibold">Why this is not live yet</h2>
+        <Card><CardHeader><CardDescription class="text-base">{hub.holdReason}</CardDescription></CardHeader></Card>
+      </section>
+    )}
+
+    <section aria-labelledby="planned" class="mt-10">
+      <h2 id="planned" class="mb-4 text-2xl font-semibold">Planned</h2>
+      <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {hub.planned.map((p) => (
+          <li><Card className="py-4"><CardHeader className="px-4"><div class="flex items-center justify-between gap-2"><CardTitle className="text-base">{p}</CardTitle><Badge variant="secondary" className="text-muted-foreground">Coming soon</Badge></div></CardHeader></Card></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>
