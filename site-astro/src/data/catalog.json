@@ -1,0 +1,25 @@
+{
+  "_note": "SEED values. Hand-entered 2026-12-12 from lib/site.ts. Replace only from a GitHub Actions job.",
+  "seed": true,
+  "updated": "2026-12-12",
+  "categories": [
+    { "id": "read", "name": "Read", "blurb": "Guides and long reads", "count": 16, "href": "/blog/" },
+    { "id": "watch", "name": "Watch", "blurb": "Videos and explainers", "count": 0 },
+    { "id": "play", "name": "Play", "blurb": "Small browser games", "count": 0 },
+    { "id": "learn", "name": "Learn", "blurb": "Courses and study aids", "count": 0 },
+    { "id": "tools", "name": "Tools", "blurb": "PDF, image and text tools", "count": 15, "href": "/tools/" },
+    { "id": "apps", "name": "Apps", "blurb": "Full apps by Oriz", "count": 10, "href": "/tools/" },
+    { "id": "find", "name": "Find", "blurb": "Search and directories", "count": 0 },
+    { "id": "shop", "name": "Shop", "blurb": "Compare before you buy", "count": 0 },
+    { "id": "social", "name": "Social", "blurb": "Community and sharing", "count": 0 },
+    { "id": "money", "name": "Money", "blurb": "Calculators and money guides", "count": 0 },
+    { "id": "health", "name": "Health", "blurb": "Health guides with sources", "count": 0 },
+    { "id": "work", "name": "Work", "blurb": "Jobs and careers", "count": 0 },
+    { "id": "civic", "name": "Civic", "blurb": "Government services", "count": 0 },
+    { "id": "causes", "name": "Causes", "blurb": "Ways to help", "count": 0 },
+    { "id": "travel", "name": "Travel", "blurb": "Trips and planning", "count": 0 },
+    { "id": "home", "name": "Home", "blurb": "House and family", "count": 0 },
+    { "id": "tech", "name": "Tech", "blurb": "Developer tools", "count": 0 },
+    { "id": "personal", "name": "Personal", "blurb": "Notes and your data", "count": 0 }
+  ]
+}
