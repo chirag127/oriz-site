@@ -8,3 +8,51 @@
 [submodule "kit"]
 	path = kit
 	url = https://github.com/chirag127/oriz-kit.git
+[submodule "read"]
+	path = read
+	url = https://github.com/chirag127/oriz-read.git
+[submodule "watch"]
+	path = watch
+	url = https://github.com/chirag127/oriz-watch.git
+[submodule "play"]
+	path = play
+	url = https://github.com/chirag127/oriz-play.git
+[submodule "learn"]
+	path = learn
+	url = https://github.com/chirag127/oriz-learn.git
+[submodule "tools"]
+	path = tools
+	url = https://github.com/chirag127/oriz-tools.git
+[submodule "find"]
+	path = find
+	url = https://github.com/chirag127/oriz-find.git
+[submodule "shop"]
+	path = shop
+	url = https://github.com/chirag127/oriz-shop.git
+[submodule "social"]
+	path = social
+	url = https://github.com/chirag127/oriz-social.git
+[submodule "money"]
+	path = money
+	url = https://github.com/chirag127/oriz-money.git
+[submodule "health"]
+	path = health
+	url = https://github.com/chirag127/oriz-health.git
+[submodule "work"]
+	path = work
+	url = https://github.com/chirag127/oriz-work.git
+[submodule "civic"]
+	path = civic
+	url = https://github.com/chirag127/oriz-civic.git
+[submodule "causes"]
+	path = causes
+	url = https://github.com/chirag127/oriz-causes.git
+[submodule "travel"]
+	path = travel
+	url = https://github.com/chirag127/oriz-travel.git
+[submodule "tech"]
+	path = tech
+	url = https://github.com/chirag127/oriz-tech.git
+[submodule "personal"]
+	path = personal
+	url = https://github.com/chirag127/oriz-personal.git
