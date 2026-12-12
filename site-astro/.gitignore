@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.playwright-cli/
