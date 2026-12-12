@@ -11,9 +11,7 @@ const hasClerk = Boolean(import.meta.env.PUBLIC_CLERK_PUBLISHABLE_KEY)
 export default function SignInPanel() {
   if (!hasClerk) {
     return (
-      <p style={{ color: 'var(--ivory-faint)', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
-        Sign-in unavailable — auth not configured.
-      </p>
+      <p className="text-sm text-muted-foreground">Sign-in unavailable: auth not configured.</p>
     )
   }
   return (

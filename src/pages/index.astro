@@ -1,95 +1,50 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro'
 import StatusGrid from '~/components/StatusGrid.astro'
+import StatusSidebar from '~/components/StatusSidebar.astro'
 import Watchlist from '~/components/Watchlist.tsx'
 import { TARGETS } from '~/data/targets'
 
 const totalCount = TARGETS.length
 const apiBase = import.meta.env.PUBLIC_STATUS_API_BASE ?? 'https://status-api.oriz.in'
 const channels = TARGETS.map((t) => ({ slug: t.slug, name: t.name, url: t.url }))
-// duplicate the bus run so the marquee loops seamlessly at -50%
-const busItems = [...channels, ...channels]
+const toc = [
+  { id: 'hero', label: 'Overview' },
+  { id: 'master', label: 'Apex' },
+  { id: 'app', label: 'Applications' },
+  { id: 'api', label: 'Interfaces' },
+  { id: 'watchlist', label: 'Watchlist' },
+]
 ---
 <BaseLayout>
-  <main class="shell">
-    <section class="annunciator" data-state="unknown" id="hero" aria-live="polite">
-      <div class="annunciator__grid">
-        <div class="annunciator__read">
-          <p class="eyebrow"><span class="lamp"></span><span id="hero-eyebrow">Acquiring signal</span></p>
-          <h1 class="headline" id="hero-title">Reading the board</h1>
-          <div class="readout">
-            <span><b id="hero-up">—</b> of {totalCount} channels nominal</span>
-            <span>probe <b id="hero-ts">—</b> IST</span>
-            <span>sweep every 5 min</span>
-          </div>
+  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+    <StatusSidebar toc={toc} />
+    <article class="status-main min-w-0 flex-1">
+      <section class="hero" data-state="unknown" id="hero" aria-live="polite">
+        <p class="eyebrow"><span class="lamp"></span><span id="hero-eyebrow">Checking status</span></p>
+        <h1 class="headline" id="hero-title">Reading the board</h1>
+        <div class="readout">
+          <span><b id="hero-up">—</b> of {totalCount} channels up</span>
+          <span>probe <b id="hero-ts">—</b> IST</span>
+          <span>sweep every 5 min</span>
         </div>
-        <div class="scope" aria-hidden="true">
-          <div class="scope__graticule"></div>
-          <svg class="scope__trace" viewBox="0 0 400 220" preserveAspectRatio="none">
-            <polyline id="scope-line" fill="none" stroke="var(--phosphor)" stroke-width="1.5"
-              points="0,150 30,120 60,160 90,60 120,150 150,110 180,170 210,90 240,140 270,70 300,150 330,120 360,165 400,110"
-              opacity="0.85" />
-          </svg>
-          <div class="scope__sweep"></div>
-          <span class="scope__label">live sweep · 60s poll</span>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <div class="bus" aria-hidden="true">
-      <span class="bus__tag">signal bus</span>
-      <div class="bus__track">
-        <div class="bus__run">
-          {busItems.map((c) => (
-            <span><b>◆</b> {c.name}</span>
-          ))}
-        </div>
-      </div>
-    </div>
-
-    <div class="rack">
-      <aside class="legend">
-        <h2>Signal key</h2>
-        <div class="legend__row"><span class="lamp lamp--up"></span> nominal</div>
-        <div class="legend__row"><span class="lamp lamp--degraded"></span> degraded</div>
-        <div class="legend__row"><span class="lamp lamp--down"></span> down</div>
-        <div class="legend__row"><span class="lamp lamp--unknown"></span> acquiring</div>
-      </aside>
       <StatusGrid />
-    </div>
 
-    <Watchlist client:load channels={channels} apiBase={apiBase} />
-
-    <footer class="foot">
-      <div>
-        <strong>oriz / status</strong> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/chirag127/oriz-status">source</a>
+      <div id="watchlist" class="scroll-mt-4">
+        <Watchlist client:load channels={channels} apiBase={apiBase} />
       </div>
-      <div>Probes every 5 min · cached 60 s · all times IST</div>
-    </footer>
-  </main>
+    </article>
+  </div>
 
   <script is:inline define:vars={{ apiBase }}>
     const fmtMs = (ms) => (ms == null ? '—' : ms < 1000 ? ms + 'ms' : (ms / 1000).toFixed(2) + 's')
-    const pad = (n) => String(n).padStart(2, '0')
     const fmtTs = (ts) => {
       if (!ts) return '--:--'
       const d = new Date(ts)
       return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')
     }
-
-    // rolling latency buffer per slug → sparkline
-    const history = {}
-    const spark = (slug, ms) => {
-      const buf = (history[slug] ||= [])
-      buf.push(ms == null ? 0 : ms)
-      if (buf.length > 12) buf.shift()
-      const max = Math.max(200, ...buf)
-      const step = 60 / Math.max(1, buf.length - 1)
-      return buf
-        .map((v, i) => (i * step).toFixed(1) + ',' + (16 - (v / max) * 14).toFixed(1))
-        .join(' ')
-    }
-
 
     async function refresh() {
       try {
@@ -114,15 +69,15 @@ const busItems = [...channels, ...channels]
         const hero = document.getElementById('hero')
         const eyebrow = document.getElementById('hero-eyebrow')
         const title = document.getElementById('hero-title')
-        if (down === 0) { hero.dataset.state = 'up'; eyebrow.textContent = 'All channels nominal'; title.textContent = 'Signal clean' }
-        else if (down < total / 4) { hero.dataset.state = 'degraded'; eyebrow.textContent = 'Partial signal loss'; title.textContent = 'Degraded' }
-        else { hero.dataset.state = 'down'; eyebrow.textContent = 'Signal fault'; title.textContent = 'Fault on the board' }
+        if (down === 0) { hero.dataset.state = 'up'; eyebrow.textContent = 'All channels up'; title.textContent = 'All systems operational' }
+        else if (down < total / 4) { hero.dataset.state = 'degraded'; eyebrow.textContent = 'Partial outage'; title.textContent = 'Degraded' }
+        else { hero.dataset.state = 'down'; eyebrow.textContent = 'Major outage'; title.textContent = 'Major outage' }
         document.getElementById('hero-up').textContent = up
         document.getElementById('hero-ts').textContent = fmtTs(data.at)
       } catch (e) {
-        console.warn('signal fetch failed', e)
-        document.getElementById('hero-title').textContent = 'Signal lost'
-        document.getElementById('hero-eyebrow').textContent = 'Unable to acquire signal'
+        console.warn('status fetch failed', e)
+        document.getElementById('hero-title').textContent = 'Status unavailable'
+        document.getElementById('hero-eyebrow').textContent = 'Unable to reach the status API'
         document.getElementById('hero').dataset.state = 'unknown'
       }
     }

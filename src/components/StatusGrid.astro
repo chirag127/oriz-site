@@ -1,8 +1,8 @@
 ---
 /*
- * Status rack — SSR placeholder tiles (status:'unknown'), then client JS
- * swaps lamps/latency once /api/status resolves. Progressive enhancement:
- * JS-off users + crawlers still see every channel.
+ * Status board: SSR placeholder tiles (status:'unknown'), then client JS
+ * swaps lamps/latency once /api/status resolves. JS-off users and crawlers
+ * still see every channel.
  */
 import { TARGETS } from '~/data/targets'
 
@@ -20,7 +20,7 @@ const labels: Record<string, string> = {
 ---
 <div class="racks">
   {Object.entries(groups).map(([cat, items]) => items.length > 0 && (
-    <section>
+    <section id={cat}>
       <h2 class="section-title">{labels[cat]}<span class="count">{items.length} ch</span></h2>
       <div class="grid" data-group={cat}>
         {items.map((t) => (
