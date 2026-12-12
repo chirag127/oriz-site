@@ -1,0 +1,24 @@
+---
+import { buttonVariants, cn } from '@chirag127/oriz-shell'
+interface Props {
+  toc: { id: string; label: string }[]
+}
+const { toc } = Astro.props
+---
+<aside aria-label="Status navigation" class="mb-6 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start rounded-xl border bg-card p-4">
+  <nav aria-label="On this page" class="mb-5">
+    <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
+    <ul class="grid gap-1">
+      {toc.map((t) => (<li><a href={`#${t.id}`} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}>{t.label}</a></li>))}
+    </ul>
+  </nav>
+  <div>
+    <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">Signal key</p>
+    <ul class="grid gap-1 px-2 text-sm">
+      <li class="flex items-center gap-2"><span class="lamp lamp--up"></span> nominal</li>
+      <li class="flex items-center gap-2"><span class="lamp lamp--degraded"></span> degraded</li>
+      <li class="flex items-center gap-2"><span class="lamp lamp--down"></span> down</li>
+      <li class="flex items-center gap-2"><span class="lamp lamp--unknown"></span> acquiring</li>
+    </ul>
+  </div>
+</aside>
