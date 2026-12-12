@@ -1,4 +1,5 @@
 ---
+import { buttonVariants, cn } from '@chirag127/oriz-shell'
 interface Props {
   toc: { id: string; label: string }[]
 }
@@ -8,7 +9,7 @@ const { toc } = Astro.props
   <nav aria-label="On this page" class="mb-5">
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
     <ul class="grid gap-1">
-      {toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}
+      {toc.map((t) => (<li><a href={`#${t.id}`} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}>{t.label}</a></li>))}
     </ul>
   </nav>
   <div>

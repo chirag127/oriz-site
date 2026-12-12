@@ -6,6 +6,7 @@
  */
 import { useEffect, useState, useCallback } from 'react'
 import { SignedIn, SignedOut, SignInButton, useUser } from '@clerk/clerk-react'
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell'
 import ClerkProvider from './auth/ClerkProvider'
 import { loadWatchlist, saveWatchlist, firestoreReady, parseLiveStatus, type Live } from '~/lib/watchlist'
 
@@ -61,13 +62,14 @@ function Panel({ channels, apiBase }: { channels: Channel[]; apiBase: string }) 
   const pinned = channels.filter((c) => picked.includes(c.slug))
 
   return (
-    <div className="watch">
-      <div className="watch__head">
-        <h2>Your watchlist</h2>
-        <span className="watch__note">
+    <Card className="mt-8">
+      <CardHeader className="flex items-center justify-between gap-4">
+        <CardTitle className="text-xl font-semibold">Your watchlist</CardTitle>
+        <Badge variant="outline">
           {firestoreReady() ? 'synced to your account' : 'sign-in enabled once Firestore key is set'}
-        </span>
-      </div>
+        </Badge>
+      </CardHeader>
+      <CardContent>
       {!isLoaded ? (
         <p className="watch__empty">Loading account…</p>
       ) : pinned.length === 0 ? (
@@ -91,11 +93,12 @@ function Panel({ channels, apiBase }: { channels: Channel[]; apiBase: string }) 
 
       <div className="watch__list" style={{ marginTop: pinned.length ? 20 : 14 }}>
         {channels.map((c) => (
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             key={c.slug}
-            className="watch__pill"
-            data-on={picked.includes(c.slug)}
+            className="justify-start aria-pressed:border-primary"
             aria-pressed={picked.includes(c.slug)}
             onClick={() => toggle(c.slug)}
           >
@@ -105,10 +108,11 @@ function Panel({ channels, apiBase }: { channels: Channel[]; apiBase: string }) 
               aria-hidden
             />
             {c.name}
-          </button>
+          </Button>
         ))}
       </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -117,17 +121,19 @@ export default function Watchlist({ channels, apiBase }: { channels: Channel[]; 
   return (
     <ClerkProvider>
       <SignedOut>
-        <div className="watch">
-          <div className="watch__head">
-            <h2>Your watchlist</h2>
+        <Card className="mt-8">
+          <CardHeader className="flex items-center justify-between gap-4">
+            <CardTitle className="text-xl font-semibold">Your watchlist</CardTitle>
             <SignInButton mode="modal">
-              <button className="auth-btn" type="button">Sign in</button>
+              <Button type="button" size="sm">Sign in</Button>
             </SignInButton>
-          </div>
-          <p className="watch__empty">
-            The board is fully public. Sign in only to pin the channels you watch — synced across devices, keyed to your oriz account.
-          </p>
-        </div>
+          </CardHeader>
+          <CardContent>
+            <p className="watch__empty">
+              The board is fully public. Sign in only to pin the channels you watch — synced across devices, keyed to your oriz account.
+            </p>
+          </CardContent>
+        </Card>
       </SignedOut>
       <SignedIn>
         <Panel channels={channels} apiBase={apiBase} />
