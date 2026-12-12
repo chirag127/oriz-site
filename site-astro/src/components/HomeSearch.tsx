@@ -17,8 +17,7 @@ export default function HomeSearch({ items }: { items: SearchItem[] }) {
   return (
     <Command className="mx-auto w-full max-w-2xl rounded-xl border shadow-sm" aria-label="Search Oriz">
       <CommandInput ref={ref} value={q} onValueChange={setQ} placeholder="Search tools, calculators and guides (press /)" className="h-12 text-base" />
-      {q.trim() && (
-        <CommandList>
+      <CommandList hidden={!q.trim()}>
           <CommandEmpty>Nothing matches.</CommandEmpty>
           {groups.map((g) => (
             <CommandGroup key={g} heading={g}>
@@ -29,8 +28,7 @@ export default function HomeSearch({ items }: { items: SearchItem[] }) {
               ))}
             </CommandGroup>
           ))}
-        </CommandList>
-      )}
+      </CommandList>
     </Command>
   );
 }

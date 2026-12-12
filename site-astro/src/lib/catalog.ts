@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { APPS } from '../../../lib/site';
-import { FEATURED_POSTS } from '../../../lib/posts';
+import { HUB_STATS, TOTAL_PUBLISHED_POSTS } from '../../../lib/posts';
 
 const root = resolve(process.cwd(), '../..');
 const read = (p: string) => {
@@ -15,8 +15,8 @@ const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
 export const financeCalcs = count(read('oriz-finance/src/lib/catalogue.ts'), /live:\s*true/g);
 export const pdfTools = count(read('oriz-pdf/src/lib/tools.ts'), /href:\s*'\/pdf\/[^']+\/'/g);
 const moneyHubs = new Set(['invest', 'tax', 'banking']);
-const moneyGuides = FEATURED_POSTS.filter((p) => moneyHubs.has(p.hub)).length;
-const guides = FEATURED_POSTS.length;
+const moneyGuides = [...moneyHubs].reduce((n, h) => n + (HUB_STATS[h]?.count ?? 0), 0);
+const guides = TOTAL_PUBLISHED_POSTS;
 
 export interface Category { id: string; name: string; blurb: string; count: number; href?: string }
 
