@@ -1,65 +1,78 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import catalog from '../data/catalog.json';
+import HomeSearch from '../components/HomeSearch.tsx';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Progress } from '@chirag127/oriz-shell/ui/progress';
+import { BookOpen, PlayCircle, Gamepad2, GraduationCap, Wrench, AppWindow, Search, ShoppingBag, Users, IndianRupee, HeartPulse, Briefcase, Landmark, HandHeart, Plane, House, Code, UserRound, ShieldCheck, WifiOff, BadgeCheck, Lock } from 'lucide-react';
+import { CATEGORIES } from '../lib/catalog';
 import { APPS, HUBS, SITE, hubHref, postHref } from '../../../lib/site';
 import { FEATURED_POSTS } from '../../../lib/posts';
 
-const cats = catalog.categories;
+const icons = { read: BookOpen, watch: PlayCircle, play: Gamepad2, learn: GraduationCap, tools: Wrench, apps: AppWindow, find: Search, shop: ShoppingBag, social: Users, money: IndianRupee, health: HeartPulse, work: Briefcase, civic: Landmark, causes: HandHeart, travel: Plane, home: House, tech: Code, personal: UserRound } as const;
 const popular = APPS.flatMap((a) => a.tools.map((t) => ({ ...t, group: a.name }))).slice(0, 8);
-const paths = HUBS.slice(0, 6);
-const notes = FEATURED_POSTS.slice(0, 6);
-const toc = [
-  { id: 'cats', label: 'Categories' },
-  { id: 'popular', label: 'Popular tools' },
-  { id: 'paths', label: 'Guide paths' },
-  { id: 'notes', label: 'Latest notes' },
+const perHub = (s: string) => FEATURED_POSTS.filter((p) => p.hub === s).length;
+const maxHub = Math.max(1, ...HUBS.map((h) => perHub(h.slug)));
+const paths = HUBS.map((h) => ({ ...h, n: perHub(h.slug) })).sort((a, b) => b.n - a.n).slice(0, 6);
+const notes = [...FEATURED_POSTS].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 6);
+const searchItems = [
+  ...CATEGORIES.filter((c) => c.count > 0).map((c) => ({ title: c.name, href: c.href ?? '/', group: 'Categories' })),
+  ...APPS.flatMap((a) => a.tools.map((t) => ({ title: t.title, href: t.href, group: a.name }))),
+  ...HUBS.map((h) => ({ title: h.name, href: hubHref(h.slug), group: 'Guides' })),
 ];
-const grid = 'mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]';
+const trust = [
+  { icon: Lock, text: 'Files stay on your device' },
+  { icon: BadgeCheck, text: 'Free, no sign-up' },
+  { icon: ShieldCheck, text: 'Facts cite official sources' },
+  { icon: WifiOff, text: 'Works offline' },
+];
+const grid = 'grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))]';
 ---
 <SiteLayout title={`${SITE.name}: free tools and guides`} description={SITE.description}>
-  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
-    <aside aria-label="On this page" class="mb-4 lg:w-56 lg:shrink-0 lg:self-start lg:rounded-xl lg:border lg:bg-card lg:p-4">
-      <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
-      <ul class="flex flex-wrap gap-1 lg:grid">{toc.map((t) => <li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>)}</ul>
-    </aside>
-    <article class="min-w-0 flex-1">
-      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Oriz: free tools and guides</h1>
-      <p class="mt-2 text-lg text-muted-foreground">Everything runs in your browser. No sign-up.</p>
-      <label for="home-filter" class="sr-only">Search Oriz</label>
-      <input id="home-filter" type="search" placeholder="Search categories, tools and guides" class="mt-6 h-11 w-full rounded-md border bg-background px-3" />
-      <p id="home-empty" hidden class="mt-4 text-muted-foreground">Nothing matches.</p>
+  <div class="w-full px-4 py-8 sm:px-6 lg:px-8">
+    <section class="py-8 text-center">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Oriz: free tools and guides</h1>
+      <p class="mx-auto mt-3 max-w-2xl text-lg text-muted-foreground">Everything runs in your browser. No sign-up.</p>
+      <div class="mt-8"><HomeSearch client:idle items={searchItems} /></div>
+    </section>
 
-      <h2 id="cats" class="mt-8 scroll-mt-4 text-xl font-semibold">Categories</h2>
-      {catalog.seed && <p class="text-xs text-muted-foreground">Counts are seed values from {catalog.updated}.</p>}
-      <ul class={`f ${grid}`}>
-        {cats.map((c) => c.count > 0 ? (
-          <li data-q={`${c.name} ${c.blurb}`.toLowerCase()}><a href={c.href ?? '/'} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
-            <p class="text-sm text-muted-foreground">{c.count} live</p><h3 class="mt-1 text-lg font-semibold">{c.name}</h3><p class="mt-1 text-sm text-muted-foreground">{c.blurb}</p></a></li>
-        ) : (
-          <li data-q={`${c.name} ${c.blurb}`.toLowerCase()}><a href={`/signup/?c=${c.id}`} class="block h-full rounded-lg border bg-muted/40 p-4 hover:border-primary">
-            <p class="text-sm text-muted-foreground">Coming soon</p><h3 class="mt-1 text-lg font-semibold">{c.name}</h3><p class="mt-1 text-sm text-muted-foreground">{c.blurb}</p></a></li>
-        ))}
+    <section aria-labelledby="cats" class="mt-6">
+      <h2 id="cats" class="mb-4 text-2xl font-semibold">Categories</h2>
+      <ul class={grid}>
+        {CATEGORIES.map((c) => { const Icon = icons[c.id as keyof typeof icons]; const live = c.count > 0; return (
+          <li><a href={live ? c.href : `/signup/?c=${c.id}`} class="block h-full rounded-xl focus-visible:outline-2">
+            <Card className={`h-full transition-colors hover:bg-muted/50 ${live ? '' : 'opacity-80'}`}>
+              <CardHeader>
+                <div class="flex items-center justify-between">
+                  <span class="grid size-10 place-items-center rounded-lg bg-muted"><Icon className="size-5" aria-hidden="true" /></span>
+                  {live ? <Badge>{c.count} live</Badge> : <Badge variant="secondary" className="text-muted-foreground">Coming soon</Badge>}
+                </div>
+                <CardTitle className="mt-2 text-lg">{c.name}</CardTitle>
+                <CardDescription>{c.blurb}</CardDescription>
+              </CardHeader>
+            </Card></a></li>); })}
       </ul>
+    </section>
 
-      <h2 id="popular" class="mt-10 scroll-mt-4 text-xl font-semibold">Popular tools</h2>
-      <ul class={`f ${grid}`}>{popular.map((t) => <li data-q={`${t.title} ${t.group}`.toLowerCase()}><a href={t.href} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted"><p class="text-sm text-muted-foreground">{t.group}</p><h3 class="mt-1 font-semibold">{t.title}</h3></a></li>)}</ul>
+    <section aria-labelledby="popular" class="mt-12">
+      <h2 id="popular" class="mb-4 text-2xl font-semibold">Popular tools</h2>
+      <ul class={grid}>{popular.map((t) => <li><a href={t.href} class="block h-full"><Card className="h-full hover:bg-muted/50"><CardHeader><CardDescription>{t.group}</CardDescription><CardTitle>{t.title}</CardTitle></CardHeader></Card></a></li>)}</ul>
+    </section>
 
-      <h2 id="paths" class="mt-10 scroll-mt-4 text-xl font-semibold">Guide paths</h2>
-      <ul class={`f ${grid}`}>{paths.map((h) => <li data-q={`${h.name} ${h.summary}`.toLowerCase()}><a href={hubHref(h.slug)} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted"><h3 class="font-semibold">{h.name}</h3><p class="mt-1 line-clamp-2 text-sm text-muted-foreground">{h.summary}</p></a></li>)}</ul>
+    <section aria-labelledby="paths" class="mt-12">
+      <h2 id="paths" class="mb-4 text-2xl font-semibold">Guide paths</h2>
+      <ul class={grid}>{paths.map((h) => <li><a href={hubHref(h.slug)} class="block h-full"><Card className="h-full hover:bg-muted/50"><CardHeader><CardTitle>{h.name}</CardTitle><CardDescription className="line-clamp-2">{h.summary}</CardDescription></CardHeader><CardContent><Progress value={Math.round((h.n / maxHub) * 100)} aria-label={`${h.name}: ${h.n} guides`} /><p class="mt-2 text-xs text-muted-foreground">{h.n} guides</p></CardContent></Card></a></li>)}</ul>
+    </section>
 
-      <h2 id="notes" class="mt-10 scroll-mt-4 text-xl font-semibold">Latest notes</h2>
-      <ul class={`f ${grid}`}>{notes.map((p) => <li data-q={p.title.toLowerCase()}><a href={postHref(p.hub, p.slug)} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted"><p class="text-sm text-muted-foreground">{p.hub}</p><h3 class="mt-1 font-semibold">{p.title}</h3></a></li>)}</ul>
-    </article>
+    <section aria-labelledby="notes" class="mt-12">
+      <h2 id="notes" class="mb-4 text-2xl font-semibold">Latest notes</h2>
+      <ul class={grid}>{notes.map((p) => <li><a href={postHref(p.hub, p.slug)} class="block h-full"><Card className="h-full hover:bg-muted/50"><CardHeader><div><Badge variant="outline">{p.hub}</Badge></div><CardTitle className="mt-1 line-clamp-2">{p.title}</CardTitle><CardDescription>Updated {p.updated}</CardDescription></CardHeader></Card></a></li>)}</ul>
+    </section>
+
+    <section aria-label="Why Oriz" class="mt-12">
+      <Card><CardContent className="grid gap-4 py-2 sm:grid-cols-2 lg:grid-cols-4">
+        {trust.map((t) => <div class="flex items-center gap-3"><t.icon className="size-5 text-primary" aria-hidden="true" /><span class="text-sm font-medium">{t.text}</span></div>)}
+      </CardContent></Card>
+    </section>
   </div>
 </SiteLayout>
-<script>
-  const input = document.getElementById('home-filter') as HTMLInputElement;
-  const items = [...document.querySelectorAll<HTMLElement>('ul.f li')];
-  const empty = document.getElementById('home-empty') as HTMLElement;
-  input.addEventListener('input', () => {
-    const w = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let n = 0;
-    for (const li of items) { const ok = w.every((x) => (li.dataset.q ?? '').includes(x)); li.hidden = !ok; if (ok) n++; }
-    empty.hidden = n > 0;
-  });
-</script>

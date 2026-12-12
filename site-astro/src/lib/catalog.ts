@@ -1,0 +1,45 @@
+// Build-time catalog. Counts come from the real sibling repos, not hand-entered values.
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { APPS } from '../../../lib/site';
+import { FEATURED_POSTS } from '../../../lib/posts';
+
+const root = resolve(process.cwd(), '../..');
+const read = (p: string) => {
+  const f = resolve(root, p);
+  if (!existsSync(f)) throw new Error(`catalog: missing ${f}`);
+  return readFileSync(f, 'utf8');
+};
+const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
+
+export const financeCalcs = count(read('oriz-finance/src/lib/catalogue.ts'), /live:\s*true/g);
+export const pdfTools = count(read('oriz-pdf/src/lib/tools.ts'), /href:\s*'\/pdf\/[^']+\/'/g);
+const moneyHubs = new Set(['invest', 'tax', 'banking']);
+const moneyGuides = FEATURED_POSTS.filter((p) => moneyHubs.has(p.hub)).length;
+const guides = FEATURED_POSTS.length;
+
+export interface Category { id: string; name: string; blurb: string; count: number; href?: string }
+
+const raw: Category[] = [
+  { id: 'read', name: 'Read', blurb: 'Guides and long reads', count: guides, href: '/blog/' },
+  { id: 'watch', name: 'Watch', blurb: 'Videos and explainers', count: 0 },
+  { id: 'play', name: 'Play', blurb: 'Small browser games', count: 0 },
+  { id: 'learn', name: 'Learn', blurb: 'Courses and study aids', count: 0 },
+  { id: 'tools', name: 'Tools', blurb: 'PDF, image and text tools', count: pdfTools, href: '/pdf/' },
+  { id: 'apps', name: 'Apps', blurb: 'Full apps by Oriz', count: APPS.length, href: '/tools/' },
+  { id: 'find', name: 'Find', blurb: 'Search and directories', count: 0 },
+  { id: 'shop', name: 'Shop', blurb: 'Compare before you buy', count: 0 },
+  { id: 'social', name: 'Social', blurb: 'Community and sharing', count: 0 },
+  { id: 'money', name: 'Money', blurb: 'Calculators and money guides', count: financeCalcs + moneyGuides, href: '/money/' },
+  { id: 'health', name: 'Health', blurb: 'Health guides with sources', count: 0 },
+  { id: 'work', name: 'Work', blurb: 'Jobs and careers', count: 0 },
+  { id: 'civic', name: 'Civic', blurb: 'Government services', count: 0 },
+  { id: 'causes', name: 'Causes', blurb: 'Ways to help', count: 0 },
+  { id: 'travel', name: 'Travel', blurb: 'Trips and planning', count: 0 },
+  { id: 'home', name: 'Home', blurb: 'House and family', count: 0 },
+  { id: 'tech', name: 'Tech', blurb: 'Developer tools', count: 0 },
+  { id: 'personal', name: 'Personal', blurb: 'Notes and your data', count: 0 },
+];
+
+export const CATEGORIES = [...raw.filter((c) => c.count > 0), ...raw.filter((c) => c.count === 0)];
+export const MONEY = { calculators: financeCalcs, guides: moneyGuides };
