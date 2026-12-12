@@ -36,7 +36,7 @@ const grid = 'mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(
           <li data-q={`${c.name} ${c.blurb}`.toLowerCase()}><a href={c.href ?? '/'} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
             <p class="text-sm text-muted-foreground">{c.count} live</p><h3 class="mt-1 text-lg font-semibold">{c.name}</h3><p class="mt-1 text-sm text-muted-foreground">{c.blurb}</p></a></li>
         ) : (
-          <li data-q={`${c.name} ${c.blurb}`.toLowerCase()}><a href={`/signup/?c=${c.id}`} class="block h-full rounded-lg border bg-muted/40 p-4 opacity-75 hover:opacity-100">
+          <li data-q={`${c.name} ${c.blurb}`.toLowerCase()}><a href={`/signup/?c=${c.id}`} class="block h-full rounded-lg border bg-muted/40 p-4 hover:border-primary">
             <p class="text-sm text-muted-foreground">Coming soon</p><h3 class="mt-1 text-lg font-semibold">{c.name}</h3><p class="mt-1 text-sm text-muted-foreground">{c.blurb}</p></a></li>
         ))}
       </ul>
