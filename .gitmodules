@@ -56,3 +56,9 @@
 [submodule "personal"]
 	path = personal
 	url = https://github.com/chirag127/oriz-personal.git
+[submodule "home"]
+	path = home
+	url = https://github.com/chirag127/oriz-home-living.git
+[submodule "chat"]
+	path = chat
+	url = https://github.com/chirag127/oriz-chat.git
