@@ -1,14 +1,19 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }];
+const pages = [
+  ['about', 'About'], ['contact', 'Contact'], ['privacy', 'Privacy policy'], ['terms', 'Terms of use'],
+  ['disclaimer', 'Disclaimer'], ['affiliate', 'Affiliate disclosure'], ['cookies', 'Cookie policy'],
+  ['editorial', 'Editorial policy'], ['grievance', 'Grievance officer'],
+];
 ---
 
-<SiteLayout title="Legal | Oriz" description="Privacy, terms and cookie policies for all Oriz sites." breadcrumbs={crumbs}>
-  <h1 class="text-3xl font-bold tracking-tight">Legal</h1>
-  <p class="mt-3 text-muted-foreground">These policies cover oriz.in and every Oriz tool and guide site.</p>
-  <ul class="mt-6 grid gap-3 sm:grid-cols-3">
-    <li><a class="block rounded-xl border bg-card p-4 font-medium hover:bg-muted" href="/legal/privacy/">Privacy policy</a></li>
-    <li><a class="block rounded-xl border bg-card p-4 font-medium hover:bg-muted" href="/legal/terms/">Terms of use</a></li>
-    <li><a class="block rounded-xl border bg-card p-4 font-medium hover:bg-muted" href="/legal/cookies/">Cookie policy</a></li>
+<SiteLayout title="Legal | Oriz" description="About, contact, privacy, terms and other policies for all Oriz sites." breadcrumbs={crumbs}>
+  <h1 class="text-3xl font-bold tracking-tight">Legal and trust</h1>
+  <p class="mt-3 text-muted-foreground">These pages cover oriz.in and every Oriz tool and guide site.</p>
+  <ul class="mt-6 grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))">
+    {pages.map(([slug, label]) => (
+      <li><a class="block rounded-xl border bg-card p-4 font-medium hover:bg-muted" href={`/legal/${slug}/`}>{label}</a></li>
+    ))}
   </ul>
 </SiteLayout>

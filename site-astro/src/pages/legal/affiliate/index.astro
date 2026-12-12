@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Affiliate disclosure', href: '/legal/affiliate/' }];
+---
+
+<SiteLayout title="Affiliate disclosure | Oriz" description="How Oriz uses affiliate links." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Affiliate disclosure</h1>
+    <p>Some links on Oriz may be affiliate links. If you buy through one, we may earn a small fee at no extra cost to you.</p>
+    <p>Affiliate links are marked. They do not change our tool results or what we write in guides.</p>
+  </article>
+</SiteLayout>

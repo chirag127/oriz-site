@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Editorial policy', href: '/legal/editorial/' }];
+---
+
+<SiteLayout title="Editorial policy | Oriz" description="How Oriz writes and checks its guides and tools." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Editorial policy</h1>
+    <p>Guides are written in plain English and cite official sources such as government sites and regulator circulars.</p>
+    <p>Each page shows when it was last updated. Live figures come from scheduled data jobs; seed values are marked.</p>
+    <p>Ads and affiliate deals never decide what we write. Found an error? Use the <a class="underline" href="/legal/contact/">contact page</a> and we will fix it.</p>
+  </article>
+</SiteLayout>

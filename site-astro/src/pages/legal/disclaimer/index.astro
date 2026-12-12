@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Disclaimer', href: '/legal/disclaimer/' }];
+---
+
+<SiteLayout title="Disclaimer | Oriz" description="Disclaimer for Oriz tools and guides." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Disclaimer</h1>
+    <p>Oriz tools and guides are for general information only. They are not financial, tax, legal or medical advice.</p>
+    <p>Rates, rules and figures change. Some values are seed values and are marked as such. Check important numbers with the official source before you act.</p>
+    <p>We are not liable for any loss from using this site. Talk to a qualified professional for advice on your situation.</p>
+  </article>
+</SiteLayout>

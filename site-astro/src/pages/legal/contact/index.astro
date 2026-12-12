@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Contact', href: '/legal/contact/' }];
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<SiteLayout title="Contact | Oriz" description="Contact Oriz by form or email." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Contact</h1>
+    <p>Send a question, correction or bug report with this form. For complaints, see the <a class="underline" href="/legal/grievance/">grievance page</a>.</p>
+    {key ? (
+      <form action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
+        <input type="hidden" name="access_key" value={key} />
+        <input type="hidden" name="subject" value="Oriz contact form" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+        <label class="block"><span class="font-medium">Name</span><input required name="name" autocomplete="name" class="mt-1 w-full rounded-lg border bg-background p-2" /></label>
+        <label class="block"><span class="font-medium">Email</span><input required type="email" name="email" autocomplete="email" class="mt-1 w-full rounded-lg border bg-background p-2" /></label>
+        <label class="block"><span class="font-medium">Message</span><textarea required name="message" rows="6" class="mt-1 w-full rounded-lg border bg-background p-2"></textarea></label>
+        <button type="submit" class="rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground">Send</button>
+      </form>
+    ) : (
+      <p class="rounded-xl border bg-card p-4">The contact form is not set up on this build. Please open an issue on <a class="underline" href="https://github.com/chirag127/oriz-in/issues">GitHub</a>.</p>
+    )}
+  </article>
+</SiteLayout>

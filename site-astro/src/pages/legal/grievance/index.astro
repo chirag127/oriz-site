@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }, { label: 'Grievance', href: '/legal/grievance/' }];
+---
+
+<SiteLayout title="Grievance officer | Oriz" description="Grievance contact for Oriz under Indian IT Rules." breadcrumbs={crumbs}>
+  <article class="max-w-3xl space-y-4">
+    <h1 class="text-3xl font-bold tracking-tight">Grievance officer</h1>
+    <p>Under the Information Technology Act, 2000 and the rules made under it, you can raise a complaint about content on Oriz.</p>
+    <p>Email: <a class="underline" href="mailto:grievance@oriz.in">grievance@oriz.in</a></p>
+    <p>Include the page link, what is wrong, and how to reach you. We aim to acknowledge within 24 hours and resolve within 15 days.</p>
+  </article>
+</SiteLayout>
