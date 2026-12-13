@@ -58,3 +58,6 @@
 [submodule "guides"]
 	path = guides
 	url = https://github.com/chirag127/oriz-guides.git
+[submodule "subs/oriz-status"]
+	path = subs/oriz-status
+	url = https://github.com/chirag127/oriz-status.git
