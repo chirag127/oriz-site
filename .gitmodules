@@ -55,3 +55,6 @@
 [submodule "home"]
 	path = home
 	url = https://github.com/chirag127/oriz-home-living.git
+[submodule "guides"]
+	path = guides
+	url = https://github.com/chirag127/oriz-guides.git
