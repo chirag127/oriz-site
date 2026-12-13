@@ -1,63 +1,60 @@
 [submodule "apps"]
-	path = apps
+	path = subs/oriz-apps
 	url = https://github.com/chirag127/oriz-apps.git
 [submodule "kit"]
-	path = kit
+	path = subs/oriz-kit
 	url = https://github.com/chirag127/oriz-kit.git
 [submodule "read"]
-	path = read
+	path = subs/oriz-read
 	url = https://github.com/chirag127/oriz-read.git
 [submodule "watch"]
-	path = watch
+	path = subs/oriz-watch
 	url = https://github.com/chirag127/oriz-watch.git
 [submodule "play"]
-	path = play
+	path = subs/oriz-play
 	url = https://github.com/chirag127/oriz-play.git
 [submodule "learn"]
-	path = learn
+	path = subs/oriz-learn
 	url = https://github.com/chirag127/oriz-learn.git
 [submodule "tools"]
-	path = tools
+	path = subs/oriz-tools
 	url = https://github.com/chirag127/oriz-tools.git
 [submodule "find"]
-	path = find
+	path = subs/oriz-find
 	url = https://github.com/chirag127/oriz-find.git
 [submodule "shop"]
-	path = shop
+	path = subs/oriz-shop
 	url = https://github.com/chirag127/oriz-shop.git
 [submodule "social"]
-	path = social
+	path = subs/oriz-social
 	url = https://github.com/chirag127/oriz-social.git
 [submodule "money"]
-	path = money
+	path = subs/oriz-money
 	url = https://github.com/chirag127/oriz-money.git
 [submodule "health"]
-	path = health
+	path = subs/oriz-health
 	url = https://github.com/chirag127/oriz-health.git
 [submodule "work"]
-	path = work
+	path = subs/oriz-work
 	url = https://github.com/chirag127/oriz-work.git
 [submodule "civic"]
-	path = civic
+	path = subs/oriz-civic
 	url = https://github.com/chirag127/oriz-civic.git
 [submodule "causes"]
-	path = causes
+	path = subs/oriz-causes
 	url = https://github.com/chirag127/oriz-causes.git
 [submodule "travel"]
-	path = travel
+	path = subs/oriz-travel
 	url = https://github.com/chirag127/oriz-travel.git
 [submodule "tech"]
-	path = tech
+	path = subs/oriz-tech
 	url = https://github.com/chirag127/oriz-tech.git
 [submodule "personal"]
-	path = personal
+	path = subs/oriz-personal
 	url = https://github.com/chirag127/oriz-personal.git
 [submodule "home"]
-	path = home
+	path = subs/oriz-home-living
 	url = https://github.com/chirag127/oriz-home-living.git
-[submodule "guides"]
-	path = guides
-	url = https://github.com/chirag127/oriz-guides.git
 [submodule "subs/oriz-status"]
 	path = subs/oriz-status
 	url = https://github.com/chirag127/oriz-status.git
