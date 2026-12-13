@@ -1,0 +1,2 @@
+# false positive: provider label text, not a secret
+ccb11438a9711ba203f3073ae24ea3996525fad1:src/features/auth/firebase-client.ts:generic-password:95
