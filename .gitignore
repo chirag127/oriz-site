@@ -14,3 +14,7 @@ blob-report/
 next-env.d.ts
 tsconfig.tsbuildinfo
 .oriz-guides/
+
+# encrypted env files
+.env.enc
+**/.env.enc
