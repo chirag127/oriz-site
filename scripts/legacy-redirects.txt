@@ -62,3 +62,12 @@
 /money/home-loan-emi/ /money/calculators/home-loan-emi/ 301
 /money/income-tax/ /money/calculators/income-tax/ 301
 /money/sip/ /money/calculators/sip/ 301
+/dev-tools/cron/ /tools/dev/cron/ 301
+/dev-tools/subnet/ /tools/dev/subnet/ 301
+/dev-tools/jwt/ /tools/dev/jwt/ 301
+/images/exif/ /tools/images/exif/ 301
+/images/qr/ /tools/images/qr/ 301
+/design/contrast/ /tools/design/contrast/ 301
+/design/gradient/ /tools/design/gradient/ 301
+/cards/ /money/cards/ 301
+/cards/compare/ /money/cards/compare/ 301

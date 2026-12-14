@@ -22,7 +22,7 @@ export const SITES = [
   cat('oriz-watch', 'watch'),
   cat('oriz-work', 'work'),
   cat('oriz-kit', 'docs'),
-  { name: 'oriz-site-guides', dir: 'subs/oriz-read/subs/oriz-read-guides/site', prefix: '', asIs: true, patterns: ['blog', 'guides', 'notes'] },
+  { name: 'oriz-site-guides', dir: 'subs/oriz-read/subs/oriz-read-guides/site', prefix: '', asIs: true, patterns: ['blog', 'guides', 'notes', 'cards', 'dev-tools/cron', 'dev-tools/subnet', 'dev-tools/jwt', 'images/exif', 'images/qr', 'design/contrast', 'design/gradient'] },
   ...['ai', 'audio', 'calc', 'convert', 'design', 'dev', 'files', 'images', 'security', 'text', 'video', 'web'].map((x) => tool(x)),
   { name: 'oriz-site-tools-files-pdf', dir: 'subs/oriz-tools/subs/oriz-tools-files-pdf/site', prefix: 'tools/files/pdf' },
   { name: 'oriz-site-screen-watch', dir: 'subs/oriz-screen-watch/site', prefix: '', asIs: true, host: 'screen-watch.oriz.in' },
@@ -52,6 +52,7 @@ byName['oriz-site-guides'].extraRedirects = () => {
     let items = []; try { items = rd(j(base, cat)); } catch {}
     for (const slug of items) if (ex(j(base, cat, slug, 'index.html')) && !seen.has(slug)) { seen.add(slug); out.push(`/blog/${slug}/ /blog/study/${cat}/${slug}/ 301`); }
   }
+  for (const l of rf(j(R, 'scripts/legacy-redirects.txt'), 'utf8').split(/\r?\n/)) { const m = l.match(/^(\/(?:dev-tools|images|design|cards)\/[a-z0-9-]*)\/? (\S+) 301$/); if (m && /^\/(cards\/|dev-tools\/(cron|subnet|jwt)|images\/(exif|qr)|design\/(contrast|gradient))/.test(m[1] + '/')) { const b = m[1].replace(/\/+$/, ''); out.push(b + ' ' + m[2] + ' 301', b + '/ ' + m[2] + ' 301'); }; }
   return out;
 };
 byName['oriz-money'].extraRedirects = () => {
@@ -75,7 +76,7 @@ const legacy = () => {
   const map = new Map();
   for (const l of [...rf(j(R, 'scripts/legacy-redirects.txt'), 'utf8').split(/\r?\n/), ...rf(j(R, 'site/public/_redirects'), 'utf8').split(/\r?\n/)]) {
     const m = l.match(/^(\/[a-z0-9/-]+\/) (\/[a-z0-9/-]+\/) 301$/);
-    if (!m || !/^\/(text|dev-tools|documents|images|design|learning|data|money)\//.test(m[1])) continue;
+    if (!m || !/^\/(text|dev-tools|documents|images|design|learning|data|money|cards)\//.test(m[1])) continue;
     map.set(m[1], m[2].replace('/money/calculators/', '/money/tools/calculators/'));
   }
   return map;
@@ -87,7 +88,7 @@ byName['oriz-money'].extraRedirects = () => [
 byName['oriz-site-money-markets'].extraRedirects = () => ['/money/markets/nifty-signal/ /money/markets/ 301', '/money/markets/mmi/ /money/markets/ 301', '/money/markets/ipo/ /money/markets/ 301'];
 byName['oriz-site-guides'].rewrite = (h) => {
   const map = legacy();
-  return h.replace(/href="(\/[a-z0-9/-]+\/)"/g, (m, p) => (map.has(p) ? `href="${map.get(p)}"` : m));
+  return h.replace(/href="(\/[a-z0-9/-]+?)\/?"/g, (m, q) => { const p = q + "/"; return map.has(p) ? `href="${map.get(p)}"` : m; });
 };
 
 const wo = byName['oriz-site-watch-order'].rewrite;
