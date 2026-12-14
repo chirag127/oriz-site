@@ -12,13 +12,17 @@ const check = (ok, msg) => {
   if (!ok) fail++;
 };
 
-for (const path of ['/settings/', '/help/', '/data/', '/notes/']) {
-  await p.goto(base + path, { waitUntil: 'networkidle' });
-  check((await p.textContent('h1')).length > 0, `${path} has h1`);
-  const axe = await new AxeBuilder({ page: p }).analyze();
-  const bad = axe.violations.filter(v => ['serious', 'critical'].includes(v.impact));
-  check(bad.length === 0, `${path} axe serious/critical: ${bad.map(v => v.id).join(',') || 'none'}`);
+for (const w of [390, 1280]) {
+  await p.setViewportSize({ width: w, height: 900 });
+  for (const path of ['/settings/', '/help/', '/data/', '/notes/']) {
+    await p.goto(base + path, { waitUntil: 'networkidle' });
+    check((await p.textContent('h1')).length > 0, `${path} has h1 at ${w}`);
+    const axe = await new AxeBuilder({ page: p }).analyze();
+    const bad = axe.violations.filter(v => ['serious', 'critical'].includes(v.impact));
+    check(bad.length === 0, `${path} axe serious/critical at ${w}: ${bad.map(v => v.id).join(',') || 'none'}`);
+  }
 }
+await p.setViewportSize({ width: 1280, height: 900 });
 
 await p.goto(`${base}/settings/`, { waitUntil: 'networkidle' });
 await p.getByRole('button', { name: 'Dark', exact: true }).click();
