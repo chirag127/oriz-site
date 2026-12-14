@@ -32,6 +32,19 @@ jobs:
           repository: chirag127/oriz-read-guides
           path: .oriz-guides
           submodules: false
+      # catalog.ts counts tools from two nested sub repos. Fetch only those files.
+      - uses: actions/checkout@v7
+        with:
+          repository: chirag127/oriz-money-tools
+          path: subs/oriz-money/subs/oriz-money-tools
+          sparse-checkout: site/src/lib/catalogue.ts
+          submodules: false
+      - uses: actions/checkout@v7
+        with:
+          repository: chirag127/oriz-tools-files-pdf
+          path: subs/oriz-tools/subs/oriz-tools-files-pdf
+          sparse-checkout: site/src/lib/tools.ts
+          submodules: false
       - uses: pnpm/action-setup@v6
         with:
           version: 12.28.0
