@@ -1,0 +1,211 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Oriz Dev tools" [ref=e5] [cursor=pointer]:
+        - /url: /tools/dev/
+        - generic [aria-hidden] [ref=e6]: O
+        - generic [ref=e7]: Oriz
+        - generic [ref=e8]: Dev tools
+      - navigation "Sections" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "All tools" [ref=e12] [cursor=pointer]:
+              - /url: /tools/
+          - listitem [ref=e13]:
+            - link "Dev tools" [ref=e14] [cursor=pointer]:
+              - /url: /tools/dev/
+          - listitem [ref=e15]:
+            - group [ref=e16]:
+              - generic "Tools" [ref=e17]
+      - generic [ref=e20]:
+        - button "Search Ctrl K" [ref=e21]:
+          - generic [ref=e25]: Search
+          - generic [ref=e26]: Ctrl K
+        - group [ref=e27]:
+          - generic "Theme" [ref=e28]
+    - generic [ref=e32]:
+      - heading "Search pages" [level=2] [ref=e33]
+      - paragraph [ref=e34]: Type to search pages and tools
+  - main [ref=e36]:
+    - navigation "Breadcrumb" [ref=e37]:
+      - list [ref=e38]:
+        - listitem [ref=e39]:
+          - link "Tools" [ref=e40] [cursor=pointer]:
+            - /url: /tools/
+        - listitem [ref=e41]:
+          - link "Dev" [ref=e44] [cursor=pointer]:
+            - /url: /tools/dev/
+        - listitem [ref=e45]:
+          - generic [ref=e48]: Timestamp converter
+    - generic [ref=e49]:
+      - heading "Timestamp converter" [level=1] [ref=e50]
+      - paragraph [ref=e51]: Convert Unix time and dates in seconds, milliseconds and ISO.
+    - region "Timestamp converter tool" [ref=e52]:
+      - generic [ref=e54]:
+        - generic [ref=e55]:
+          - text: Unix timestamp or date
+          - textbox "Unix timestamp or date" [ref=e56]: "1797245912"
+        - button "Now" [ref=e58]
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - term [ref=e61]: Seconds
+            - definition [ref=e62]:
+              - text: "1797245912"
+              - button "Copy" [ref=e63]
+          - generic [ref=e67]:
+            - term [ref=e68]: Milliseconds
+            - definition [ref=e69]:
+              - text: "1797245912000"
+              - button "Copy" [ref=e70]
+          - generic [ref=e74]:
+            - term [ref=e75]: ISO 8601
+            - definition [ref=e76]:
+              - text: 2026-12-14T10:58:32.000Z
+              - button "Copy" [ref=e77]
+          - generic [ref=e81]:
+            - term [ref=e82]: UTC
+            - definition [ref=e83]:
+              - text: Mon, 14 Dec 2026 10:58:32 GMT
+              - button "Copy" [ref=e84]
+          - generic [ref=e88]:
+            - term [ref=e89]: Local
+            - definition [ref=e90]:
+              - text: Mon Dec 14 2026 16:28:32 GMT+0530 (India Standard Time)
+              - button "Copy" [ref=e91]
+          - generic [ref=e95]:
+            - term [ref=e96]: Relative
+            - definition [ref=e97]:
+              - text: 1 second ago
+              - button "Copy" [ref=e98]
+    - paragraph [ref=e102]: Runs fully in your browser. Your files and text never leave your device.
+    - region "How to use Timestamp converter" [ref=e106]:
+      - heading "How to use Timestamp converter" [level=2] [ref=e107]
+      - list [ref=e108]:
+        - listitem [ref=e109]:
+          - paragraph [ref=e110]: Step 1
+          - heading "Enter a value" [level=3] [ref=e111]
+          - paragraph [ref=e112]: Type a Unix timestamp or any date string. Use Now for the current time.
+        - listitem [ref=e113]:
+          - paragraph [ref=e114]: Step 2
+          - heading "Unit is guessed" [level=3] [ref=e115]
+          - paragraph [ref=e116]: Seconds, milliseconds, microseconds and nanoseconds are detected from size.
+        - listitem [ref=e117]:
+          - paragraph [ref=e118]: Step 3
+          - heading "Copy a format" [level=3] [ref=e119]
+          - paragraph [ref=e120]: Copy seconds, milliseconds, ISO, UTC or local text.
+    - region "Frequently asked questions" [ref=e121]:
+      - heading "Frequently asked questions" [level=2] [ref=e122]
+      - generic [ref=e123]:
+        - group [ref=e124]:
+          - generic [ref=e126] [cursor=pointer]:
+            - text: What is a Unix timestamp?
+            - generic [aria-hidden] [ref=e127]: +
+        - group [ref=e128]:
+          - generic [ref=e130] [cursor=pointer]:
+            - text: How is the unit guessed?
+            - generic [aria-hidden] [ref=e131]: +
+        - group [ref=e132]:
+          - generic [ref=e134] [cursor=pointer]:
+            - text: Which time zone is local?
+            - generic [aria-hidden] [ref=e135]: +
+        - group [ref=e136]:
+          - generic [ref=e138] [cursor=pointer]:
+            - text: Is my data uploaded anywhere?
+            - generic [aria-hidden] [ref=e139]: +
+    - region "Related tools" [ref=e140]:
+      - heading "Related tools" [level=2] [ref=e141]
+      - list [ref=e142]:
+        - listitem [ref=e143]:
+          - link "Cron expression builder Explain a cron schedule in plain English and see the next run times." [ref=e144] [cursor=pointer]:
+            - /url: /tools/dev/cron/
+            - generic [ref=e145]: Cron expression builder
+            - generic [ref=e148]: Explain a cron schedule in plain English and see the next run times.
+        - listitem [ref=e149]:
+          - link "JWT decoder Decode a JSON Web Token and check its HMAC signature." [ref=e150] [cursor=pointer]:
+            - /url: /tools/dev/jwt/
+            - generic [ref=e151]: JWT decoder
+            - generic [ref=e154]: Decode a JSON Web Token and check its HMAC signature.
+        - listitem [ref=e155]:
+          - link "UUID generator Generate v4 and v7 UUIDs in bulk and inspect any UUID." [ref=e156] [cursor=pointer]:
+            - /url: /tools/dev/uuid/
+            - generic [ref=e157]: UUID generator
+            - generic [ref=e160]: Generate v4 and v7 UUIDs in bulk and inspect any UUID.
+        - listitem [ref=e161]:
+          - link "JSON formatter and viewer Format, validate, minify, sort and repair JSON." [ref=e162] [cursor=pointer]:
+            - /url: /tools/dev/json/
+            - generic [ref=e163]: JSON formatter and viewer
+            - generic [ref=e166]: Format, validate, minify, sort and repair JSON.
+  - contentinfo [ref=e167]:
+    - generic [ref=e168]:
+      - generic [ref=e169]:
+        - paragraph [ref=e170]: ORIZ Dev Tools
+        - paragraph [ref=e171]: Free developer tools that run in your browser. Nothing is uploaded.
+      - 'navigation "Footer: Dev tools" [ref=e172]':
+        - paragraph [ref=e173]: Dev tools
+        - list [ref=e174]:
+          - listitem [ref=e175]:
+            - link "All tools" [ref=e176] [cursor=pointer]:
+              - /url: /tools/
+          - listitem [ref=e177]:
+            - link "Dev tools" [ref=e178] [cursor=pointer]:
+              - /url: /tools/dev/
+      - 'navigation "Footer: Tools" [ref=e179]':
+        - paragraph [ref=e180]: Tools
+        - list [ref=e181]:
+          - listitem [ref=e182]:
+            - link "JSON formatter and viewer" [ref=e183] [cursor=pointer]:
+              - /url: /tools/dev/json/
+          - listitem [ref=e184]:
+            - link "Regex tester" [ref=e185] [cursor=pointer]:
+              - /url: /tools/dev/regex/
+          - listitem [ref=e186]:
+            - link "JWT decoder" [ref=e187] [cursor=pointer]:
+              - /url: /tools/dev/jwt/
+          - listitem [ref=e188]:
+            - link "Base64 encode and decode" [ref=e189] [cursor=pointer]:
+              - /url: /tools/dev/base64/
+          - listitem [ref=e190]:
+            - link "URL encode and decode" [ref=e191] [cursor=pointer]:
+              - /url: /tools/dev/url-encode/
+          - listitem [ref=e192]:
+            - link "Cron expression builder" [ref=e193] [cursor=pointer]:
+              - /url: /tools/dev/cron/
+          - listitem [ref=e194]:
+            - link "SQL formatter" [ref=e195] [cursor=pointer]:
+              - /url: /tools/dev/sql/
+          - listitem [ref=e196]:
+            - link "Subnet calculator" [ref=e197] [cursor=pointer]:
+              - /url: /tools/dev/subnet/
+          - listitem [ref=e198]:
+            - link "Code diff" [ref=e199] [cursor=pointer]:
+              - /url: /tools/dev/diff/
+          - listitem [ref=e200]:
+            - link "Diagram maker (Mermaid)" [ref=e201] [cursor=pointer]:
+              - /url: /tools/dev/diagram/
+          - listitem [ref=e202]:
+            - link "Timestamp converter" [ref=e203] [cursor=pointer]:
+              - /url: /tools/dev/timestamp/
+          - listitem [ref=e204]:
+            - link "UUID generator" [ref=e205] [cursor=pointer]:
+              - /url: /tools/dev/uuid/
+      - 'navigation "Footer: More" [ref=e206]':
+        - paragraph [ref=e207]: More
+        - list [ref=e208]:
+          - listitem [ref=e209]:
+            - link "Oriz home" [ref=e210] [cursor=pointer]:
+              - /url: https://oriz.in/
+      - 'navigation "Footer: Legal" [ref=e211]':
+        - paragraph [ref=e212]: Legal
+        - list [ref=e213]:
+          - listitem [ref=e214]:
+            - link "Privacy policy" [ref=e215] [cursor=pointer]:
+              - /url: /legal/privacy/
+          - listitem [ref=e216]:
+            - link "Terms of use" [ref=e217] [cursor=pointer]:
+              - /url: /legal/terms/
+          - listitem [ref=e218]:
+            - link "Cookie policy" [ref=e219] [cursor=pointer]:
+              - /url: /legal/cookies/
+    - paragraph [ref=e220]: © 2026 Oriz by Chirag Singhal. Open source under the MIT license.
