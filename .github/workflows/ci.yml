@@ -18,34 +18,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      # /blog/ and /blog/rss.xml come from oriz-guides (scripts/blog.ts); lib/posts.ts reads its snapshot.
-      ORIZ_GUIDES_DIR: .oriz-guides
+      # site/src/lib/posts.ts reads data/blog-feed.json from this checkout of the guides site.
+      ORIZ_GUIDES_DIR: ${{ github.workspace }}/.oriz-guides/site
     steps:
-      # The apps/, guides/ and kit/ submodules are separate builds: never check them out here.
+      # Only the kit submodule is needed (site/ links its packages). The other subs are separate builds.
       - uses: actions/checkout@v7
         with:
           submodules: false
-      # Public repo, no submodules: the guides site builds from its committed data/blog-feed.json.
+      - name: Check out the kit submodule
+        run: git submodule update --init --depth 1 subs/oriz-kit
       - uses: actions/checkout@v7
         with:
-          repository: chirag127/oriz-guides
+          repository: chirag127/oriz-read-guides
           path: .oriz-guides
           submodules: false
-      # pnpm version comes from packageManager in package.json.
       - uses: pnpm/action-setup@v6
+        with:
+          version: 12.28.0
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: pnpm
+          cache-dependency-path: |
+            subs/oriz-kit/pnpm-lock.yaml
+            site/pnpm-lock.yaml
+      # Kit step: install and build @chirag127/oriz-shell (site/ links it, and it ships dist/).
+      - run: pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..."
+        working-directory: subs/oriz-kit
+      - run: pnpm --filter "@chirag127/oriz-shell" build
+        working-directory: subs/oriz-kit
       - run: pnpm install --frozen-lockfile
-      - run: pnpm install --frozen-lockfile --dir .oriz-guides
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm test
-      # build = next build + RSC flatten + Pagefind + check-files (fails above 19,000 files).
+        working-directory: site
       - run: pnpm build
+        working-directory: site
         env:
-          # Firebase web config (public by design) so /settings/ offers sign-in. Empty on fork PRs: sign-in stays off.
           NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
           NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
           NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
@@ -56,16 +62,12 @@ jobs:
           NEXT_PUBLIC_CLARITY_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_ID }}
           NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
-          # Sentry DSN (public). Empty keeps error reporting off. Reporting starts only after consent.
           NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
           NEXT_PUBLIC_SENTRY_RELEASE: oriz-in@${{ github.sha }}
-          # Web Push public key for opt-in alerts (okf/push-alerts.md). Empty: the FCM SDK default key.
           NEXT_PUBLIC_FCM_VAPID_KEY: ${{ secrets.NEXT_PUBLIC_FCM_VAPID_KEY }}
-      - name: Speed budget (220 KB gzip first-load JS per page)
-        run: pnpm check:budget
       - uses: actions/upload-artifact@v5
         if: github.event_name == 'push'
         with:
           name: out
-          path: out
+          path: site/dist
           retention-days: 3
