@@ -41,3 +41,24 @@
 /money/solar-payback/ /money/tools/calculators/ 301
 /money/capital-gains/ /money/tools/calculators/ 301
 /money/gold-making-charges/ /money/tools/calculators/ 301
+# Moved from site/public/_redirects (root Worker rule cap is 100). Served by the oriz-money Worker.
+/money/lumpsum/ /money/calculators/lumpsum/ 301
+/money/step-up-sip/ /money/calculators/step-up-sip/ 301
+/money/swp/ /money/calculators/swp/ 301
+/money/cagr/ /money/calculators/cagr/ 301
+/money/goal-planner/ /money/calculators/goal-planner/ 301
+/money/fire/ /money/calculators/fire/ 301
+/money/car-loan/ /money/calculators/car-loan/ 301
+/money/personal-loan/ /money/calculators/personal-loan/ 301
+/money/prepayment-impact/ /money/calculators/prepayment-impact/ 301
+/money/loan-comparison/ /money/calculators/loan-comparison/ 301
+/money/fd/ /money/calculators/fd/ 301
+/money/rd/ /money/calculators/rd/ 301
+/money/epf/ /money/calculators/epf/ 301
+/money/nps/ /money/calculators/nps/ 301
+/money/hra/ /money/calculators/hra/ 301
+/money/gratuity/ /money/calculators/gratuity/ 301
+/money/gst/ /money/calculators/gst/ 301
+/money/home-loan-emi/ /money/calculators/home-loan-emi/ 301
+/money/income-tax/ /money/calculators/income-tax/ 301
+/money/sip/ /money/calculators/sip/ 301

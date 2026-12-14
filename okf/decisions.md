@@ -92,3 +92,20 @@ generated:
 - Submodules: `apps/` = oriz-apps, `guides/` = oriz-guides, `kit/` = oriz-kit. The home site build does not
   read them, except `guides/` as the default `ORIZ_GUIDES_DIR`. TypeScript, Biome, Vitest and Tailwind
   (`@source not`) exclude them, and CI checks out with `submodules: false`. No Worker, route or cron added.
+
+## Old Workers retired from oriz.in routes (2026-12-14)
+
+- Routes removed from zone oriz.in for: oriz-dev-tools (`/dev-tools`, `/dev-tools/*`), oriz-text (`/text`, `/text/*`),
+  oriz-documents (`/pdf`, `/pdf/*`, `/resume`, `/resume/*`, `/invoice`, `/invoice/*`, `/_documents`, `/_documents/*`),
+  oriz-design (`/design`, `/design/*`), oriz-images (`/images`, `/images/*`). 16 routes in all. No Worker was deleted.
+- The root Worker `oriz-in` now redirects the old paths (explicit rules in `site/public/_redirects`, no splats for
+  the old apps, because the 100 dynamic-rule cap applies). The 20 `/money/<x>/` rules moved to `scripts/legacy-redirects.txt`
+  and are served by `oriz-money`.
+- Guide sources (gov, home, learn, tech) now link to `/tools/<sub>/<tool>/`; hub Workers redeployed.
+- Workers not deployed by `scripts/sites.mjs` (owner may delete later): chirag-mcp, chirag127-com, envpact-mcp,
+  janaushadhi-astro, janaushadhi-ecommerce, janaushadhi-nextjs, journalos, knowledge-mcp, my-lenden-club-portfolio,
+  oriz-auth-webhook, oriz-blog, oriz-book-lore, oriz-design, oriz-dev-tools, oriz-documents, oriz-home, oriz-images,
+  oriz-mcp, oriz-ncert, oriz-pdf, oriz-preview-blog-hub, oriz-preview-guide-page, oriz-preview-site-home,
+  oriz-preview-tools-calculators, oriz-preview-tools-files-pdf, oriz-text, support.
+- Old Workers that still hold routes (not in sites.mjs): oriz-blog-* (14 hubs, deployed from the guide repos, keep),
+  oriz-cards (`/cards`), oriz-markets (`/markets`), oriz-learning (`/learning`). The last three are candidates to remove next.
