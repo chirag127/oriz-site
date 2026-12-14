@@ -5,6 +5,8 @@
 /documents/invoice/* /tools/files/invoice/ 301
 /invoice/* /tools/files/invoice/ 301
 /resume/* /tools/files/resume/ 301
+/pdf/extract-text/ /tools/files/pdf-to-text/ 301
+/dev-tools/convert/ /tools/convert/ 301
 /pdf/protect/ /tools/files/pdf/encrypt/ 301
 /pdf/unlock/ /tools/files/pdf/decrypt/ 301
 /pdf/* /tools/files/pdf/:splat 301
