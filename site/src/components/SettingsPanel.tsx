@@ -16,6 +16,7 @@ import {
   type TextSizeId,
   writeKey,
 } from '../lib/prefs';
+import { signOut, syncAvailable, syncNow } from '../lib/drive-sync';
 
 const THEMES: { id: ThemeChoice; label: string }[] = [
   { id: 'light', label: 'Light' },
@@ -49,11 +50,29 @@ export default function SettingsPanel() {
     setStatus(`Text size set to ${TEXT_SIZES.find(s => s.id === id)?.label.toLowerCase()}.`);
   };
 
-  const toggleSync = () => {
-    const next = !sync;
-    writeKey(SYNC_KEY, next ? 'on' : null);
-    setSync(next);
-    setStatus(next ? 'Sync is on for this device.' : 'Sync is off.');
+  const toggleSync = async () => {
+    if (sync) {
+      signOut();
+      writeKey(SYNC_KEY, null);
+      setSync(false);
+      setStatus('Sync is off. Your Drive copy stays until you remove the app in your Google account.');
+      return;
+    }
+    try {
+      setStatus('Opening Google sign-in...');
+      setStatus(await syncNow());
+      setSync(true);
+    } catch (e) {
+      setStatus(e instanceof Error ? e.message : 'Sync failed.');
+    }
+  };
+
+  const runSync = async () => {
+    try {
+      setStatus(await syncNow());
+    } catch (e) {
+      setStatus(e instanceof Error ? e.message : 'Sync failed.');
+    }
   };
 
   const exportAll = () => {
@@ -150,7 +169,8 @@ export default function SettingsPanel() {
           <CardTitle>Sync</CardTitle>
           <CardDescription>
             Off by default. When on, you choose to back up settings and notes to your own Google Drive. Nothing is sent
-            until you sign in. Sign-in is not available yet, so today this only records your choice on this device.
+            until you sign in. The copy is a hidden app file in your own Drive; we have no server.
+            {!syncAvailable() && ' Google sign-in is not set up on this site yet.'}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex items-center gap-3">
@@ -159,9 +179,15 @@ export default function SettingsPanel() {
             type="checkbox"
             className="size-5 accent-primary"
             checked={sync}
-            onChange={toggleSync}
+            disabled={!syncAvailable()}
+            onChange={() => void toggleSync()}
           />
           <Label htmlFor="sync-toggle">Sync my settings and notes (Google Drive)</Label>
+          {sync && syncAvailable() && (
+            <Button variant="outline" onClick={() => void runSync()}>
+              Sync now
+            </Button>
+          )}
         </CardContent>
       </Card>
 

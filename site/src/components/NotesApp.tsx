@@ -4,7 +4,8 @@ import { Input } from '@chirag127/oriz-shell/ui/input';
 import { Label } from '@chirag127/oriz-shell/ui/label';
 import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
 import { useEffect, useRef, useState } from 'react';
-import { downloadFile, type Note, NOTES_KEY, readNotes, writeKey } from '../lib/prefs';
+import { syncAvailable, syncNow } from '../lib/drive-sync';
+import { downloadFile, readKey, SYNC_KEY, type Note, NOTES_KEY, readNotes, writeKey } from '../lib/prefs';
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
@@ -49,6 +50,18 @@ export default function NotesApp() {
     setActiveId(rest[0]?.id ?? null);
   };
 
+  const sync = async () => {
+    try {
+      setStatus(await syncNow());
+      const merged = readNotes();
+      first.current = true;
+      setNotes(merged);
+      setActiveId(id => id ?? merged[0]?.id ?? null);
+    } catch (e) {
+      setStatus(e instanceof Error ? e.message : 'Sync failed.');
+    }
+  };
+
   const exportJson = () => {
     downloadFile('oriz-notes.json', JSON.stringify(notes, null, 2), 'application/json');
     setStatus('Exported oriz-notes.json.');
@@ -70,6 +83,11 @@ export default function NotesApp() {
         <CardContent className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             <Button onClick={add}>New note</Button>
+            {ready && syncAvailable() && readKey(SYNC_KEY) === 'on' && (
+              <Button variant="outline" onClick={() => void sync()}>
+                Sync with Drive
+              </Button>
+            )}
             <Button variant="outline" onClick={exportJson} disabled={notes.length === 0}>
               Export JSON
             </Button>
