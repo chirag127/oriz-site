@@ -24,7 +24,7 @@ const crumbs = [
     <div class="flex flex-wrap items-center gap-2">
       <Badge variant="secondary">{hub.name}</Badge>
       <Badge variant="outline">{readMinutes(guide)} min read</Badge>
-      <span class="text-xs text-muted-foreground">Updated {guide.updated}</span>
+      {guide.updated && <span class="text-xs text-muted-foreground">Updated {guide.updated}</span>}
     </div>
     <h1 class="mt-3 max-w-prose text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
     <p class="mt-4 max-w-prose text-lg leading-relaxed">{guide.intro}</p>

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { SITE } from '../../lib/site';
 import Faq from '../../components/Faq.tsx';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
 const issues = 'https://github.com/chirag127/oriz-site/issues';
@@ -16,7 +17,7 @@ const faq = [
   { q: 'Does sync work?', a: 'Not yet. The sync switch in Settings records your choice only. Backup to your own Google Drive needs sign-in, which is not built yet.' },
   { q: 'Does it work offline?', a: 'Pages you have already opened are cached, so they load without a network. Pages you have not opened need a connection once.' },
   { q: 'How do I reset everything?', a: 'Open Settings and press Clear everything. This removes settings and notes from this browser.' },
-  { q: 'Is it free?', a: 'Yes. Oriz is free and open source under the MIT licence.' },
+  { q: 'Is it free?', a: `Yes. Oriz is free and open source under the ${SITE.licence} licence.` },
 ];
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---

@@ -6,6 +6,8 @@ import Header from '@chirag127/oriz-shell/Header.astro';
 import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
 import type { NavItem } from '@chirag127/oriz-shell';
 import { SITE } from '../lib/site';
+import { TEXT_SIZES } from '../lib/prefs';
+const sizes = Object.fromEntries(TEXT_SIZES.map((t) => [t.id, t.percent]));
 import { CATEGORIES } from '../lib/catalog';
 const catNav: readonly NavItem[] = CATEGORIES.map((c) => ({ label: c.name, href: c.href ?? `/${c.id}/` }));
 
@@ -59,10 +61,10 @@ const footerMore: readonly NavItem[] = [
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <script is:inline>
+    <script is:inline define:vars={{ sizes }}>
       (() => {
         try {
-          const p = { small: 90, large: 115, xlarge: 130 }[localStorage.getItem('oriz-text-size')];
+          const p = sizes[localStorage.getItem('oriz-text-size')];
           if (p) document.documentElement.style.fontSize = p + '%';
         } catch {}
       })();
@@ -86,11 +88,11 @@ const footerMore: readonly NavItem[] = [
   <Footer
     slot="footer"
     name={SITE.name}
-    blurb="Free, open-source browser tools and India-first guides. Your files stay on your device."
+    blurb={SITE.tagline}
     sectionTitle="Explore"
     links={footerLinks}
     more={footerMore}
-    credit="MIT open source."
+    credit={`${SITE.licence} open source.`}
   />
 
   <script slot="body-end" is:inline>

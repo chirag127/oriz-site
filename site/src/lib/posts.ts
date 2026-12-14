@@ -1,5 +1,5 @@
 // Guide counts and featured posts for the home page, read at build time from the oriz-guides post snapshot
-// (oriz-guides/data/blog-feed.json, written by `pnpm feed` in oriz-guides from the 16 hub checkouts and their
+// (oriz-guides/data/blog-feed.json, written by `pnpm feed` in oriz-guides from the hub checkouts and their
 // live sitemaps). The checkout is $ORIZ_GUIDES_DIR, default the guides/ submodule. CI checks it out into .oriz-guides.
 // Server only: it uses node:fs.
 import { readFileSync } from 'node:fs';
@@ -50,6 +50,8 @@ function newestFirst(a: FeaturedPost, b: FeaturedPost): number {
 }
 
 export interface GuideSummary {
+  /** Newest `updated` date in the feed, or null when the feed is empty. */
+  readonly asOf: string | null;
   readonly total: number;
   readonly stats: Readonly<Record<string, HubStats>>;
   /** One post per hub that has posts: its newest pillar guide, else its newest post. */
@@ -65,7 +67,8 @@ export function summarizePosts(posts: readonly FeaturedPost[]): GuideSummary {
     const pick = own.find((p) => p.type === 'pillar') ?? own[0];
     if (pick) featured.push(pick);
   }
-  return { total: posts.length, stats, featured };
+  const asOf = posts.map((p) => p.updated).filter((d) => DATE.test(d ?? '')).sort().pop() ?? null;
+  return { asOf, total: posts.length, stats, featured };
 }
 
 function load(): GuideSummary {
@@ -84,3 +87,4 @@ const SUMMARY = load();
 export const HUB_STATS: Readonly<Record<string, HubStats>> = SUMMARY.stats;
 export const FEATURED_POSTS: readonly FeaturedPost[] = SUMMARY.featured;
 export const TOTAL_PUBLISHED_POSTS: number = SUMMARY.total;
+export const FEED_AS_OF: string = SUMMARY.asOf ?? 'unknown';

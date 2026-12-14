@@ -1,20 +1,15 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { Badge } from '@chirag127/oriz-shell/ui/badge';
-import { statSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { guidesDir, TOTAL_PUBLISHED_POSTS } from '../../lib/posts';
-import { APPS, HUBS } from '../../lib/site';
-import { CATEGORIES } from '../../lib/catalog';
+import { TOTAL_PUBLISHED_POSTS, FEED_AS_OF } from '../../lib/posts';
+import { HUBS } from '../../lib/site';
+import { AS_OF, CATALOG, CATEGORIES } from '../../lib/catalog';
 
-const day = (d: Date) => d.toISOString().slice(0, 10);
-const feedDate = day(statSync(resolve(guidesDir(), 'data', 'blog-feed.json')).mtime);
-const built = day(new Date());
-const toolCount = APPS.reduce((n, a) => n + a.tools.length, 0);
+const built = AS_OF;
 const rows = [
-  { name: 'Guide feed', what: `${TOTAL_PUBLISHED_POSTS} published guides across ${HUBS.length} hubs. Used for guide counts and latest notes on the home page.`, source: 'oriz-guides, data/blog-feed.json', updated: feedDate },
-  { name: 'Category list', what: `${CATEGORIES.length} categories with live counts, read from the category repos when the site is built.`, source: 'Category repos in this project', updated: built },
-  { name: 'Tool list', what: `${toolCount} tool pages listed in ${APPS.length} app groups.`, source: 'lib/site.ts in this repo', updated: built },
+  { name: 'Guide feed', what: `${TOTAL_PUBLISHED_POSTS} published guides across ${HUBS.length} hubs. Used for guide counts and latest notes on the home page.`, source: 'oriz-guides, data/blog-feed.json', updated: FEED_AS_OF },
+  { name: 'Category list', what: `${CATEGORIES.length} categories with live counts, read from the category repos when the site is built.`, source: 'Category repos in this project', updated: AS_OF },
+  { name: 'Tool list', what: `${CATALOG.items} live pages in ${CATALOG.categories} category sites. Pages that did not answer when the catalog was built are not counted.`, source: 'catalog.json, built from oriz.json in each category repo', updated: AS_OF },
   { name: 'Your settings and notes', what: 'Theme, text size, sync choice and notes.', source: 'Your browser storage. Never sent to us.', updated: 'Changes when you change them' },
 ];
 ---
@@ -35,6 +30,6 @@ const rows = [
         </tbody>
       </table>
     </div>
-    <p class="max-w-prose text-sm text-muted-foreground">Last site build: {built}. Open data files are published in the <a class="underline" href="https://github.com/chirag127/oriz-site">GitHub repository</a>.</p>
+    <p class="max-w-prose text-sm text-muted-foreground">Catalog as of {AS_OF}. Open data files are published in the <a class="underline" href="https://github.com/chirag127/oriz-site">GitHub repository</a>.</p>
   </div>
 </SiteLayout>

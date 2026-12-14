@@ -1,6 +1,6 @@
 // Category hubs for the Oriz home categories that are not tool sites.
 // One real guide per hub. Health and civic stay "Coming soon" until a qualified reviewer
-// or rule check exists (owner answers 2026-12-12, Q16). No numbers are invented: every
+// or rule check exists. No numbers are invented: every
 // claim points to an official page in `sources`.
 
 export interface Source { label: string; url: string }
@@ -13,7 +13,8 @@ export interface Guide {
   sections: Section[];
   checklist: string[];
   sources: Source[];
-  updated: string;
+  /** Last review date (YYYY-MM-DD) or null when none is recorded. Nothing is shown for null. */
+  updated: string | null;
 }
 export interface Hub {
   id: string;
@@ -24,8 +25,6 @@ export interface Hub {
   guide?: Guide;
   holdReason?: string;
 }
-
-const UPDATED = '2026-12-12';
 
 const watch: Guide = {
   slug: 'judge-a-video-explainer',
@@ -42,7 +41,7 @@ const watch: Guide = {
   ],
   checklist: ['I know who made the video.', 'The date is recent enough for this subject.', 'The video names its sources.', 'Nobody is rushing me.', 'I checked the main claim on an official page.'],
   sources: [{ label: 'PIB Fact Check', url: 'https://pib.gov.in/factcheck.aspx' }],
-  updated: UPDATED,
+  updated: null,
 };
 
 const find: Guide = {
@@ -64,7 +63,7 @@ const find: Guide = {
     { label: 'DigiLocker', url: 'https://www.digilocker.gov.in/' },
     { label: 'National Cyber Crime Reporting Portal', url: 'https://cybercrime.gov.in/' },
   ],
-  updated: UPDATED,
+  updated: null,
 };
 
 const shop: Guide = {
@@ -85,7 +84,7 @@ const shop: Guide = {
     { label: 'National Consumer Helpline', url: 'https://consumerhelpline.gov.in/' },
     { label: 'Department of Consumer Affairs', url: 'https://consumeraffairs.nic.in/' },
   ],
-  updated: UPDATED,
+  updated: null,
 };
 
 const travel: Guide = {
@@ -107,7 +106,7 @@ const travel: Guide = {
     { label: 'Indian Railways', url: 'https://indianrailways.gov.in/' },
     { label: 'Emergency Response Support System (112)', url: 'https://112.gov.in/' },
   ],
-  updated: UPDATED,
+  updated: null,
 };
 
 const home: Guide = {
@@ -126,7 +125,7 @@ const home: Guide = {
     { label: 'Bureau of Indian Standards', url: 'https://www.bis.gov.in/' },
     { label: 'Emergency Response Support System (112)', url: 'https://112.gov.in/' },
   ],
-  updated: UPDATED,
+  updated: null,
 };
 
 const tech: Guide = {
@@ -148,7 +147,7 @@ const tech: Guide = {
     { label: 'Bitwarden', url: 'https://bitwarden.com/' },
     { label: 'KeePassXC', url: 'https://keepassxc.org/' },
   ],
-  updated: UPDATED,
+  updated: null,
 };
 
 const work: Guide = {
@@ -166,7 +165,7 @@ const work: Guide = {
   ],
   checklist: ['One page, PDF.', 'Every line is true.', 'Projects first.', 'Spelling checked by a friend.', 'Tailored to this role.'],
   sources: [{ label: 'National Career Service', url: 'https://www.ncs.gov.in/' }],
-  updated: UPDATED,
+  updated: null,
 };
 
 const causes: Guide = {
@@ -188,7 +187,7 @@ const causes: Guide = {
     { label: 'FCRA, Ministry of Home Affairs', url: 'https://fcraonline.nic.in/' },
     { label: 'Income Tax Department', url: 'https://www.incometax.gov.in/' },
   ],
-  updated: UPDATED,
+  updated: null,
 };
 
 const personal: Guide = {
@@ -206,7 +205,7 @@ const personal: Guide = {
   ],
   checklist: ['Automatic backup on.', 'One copy away from home.', 'A restore test done.', 'Cloud account has two step sign in.'],
   sources: [{ label: 'DigiLocker', url: 'https://www.digilocker.gov.in/' }],
-  updated: UPDATED,
+  updated: null,
 };
 
 const heldHealth = 'Health guides need a qualified reviewer before we publish them. Until then this section stays Coming soon.';

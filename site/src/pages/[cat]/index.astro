@@ -2,6 +2,9 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { Card, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
 import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import Count from '@chirag127/oriz-shell/Count.astro';
+import AsOf from '@chirag127/oriz-shell/AsOf.astro';
+import { AS_OF, categoryOf, titleOf } from '../../lib/catalog';
 import { CATEGORY_HUBS, readMinutes } from '../../lib/hubs';
 import type { Hub } from '../../lib/hubs';
 
@@ -10,6 +13,8 @@ export function getStaticPaths() {
 }
 
 const { hub } = Astro.props as { hub: Hub };
+const category = categoryOf(hub.id);
+const guideCount = hub.guide ? 1 : 0;
 const crumbs = [{ label: 'Home', href: '/' }, { label: hub.name, href: `/${hub.id}/` }];
 ---
 
@@ -17,7 +22,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: hub.name, href: `/${hub.i
   <div class="w-full px-4 py-8 sm:px-6 lg:px-8">
     <div class="flex flex-wrap items-center gap-3">
       <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{hub.name}</h1>
-      {hub.guide ? <Badge>1 guide</Badge> : <Badge variant="secondary" className="text-muted-foreground">Coming soon</Badge>}
+      {hub.guide ? <Badge><Count value={guideCount} label={guideCount === 1 ? 'guide' : 'guides'} /></Badge> : <Badge variant="secondary" className="text-muted-foreground">Coming soon</Badge>}
     </div>
     <p class="mt-3 max-w-prose text-lg text-muted-foreground">{hub.intro}</p>
 
@@ -29,7 +34,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: hub.name, href: `/${hub.i
             <CardHeader>
               <div class="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">{readMinutes(hub.guide)} min read</Badge>
-                <span class="text-xs text-muted-foreground">Updated {hub.guide.updated}</span>
+                {hub.guide.updated && <span class="text-xs text-muted-foreground">Updated {hub.guide.updated}</span>}
               </div>
               <CardTitle className="mt-2 text-xl">{hub.guide.title}</CardTitle>
               <CardDescription>{hub.guide.description}</CardDescription>
@@ -44,6 +49,17 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: hub.name, href: `/${hub.i
       </section>
     )}
 
+    {category && category.items.length > 0 && (
+      <section aria-labelledby="live" class="mt-10">
+        <h2 id="live" class="mb-4 text-2xl font-semibold">Live now <Badge variant="secondary"><Count value={category.items.length} label="live" /></Badge></h2>
+        <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {category.items.map((i) => (
+            <li><a href={i.path} class="block rounded-xl"><Card className="py-4 hover:bg-muted/50"><CardHeader className="px-4"><CardTitle className="text-base">{titleOf(i.name)}</CardTitle></CardHeader></Card></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <section aria-labelledby="planned" class="mt-10">
       <h2 id="planned" class="mb-4 text-2xl font-semibold">Planned</h2>
       <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -52,5 +68,6 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: hub.name, href: `/${hub.i
         ))}
       </ul>
     </section>
+    <div class="mt-8"><AsOf date={AS_OF} /></div>
   </div>
 </SiteLayout>

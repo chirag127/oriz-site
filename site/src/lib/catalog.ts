@@ -1,45 +1,101 @@
-// Build-time catalog. Counts come from the real sibling repos, not hand-entered values.
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { APPS } from './site';
+// Build-time catalog. Every count and tool list on the home page, the category hubs and /data/
+// comes from site/src/data/catalog.json (built from each child repo's oriz.json by scripts/build-catalog.mjs).
+import data from '../data/catalog.json';
+import { CATEGORY_HUBS } from './hubs';
 import { HUB_STATS, TOTAL_PUBLISHED_POSTS } from './posts';
 
-const root = resolve(process.cwd(), '../subs');
-const read = (p: string) => {
-  const f = resolve(root, p);
-  if (!existsSync(f)) throw new Error(`catalog: missing ${f}`);
-  return readFileSync(f, 'utf8');
-};
-const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
+export interface CatalogItem {
+  name: string;
+  path: string;
+  status: string;
+  reachable: boolean | null;
+}
+export interface CatalogEntry {
+  name: string;
+  path: string;
+  category: string;
+  description: string;
+  status: string;
+  icon: string;
+  reachable: boolean | null;
+  liveCount: number;
+  items: CatalogItem[];
+}
+export interface Catalog {
+  asOf: string;
+  categories: number;
+  items: number;
+  hubs: string[];
+  sitemaps: string[];
+  entries: CatalogEntry[];
+}
 
-export const financeCalcs = count(read('oriz-money/subs/oriz-money-tools/site/src/lib/catalogue.ts'), /live:\s*true/g);
-export const pdfTools = count(read('oriz-tools/subs/oriz-tools-files-pdf/site/src/lib/tools.ts'), /href:\s*'\/pdf\/[^']+\/'/g);
-const moneyHubs = new Set(['invest', 'tax', 'banking']);
-const moneyGuides = [...moneyHubs].reduce((n, h) => n + (HUB_STATS[h]?.count ?? 0), 0);
-const guides = TOTAL_PUBLISHED_POSTS;
+export const CATALOG = data as unknown as Catalog;
+/** Date the catalog was built (YYYY-MM-DD). Shown wherever a count is shown. */
+export const AS_OF: string = CATALOG.asOf;
 
-export interface Category { id: string; name: string; blurb: string; count: number; href?: string }
+const entryOf = (id: string): CatalogEntry | undefined => CATALOG.entries.find((e) => e.category === id);
 
-const raw: Category[] = [
-  { id: 'read', name: 'Read', blurb: 'Guides and long reads', count: guides, href: '/blog/' },
-  { id: 'watch', name: 'Watch', blurb: 'Videos and explainers', count: 1, href: '/watch/' },
-  { id: 'play', name: 'Play', blurb: 'Small browser games', count: 0 },
-  { id: 'learn', name: 'Learn', blurb: 'Courses and study aids', count: 0 },
-  { id: 'tools', name: 'Tools', blurb: 'PDF, image and text tools', count: pdfTools, href: '/tools/' },
-  { id: 'apps', name: 'Apps', blurb: 'Full apps by Oriz', count: APPS.length, href: '/apps/' },
-  { id: 'find', name: 'Find', blurb: 'Search and directories', count: 1, href: '/find/' },
-  { id: 'shop', name: 'Shop', blurb: 'Compare before you buy', count: 1, href: '/shop/' },
-  { id: 'social', name: 'Social', blurb: 'Community and sharing', count: 0 },
-  { id: 'money', name: 'Money', blurb: 'Calculators and money guides', count: financeCalcs + moneyGuides, href: '/money/' },
-  { id: 'health', name: 'Health', blurb: 'Health guides with sources', count: 0, href: '/health/' },
-  { id: 'work', name: 'Work', blurb: 'Jobs and careers', count: 1, href: '/work/' },
-  { id: 'civic', name: 'Civic', blurb: 'Government services', count: 0, href: '/civic/' },
-  { id: 'causes', name: 'Causes', blurb: 'Ways to help', count: 1, href: '/causes/' },
-  { id: 'travel', name: 'Travel', blurb: 'Trips and planning', count: 1, href: '/travel/' },
-  { id: 'home', name: 'Home', blurb: 'House and family', count: 1, href: '/home/' },
-  { id: 'tech', name: 'Tech', blurb: 'Developer tools', count: 1, href: '/tech/' },
-  { id: 'personal', name: 'Personal', blurb: 'Notes and your data', count: 1, href: '/personal/' },
-];
+/** Live items of a category that answered 200 when the catalog was built. */
+export const liveItems = (id: string): CatalogItem[] =>
+  (entryOf(id)?.items ?? []).filter((i) => i.status === 'live' && i.reachable !== false);
 
-export const CATEGORIES = [...raw.filter((c) => c.count > 0), ...raw.filter((c) => c.count === 0)];
-export const MONEY = { calculators: financeCalcs, guides: moneyGuides };
+/** Folder names such as "files pdf" become a readable title. */
+export const titleOf = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);
+
+export interface Category {
+  id: string;
+  name: string;
+  blurb: string;
+  count: number;
+  href: string;
+  items: CatalogItem[];
+}
+
+const META = [
+  { id: 'read', name: 'Read', blurb: 'Guides and long reads', href: '/blog/' },
+  { id: 'watch', name: 'Watch', blurb: 'Videos and explainers' },
+  { id: 'play', name: 'Play', blurb: 'Small browser games' },
+  { id: 'learn', name: 'Learn', blurb: 'Courses and study aids' },
+  { id: 'tools', name: 'Tools', blurb: 'PDF, image and text tools' },
+  { id: 'apps', name: 'Apps', blurb: 'Full apps by Oriz' },
+  { id: 'find', name: 'Find', blurb: 'Search and directories' },
+  { id: 'shop', name: 'Shop', blurb: 'Compare before you buy' },
+  { id: 'social', name: 'Social', blurb: 'Community and sharing' },
+  { id: 'money', name: 'Money', blurb: 'Calculators and money guides' },
+  { id: 'health', name: 'Health', blurb: 'Health guides with sources' },
+  { id: 'work', name: 'Work', blurb: 'Jobs and careers' },
+  { id: 'civic', name: 'Civic', blurb: 'Government services' },
+  { id: 'causes', name: 'Causes', blurb: 'Ways to help' },
+  { id: 'travel', name: 'Travel', blurb: 'Trips and planning' },
+  { id: 'home', name: 'Home', blurb: 'House and family' },
+  { id: 'tech', name: 'Tech', blurb: 'Developer tools' },
+  { id: 'personal', name: 'Personal', blurb: 'Notes and your data' },
+] as const;
+
+/** Blog hubs whose posts count toward Money. */
+const MONEY_HUBS = ['invest', 'tax', 'banking'] as const;
+export const MONEY_GUIDES: number = MONEY_HUBS.reduce((n, h) => n + (HUB_STATS[h]?.count ?? 0), 0);
+
+function countOf(id: string): number {
+  if (id === 'read') return TOTAL_PUBLISHED_POSTS;
+  const guide = CATEGORY_HUBS.some((h) => h.id === id && h.guide) ? 1 : 0;
+  return liveItems(id).length + guide + (id === 'money' ? MONEY_GUIDES : 0);
+}
+
+const raw: Category[] = META.map((m) => ({
+  ...m,
+  href: 'href' in m ? m.href : `/${m.id}/`,
+  count: countOf(m.id),
+  items: liveItems(m.id),
+}));
+
+/** Categories with something live first, then the coming-soon ones. */
+export const CATEGORIES: Category[] = [...raw.filter((c) => c.count > 0), ...raw.filter((c) => c.count === 0)];
+
+export const categoryOf = (id: string): Category | undefined => raw.find((c) => c.id === id);
+
+/** Every live tool, section and calculator group across the catalog. */
+export const ALL_LIVE_ITEMS: (CatalogItem & { group: string })[] = CATALOG.entries.flatMap((e) =>
+  e.items.filter((i) => i.status === 'live' && i.reachable !== false).map((i) => ({ ...i, group: e.name })),
+);

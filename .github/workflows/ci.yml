@@ -5,6 +5,13 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Daily rebuild: reads every child repo oriz.json from GitHub, probes oriz.in, then deploy.yml publishes it.
+  schedule:
+    - cron: "17 2 * * *"
+  # Optional: a child repo can send repository_dispatch type oriz-child-updated after a push (needs a token secret there).
+  repository_dispatch:
+    types: [oriz-child-updated]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,19 +39,6 @@ jobs:
           repository: chirag127/oriz-read-guides
           path: .oriz-guides
           submodules: false
-      # catalog.ts counts tools from two nested sub repos. Fetch only those files.
-      - uses: actions/checkout@v7
-        with:
-          repository: chirag127/oriz-money-tools
-          path: subs/oriz-money/subs/oriz-money-tools
-          sparse-checkout: site/src/lib/catalogue.ts
-          submodules: false
-      - uses: actions/checkout@v7
-        with:
-          repository: chirag127/oriz-tools-files-pdf
-          path: subs/oriz-tools/subs/oriz-tools-files-pdf
-          sparse-checkout: site/src/lib/tools.ts
-          submodules: false
       - uses: pnpm/action-setup@v6
         with:
           version: 12.28.0
@@ -61,6 +55,10 @@ jobs:
       - run: pnpm --filter "@chirag127/oriz-shell" build
         working-directory: subs/oriz-kit
       - run: pnpm install --frozen-lockfile
+        working-directory: site
+      - name: Refresh the catalog from the child repos
+        if: github.event_name != 'push' && github.event_name != 'pull_request'
+        run: node ../scripts/build-catalog.mjs --remote --probe
         working-directory: site
       - run: pnpm build
         working-directory: site
@@ -79,7 +77,7 @@ jobs:
           NEXT_PUBLIC_SENTRY_RELEASE: oriz-in@${{ github.sha }}
           NEXT_PUBLIC_FCM_VAPID_KEY: ${{ secrets.NEXT_PUBLIC_FCM_VAPID_KEY }}
       - uses: actions/upload-artifact@v5
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         with:
           name: out
           path: site/dist
