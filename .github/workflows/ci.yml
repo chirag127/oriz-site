@@ -43,7 +43,7 @@ jobs:
             subs/oriz-kit/pnpm-lock.yaml
             site/pnpm-lock.yaml
       # Kit step: install and build @chirag127/oriz-shell (site/ links it, and it ships dist/).
-      - run: pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..."
+      - run: pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."
         working-directory: subs/oriz-kit
       - run: pnpm --filter "@chirag127/oriz-shell" build
         working-directory: subs/oriz-kit
