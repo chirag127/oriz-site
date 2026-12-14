@@ -3,7 +3,6 @@ dist/
 .astro/
 .wrangler/
 
-pnpm-workspace.yaml
 .playwright-cli/
 node_modules/
 dist/
