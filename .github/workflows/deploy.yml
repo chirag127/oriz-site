@@ -41,7 +41,8 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       # Static assets only: no main script, so no request runs Worker code.
-      - run: pnpm exec wrangler deploy
+      # Real Worker `oriz-in` on the oriz.in custom domain (same config scripts/deploy.mjs oriz-in stages).
+      - run: pnpm exec wrangler deploy --config wrangler.prod.jsonc
         working-directory: site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
