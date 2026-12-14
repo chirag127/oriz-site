@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SettingsPanel from '../../components/SettingsPanel.tsx';
+---
+<SiteLayout title="Settings | Oriz" description="Theme, text size, sync and data export for Oriz. Everything is stored in your browser." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Settings', href: '/settings/' }]}>
+  <div class="w-full space-y-6">
+    <header>
+      <h1 class="text-3xl font-bold tracking-tight">Settings</h1>
+      <p class="mt-2 max-w-prose text-muted-foreground">These choices are saved in this browser only. We have no servers of our own, so nothing here leaves your device unless you export it.</p>
+    </header>
+    <SettingsPanel client:load />
+  </div>
+</SiteLayout>

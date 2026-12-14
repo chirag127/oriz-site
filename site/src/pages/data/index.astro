@@ -1,0 +1,40 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { guidesDir, TOTAL_PUBLISHED_POSTS } from '../../lib/posts';
+import { APPS, HUBS } from '../../lib/site';
+import { CATEGORIES } from '../../lib/catalog';
+
+const day = (d: Date) => d.toISOString().slice(0, 10);
+const feedDate = day(statSync(resolve(guidesDir(), 'data', 'blog-feed.json')).mtime);
+const built = day(new Date());
+const toolCount = APPS.reduce((n, a) => n + a.tools.length, 0);
+const rows = [
+  { name: 'Guide feed', what: `${TOTAL_PUBLISHED_POSTS} published guides across ${HUBS.length} hubs. Used for guide counts and latest notes on the home page.`, source: 'oriz-guides, data/blog-feed.json', updated: feedDate },
+  { name: 'Category list', what: `${CATEGORIES.length} categories with live counts, read from the category repos when the site is built.`, source: 'Category repos in this project', updated: built },
+  { name: 'Tool list', what: `${toolCount} tool pages listed in ${APPS.length} app groups.`, source: 'lib/site.ts in this repo', updated: built },
+  { name: 'Your settings and notes', what: 'Theme, text size, sync choice and notes.', source: 'Your browser storage. Never sent to us.', updated: 'Changes when you change them' },
+];
+---
+<SiteLayout title="Data | Oriz" description="Where Oriz data comes from and when it was last updated." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Data', href: '/data/' }]}>
+  <div class="w-full space-y-6">
+    <header>
+      <h1 class="text-3xl font-bold tracking-tight">Data</h1>
+      <p class="mt-2 max-w-prose text-muted-foreground">The data behind this site, where it comes from, and when it was last updated. The site is rebuilt from these sources; dates are in YYYY-MM-DD.</p>
+    </header>
+    <div class="overflow-x-auto rounded-xl border">
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">Data sources and update times</caption>
+        <thead class="bg-muted/50"><tr><th scope="col" class="p-3">Data</th><th scope="col" class="p-3">What it holds</th><th scope="col" class="p-3">Source</th><th scope="col" class="p-3">Last updated</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class="border-t align-top"><th scope="row" class="p-3 font-medium">{r.name}</th><td class="p-3">{r.what}</td><td class="p-3 text-muted-foreground">{r.source}</td><td class="p-3 whitespace-nowrap"><Badge variant="secondary">{r.updated}</Badge></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="max-w-prose text-sm text-muted-foreground">Last site build: {built}. Open data files are published in the <a class="underline" href="https://github.com/chirag127/oriz-site">GitHub repository</a>.</p>
+  </div>
+</SiteLayout>

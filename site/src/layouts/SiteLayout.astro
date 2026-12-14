@@ -36,6 +36,10 @@ const footerLinks: readonly NavItem[] = [
 
 const footerMore: readonly NavItem[] = [
   { label: 'About', href: '/about/' },
+  { label: 'Help', href: '/help/' },
+  { label: 'Settings', href: '/settings/' },
+  { label: 'Notes', href: '/notes/' },
+  { label: 'Data', href: '/data/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Legal', href: '/legal/' },
   { label: 'GitHub', href: SITE.repo },
@@ -53,6 +57,14 @@ const footerMore: readonly NavItem[] = [
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline>
+      (() => {
+        try {
+          const p = { small: 90, large: 115, xlarge: 130 }[localStorage.getItem('oriz-text-size')];
+          if (p) document.documentElement.style.fontSize = p + '%';
+        } catch {}
+      })();
+    </script>
   </Fragment>
 
   <Header

@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import NotesApp from '../../components/NotesApp.tsx';
+---
+<SiteLayout title="Notes | Oriz" description="Private notes that live in your browser. Export them as JSON or Markdown any time." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Notes', href: '/notes/' }]}>
+  <div class="w-full space-y-6">
+    <header>
+      <h1 class="text-3xl font-bold tracking-tight">Notes</h1>
+      <p class="mt-2 max-w-prose text-muted-foreground">Notes are saved in this browser on this device. Clearing site data deletes them, so export a copy to keep it safe.</p>
+    </header>
+    <NotesApp client:load />
+  </div>
+</SiteLayout>
