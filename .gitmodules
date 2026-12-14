@@ -58,3 +58,6 @@
 [submodule "subs/oriz-status"]
 	path = subs/oriz-status
 	url = https://github.com/chirag127/oriz-status.git
+[submodule "subs/oriz-screen-watch"]
+	path = subs/oriz-screen-watch
+	url = https://github.com/chirag127/oriz-screen-watch.git

@@ -18,3 +18,5 @@ tsconfig.tsbuildinfo
 # encrypted env files
 .env.enc
 **/.env.enc
+
+.stage/

@@ -1,0 +1,94 @@
+// Deploy table: one static-assets Worker per site. Folder = repo name under subs/.
+const cat = (repo, prefix, extra = {}) => ({ name: `oriz-site-${prefix}`, dir: `subs/${repo}/site`, prefix, ...extra });
+const tool = (x, extra = {}) => ({ name: `oriz-site-tools-${x}`, dir: `subs/oriz-tools/subs/oriz-tools-${x}/site`, prefix: `tools/${x}`, ...extra });
+export const SITES = [
+  { name: 'oriz-in', dir: 'site', prefix: '', asIs: true, noRoutes: true },
+  cat('oriz-apps', 'apps'),
+  cat('oriz-causes', 'causes', { baseArg: '/causes' }),
+  cat('oriz-civic', 'civic'),
+  cat('oriz-find', 'find'),
+  cat('oriz-health', 'health'),
+  cat('oriz-home-living', 'home'),
+  cat('oriz-learn', 'learn'),
+  { ...cat('oriz-money', 'money'), name: 'oriz-money' },
+  cat('oriz-personal', 'personal'),
+  { ...cat('oriz-play', 'play'), name: 'oriz-play', noBuild: true },
+  cat('oriz-read', 'read'),
+  cat('oriz-shop', 'shop'),
+  cat('oriz-social', 'social'),
+  cat('oriz-tech', 'tech'),
+  cat('oriz-tools', 'tools'),
+  cat('oriz-travel', 'travel'),
+  cat('oriz-watch', 'watch'),
+  cat('oriz-work', 'work'),
+  cat('oriz-kit', 'docs'),
+  { name: 'oriz-site-guides', dir: 'subs/oriz-read/subs/oriz-read-guides/site', prefix: '', asIs: true, patterns: ['blog', 'guides', 'notes'] },
+  ...['ai', 'audio', 'calc', 'convert', 'design', 'dev', 'files', 'images', 'security', 'text', 'video', 'web'].map((x) => tool(x)),
+  { name: 'oriz-site-tools-files-pdf', dir: 'subs/oriz-tools/subs/oriz-tools-files-pdf/site', prefix: 'tools/files/pdf' },
+  { name: 'oriz-site-screen-watch', dir: 'subs/oriz-screen-watch/site', prefix: '', asIs: true, host: 'screen-watch.oriz.in' },
+];
+
+// Round 1 crawl fixes: money sub-sites, watch order, chat, and redirect generators.
+import { existsSync as ex, readdirSync as rd, readFileSync as rf } from 'node:fs';
+import { join as j, resolve as rs } from 'node:path';
+const R = rs(import.meta.dirname, '..');
+const M = 'subs/oriz-money/subs/oriz-money-';
+SITES.push(
+  { name: 'oriz-site-money-tools', dir: `${M}tools/site`, prefix: 'money/tools', baseArg: '/money/tools' },
+  { name: 'oriz-site-money-broker-compare', dir: `${M}broker-compare/site`, prefix: 'money/broker-compare', baseArg: '/money/broker-compare' },
+  { name: 'oriz-site-money-finance-compare', dir: `${M}finance-compare/site`, prefix: 'money/finance-compare', baseArg: '/money/finance-compare' },
+  { name: 'oriz-site-money-markets', dir: `${M}markets/site`, prefix: 'money/markets' },
+  { name: 'oriz-site-money-cards', dir: `${M}cards/site`, prefix: 'money/cards' },
+  { name: 'oriz-site-watch-order', dir: 'subs/oriz-watch/subs/oriz-watch-order/site', prefix: 'watch/order' },
+  { name: 'oriz-site-apps-chat', dir: 'subs/oriz-apps/subs/oriz-apps-chat/site', prefix: 'apps/chat', noBuild: true },
+);
+const byName = Object.fromEntries(SITES.map((s) => [s.name, s]));
+byName['oriz-site-guides'].extraRedirects = () => {
+  const base = j(R, 'subs/oriz-read/subs/oriz-read-guides/site/out/blog/study');
+  const seen = new Set(); const out = [];
+  if (!ex(base)) return out;
+  for (const cat of rd(base)) {
+    if (!ex(j(base, cat, 'index.html')) && !ex(j(base, cat))) continue;
+    let items = []; try { items = rd(j(base, cat)); } catch {}
+    for (const slug of items) if (ex(j(base, cat, slug, 'index.html')) && !seen.has(slug)) { seen.add(slug); out.push(`/blog/${slug}/ /blog/study/${cat}/${slug}/ 301`); }
+  }
+  return out;
+};
+byName['oriz-money'].extraRedirects = () => {
+  const lines = rf(j(R, 'site/public/_redirects'), 'utf8').split(/\r?\n/).filter((l) => /^\/money\/[a-z0-9-]+\/ \/money\/calculators\//.test(l));
+  return [...lines.map((l) => l.replace('/money/calculators/', '/money/tools/calculators/')), '/money/calculators/* /money/tools/calculators/:splat 301'];
+};
+
+// Round 2 crawl fixes: prefix root-absolute links that the sub-sites hard-code.
+byName['oriz-site-money-tools'].rewrite = (h) => h.replace(/(href|action)="\/(calculators|about|contact|corrections|editorial-policy|methodology|guides|account|dashboard|rss\.xml|atom\.xml)(["\/])/g, '$1="/money/tools/$2$3');
+byName['oriz-site-watch-order'].rewrite = (h, out) => {
+  const slugs = rd(out).filter((x) => !['watch', '_astro'].includes(x) && ex(j(out, x, 'index.html')));
+  const re = new RegExp(`(href)="/(${slugs.join('|')})/`, 'g');
+  return h.replace(re, '$1="/watch/order/$2/');
+};
+byName['oriz-site-apps-chat'].rewrite = (h) => h.replace(/href="\/icons\/icon-192\.png"/g, 'href="/apps/chat/icons/icon.svg"');
+byName['oriz-site-money-markets'].extraRedirects = () => ['/money/markets/nifty-signal/ /money/markets/ 301', '/money/markets/mmi/ /money/markets/ 301'];
+
+// Round 2b: legacy single-page redirects are applied inside the guides HTML and the money Worker,
+// because legacy Workers still own /text, /dev-tools, /design, /images and /learning.
+const legacy = () => {
+  const map = new Map();
+  for (const l of [...rf(j(R, 'scripts/legacy-redirects.txt'), 'utf8').split(/\r?\n/), ...rf(j(R, 'site/public/_redirects'), 'utf8').split(/\r?\n/)]) {
+    const m = l.match(/^(\/[a-z0-9/-]+\/) (\/[a-z0-9/-]+\/) 301$/);
+    if (!m || !/^\/(text|dev-tools|documents|images|design|learning|data|money)\//.test(m[1])) continue;
+    map.set(m[1], m[2].replace('/money/calculators/', '/money/tools/calculators/'));
+  }
+  return map;
+};
+byName['oriz-money'].extraRedirects = () => [
+  ...[...legacy()].filter(([a]) => a.startsWith('/money/')).map(([a, b]) => `${a} ${b} 301`),
+  '/money/calculators/* /money/tools/calculators/:splat 301',
+];
+byName['oriz-site-money-markets'].extraRedirects = () => ['/money/markets/nifty-signal/ /money/markets/ 301', '/money/markets/mmi/ /money/markets/ 301', '/money/markets/ipo/ /money/markets/ 301'];
+byName['oriz-site-guides'].rewrite = (h) => {
+  const map = legacy();
+  return h.replace(/href="(\/[a-z0-9/-]+\/)"/g, (m, p) => (map.has(p) ? `href="${map.get(p)}"` : m));
+};
+
+const wo = byName['oriz-site-watch-order'].rewrite;
+byName['oriz-site-watch-order'].rewrite = (h, out) => wo(h, out).replace(/(https:\/\/oriz\.in)\/(?!watch\/)([a-z0-9-]+)\//g, (m, o, sl) => (ex(j(out, sl, 'index.html')) ? o + '/watch/order/' + sl + '/' : m));
