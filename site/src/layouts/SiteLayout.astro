@@ -5,7 +5,9 @@ import Footer from '@chirag127/oriz-shell/Footer.astro';
 import Header from '@chirag127/oriz-shell/Header.astro';
 import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
 import type { NavItem } from '@chirag127/oriz-shell';
-import { APPS, SITE } from '../lib/site';
+import { SITE } from '../lib/site';
+import { CATEGORIES } from '../lib/catalog';
+const catNav: readonly NavItem[] = CATEGORIES.map((c) => ({ label: c.name, href: c.href ?? `/${c.id}/` }));
 
 export interface Props {
   title: string;
@@ -26,11 +28,11 @@ const headerNav: readonly NavItem[] = [
 
 const sidebarItems: readonly NavItem[] = [
   { label: 'All categories', href: '/' },
-  ...APPS.map((a) => ({ label: a.name, href: a.href })),
+  ...catNav,
 ];
 
 const footerLinks: readonly NavItem[] = [
-  ...APPS.map((a) => ({ label: a.name, href: a.href })),
+  ...catNav,
   { label: 'Guide hubs', href: '/blog/' },
 ];
 
