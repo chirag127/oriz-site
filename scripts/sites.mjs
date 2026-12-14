@@ -93,3 +93,16 @@ byName['oriz-site-guides'].rewrite = (h) => {
 
 const wo = byName['oriz-site-watch-order'].rewrite;
 byName['oriz-site-watch-order'].rewrite = (h, out) => wo(h, out).replace(/(https:\/\/oriz\.in)\/(?!watch\/)([a-z0-9-]+)\//g, (m, o, sl) => (ex(j(out, sl, 'index.html')) ? o + '/watch/order/' + sl + '/' : m));
+
+// Blog hubs: each hub keeps its own existing oriz-blog-* Worker and serves oriz.in/blog/<hub>/.
+const G = 'subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-';
+const hub = (repo, slug, sub = '') => ({ name: `oriz-blog-${slug}`, dir: `${G}${repo}/site${sub ? '/' + sub : ''}`, prefix: `blog/${slug}` });
+SITES.push(
+  hub('banking', 'banking'), hub('gov', 'gov'), hub('learn', 'learn'),
+  hub('careers', 'careers', 'careers'), hub('careers', 'business', 'business'),
+  hub('health', 'health', 'health'), hub('health', 'family', 'family'),
+  hub('home', 'home', 'home'), hub('home', 'food', 'food'), hub('home', 'style', 'style'),
+  hub('invest', 'invest', 'invest'), hub('invest', 'tax', 'tax'),
+  hub('tech', 'tech', 'tech'), hub('tech', 'ai', 'ai'),
+  hub('travel', 'travel', 'travel'), hub('travel', 'leisure', 'leisure'),
+);
