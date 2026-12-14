@@ -5,7 +5,8 @@
   "scripts": {
     "build": "astro build",
     "preview": "astro preview --port 4340",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs",
+    "prebuild": "node ../scripts/build-catalog.mjs && node --test ../scripts/"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

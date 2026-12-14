@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "oriz.json",
+  "type": "object",
+  "required": ["name", "path", "category", "description", "items", "status", "icon"],
+  "properties": {
+    "name": { "type": "string" },
+    "path": { "type": "string", "pattern": "^/.*/$" },
+    "category": { "type": "string" },
+    "description": { "type": "string" },
+    "status": { "enum": ["live", "planned", "hold"] },
+    "icon": { "type": "string" },
+    "items": { "type": "array", "items": { "type": "object", "required": ["name", "path", "status"],
+      "properties": { "name": { "type": "string" }, "path": { "type": "string" }, "status": { "enum": ["live", "planned", "hold"] } } } }
+  }
+}

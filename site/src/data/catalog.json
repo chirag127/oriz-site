@@ -1,0 +1,573 @@
+{
+  "asOf": "2026-12-14",
+  "categories": 21,
+  "items": 48,
+  "entries": [
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Apps",
+      "path": "/apps/",
+      "category": "apps",
+      "description": "Umbrella repository for the Oriz tool apps.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": "chat",
+          "path": "/apps/chat/",
+          "status": "live"
+        },
+        {
+          "name": "desktop oriz screen watch",
+          "path": "/apps/desktop-oriz-screen-watch/",
+          "status": "live"
+        },
+        {
+          "name": "native",
+          "path": "/apps/native/",
+          "status": "planned"
+        },
+        {
+          "name": "oriz cards",
+          "path": "/apps/oriz-cards/",
+          "status": "live"
+        },
+        {
+          "name": "oriz design",
+          "path": "/apps/oriz-design/",
+          "status": "live"
+        },
+        {
+          "name": "oriz dev tools",
+          "path": "/apps/oriz-dev-tools/",
+          "status": "live"
+        },
+        {
+          "name": "oriz documents",
+          "path": "/apps/oriz-documents/",
+          "status": "live"
+        },
+        {
+          "name": "oriz images",
+          "path": "/apps/oriz-images/",
+          "status": "live"
+        },
+        {
+          "name": "oriz text",
+          "path": "/apps/oriz-text/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 8
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Causes",
+      "path": "/causes/",
+      "category": "causes",
+      "description": "Causes category for ORIZ. This repo is a placeholder for the category site. It is part of the ORIZ move plan and has no content yet.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/causes/.gitkeep/",
+          "status": "planned"
+        },
+        {
+          "name": "support",
+          "path": "/causes/support/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 1
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Civic",
+      "path": "/civic/",
+      "category": "civic",
+      "description": "ORIZ civic category. Status: Coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/civic/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Find",
+      "path": "/find/",
+      "category": "find",
+      "description": "Category repo for ORIZ find tools. Coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/find/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Health",
+      "path": "/health/",
+      "category": "health",
+      "description": "ORIZ health category. Status: Coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/health/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Home",
+      "path": "/home/",
+      "category": "home",
+      "description": "ORIZ home and living category (coming soon)",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/home/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Docs",
+      "path": "/docs/",
+      "category": "docs",
+      "description": "Shared npm packages for `oriz.in` sites built with Next.js 16 App Router as static exports.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": "packages ai",
+          "path": "/docs/packages-ai/",
+          "status": "live"
+        },
+        {
+          "name": "api",
+          "path": "/docs/api/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 2
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Learn",
+      "path": "/learn/",
+      "category": "learn",
+      "description": "Learning content for ORIZ. Public.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": "study aids flashcards",
+          "path": "/learn/study-aids-flashcards/",
+          "status": "live"
+        },
+        {
+          "name": "study aids learning",
+          "path": "/learn/study-aids-learning/",
+          "status": "live"
+        },
+        {
+          "name": "study aids notes solutions",
+          "path": "/learn/study-aids-notes-solutions/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 3
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Money",
+      "path": "/money/",
+      "category": "money",
+      "description": "The money category of ORIZ. Calculators live in tools, market pages live in markets.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": "broker compare",
+          "path": "/money/broker-compare/",
+          "status": "live"
+        },
+        {
+          "name": "cards",
+          "path": "/money/cards/",
+          "status": "live"
+        },
+        {
+          "name": "finance compare",
+          "path": "/money/finance-compare/",
+          "status": "live"
+        },
+        {
+          "name": "markets",
+          "path": "/money/markets/",
+          "status": "live"
+        },
+        {
+          "name": "tools",
+          "path": "/money/tools/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 5
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Personal",
+      "path": "/personal/",
+      "category": "personal",
+      "description": "ORIZ personal category. Coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/personal/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Play",
+      "path": "/play/",
+      "category": "play",
+      "description": "Free browser games, word puzzles, story dice and AI characters for [oriz.in/play/](https://oriz.in/play/).",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": "games",
+          "path": "/play/games/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 1
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Read",
+      "path": "/read/",
+      "category": "read",
+      "description": "The read category for ORIZ.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/read/.gitkeep/",
+          "status": "planned"
+        },
+        {
+          "name": "guides",
+          "path": "/read/guides/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 1
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Apps",
+      "path": "/apps/",
+      "category": "apps",
+      "description": "[![test](https://github.com/chirag127/oriz-screen-watch/actions/workflows/test.yml/badge.svg)](https://github.com/chirag127/oriz-screen-watch/actions/workflows/",
+      "status": "live",
+      "icon": "folder",
+      "items": [],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Shop",
+      "path": "/shop/",
+      "category": "shop",
+      "description": "ORIZ shop category. Coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/shop/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Social",
+      "path": "/social/",
+      "category": "social",
+      "description": "ORIZ social category. Holds the community features (comments, discussion pages) for the ORIZ sites.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/social/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Status",
+      "path": "/status/",
+      "category": "status",
+      "description": "**Custom uptime + status page for the oriz.in fleet — Cloudflare Workers cron + KV, Astro static front-end.**",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/status/.gitkeep/",
+          "status": "planned"
+        },
+        {
+          "name": "sign-in",
+          "path": "/status/sign-in/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 1
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Tech",
+      "path": "/tech/",
+      "category": "tech",
+      "description": "ORIZ tech category: developer tools and safer everyday technology.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/tech/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Tools",
+      "path": "/tools/",
+      "category": "tools",
+      "description": "Category repo for ORIZ tools. Status: Coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": "ai",
+          "path": "/tools/ai/",
+          "status": "live"
+        },
+        {
+          "name": "audio",
+          "path": "/tools/audio/",
+          "status": "live"
+        },
+        {
+          "name": "calc",
+          "path": "/tools/calc/",
+          "status": "live"
+        },
+        {
+          "name": "convert",
+          "path": "/tools/convert/",
+          "status": "live"
+        },
+        {
+          "name": "converters convert",
+          "path": "/tools/converters-convert/",
+          "status": "live"
+        },
+        {
+          "name": "design",
+          "path": "/tools/design/",
+          "status": "live"
+        },
+        {
+          "name": "design color",
+          "path": "/tools/design-color/",
+          "status": "live"
+        },
+        {
+          "name": "design diagram",
+          "path": "/tools/design-diagram/",
+          "status": "live"
+        },
+        {
+          "name": "dev",
+          "path": "/tools/dev/",
+          "status": "live"
+        },
+        {
+          "name": "files",
+          "path": "/tools/files/",
+          "status": "live"
+        },
+        {
+          "name": "files pdf",
+          "path": "/tools/files-pdf/",
+          "status": "live"
+        },
+        {
+          "name": "generators qr",
+          "path": "/tools/generators-qr/",
+          "status": "live"
+        },
+        {
+          "name": "images",
+          "path": "/tools/images/",
+          "status": "live"
+        },
+        {
+          "name": "media img",
+          "path": "/tools/media-img/",
+          "status": "live"
+        },
+        {
+          "name": "media tts",
+          "path": "/tools/media-tts/",
+          "status": "live"
+        },
+        {
+          "name": "productivity invoice",
+          "path": "/tools/productivity-invoice/",
+          "status": "live"
+        },
+        {
+          "name": "productivity resume",
+          "path": "/tools/productivity-resume/",
+          "status": "live"
+        },
+        {
+          "name": "security",
+          "path": "/tools/security/",
+          "status": "live"
+        },
+        {
+          "name": "security hash",
+          "path": "/tools/security-hash/",
+          "status": "live"
+        },
+        {
+          "name": "text",
+          "path": "/tools/text/",
+          "status": "live"
+        },
+        {
+          "name": "text md",
+          "path": "/tools/text-md/",
+          "status": "live"
+        },
+        {
+          "name": "video",
+          "path": "/tools/video/",
+          "status": "live"
+        },
+        {
+          "name": "web",
+          "path": "/tools/web/",
+          "status": "live"
+        },
+        {
+          "name": "web dev dev",
+          "path": "/tools/web-dev-dev/",
+          "status": "live"
+        },
+        {
+          "name": "web dev json",
+          "path": "/tools/web-dev-json/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 25
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Travel",
+      "path": "/travel/",
+      "category": "travel",
+      "description": "Travel category for ORIZ. Coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/travel/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Watch",
+      "path": "/watch/",
+      "category": "watch",
+      "description": "The watch category for ORIZ. Video and live viewing guides. Status: coming soon.",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/watch/.gitkeep/",
+          "status": "planned"
+        },
+        {
+          "name": "order",
+          "path": "/watch/order/",
+          "status": "live"
+        }
+      ],
+      "liveCount": 1
+    },
+    {
+      "$schema": "https://oriz.in/oriz.schema.json",
+      "name": "Work",
+      "path": "/work/",
+      "category": "work",
+      "description": "Category work for ORIZ. This repo holds the shared work notes and planning",
+      "status": "live",
+      "icon": "folder",
+      "items": [
+        {
+          "name": ".gitkeep",
+          "path": "/work/.gitkeep/",
+          "status": "planned"
+        }
+      ],
+      "liveCount": 0
+    }
+  ]
+}
