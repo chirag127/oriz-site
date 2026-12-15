@@ -1,4 +1,5 @@
 ---
+import ShareButtons from '@chirag127/oriz-shell/ShareButtons.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { SITE } from '../../lib/site';
 import Faq from '../../components/Faq.tsx';
@@ -44,5 +45,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f
       <h2 id="contact" class="mb-4 text-2xl font-semibold">Contact</h2>
       <p class="max-w-prose">Found a bug or have a question? Open an issue on <a class="underline" href={issues}>GitHub</a>. See also the <a class="underline" href="/contact/">contact page</a> and the <a class="underline" href="/privacy/">privacy page</a>.</p>
     </section>
+    <div class="mt-12"><ShareButtons title="Oriz help" /></div>
   </div>
 </SiteLayout>

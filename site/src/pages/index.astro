@@ -1,4 +1,5 @@
 ---
+import ShareButtons from '@chirag127/oriz-shell/ShareButtons.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomeSearch from '../components/HomeSearch.tsx';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
@@ -82,5 +83,6 @@ const grid3 = 'grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3';
         {trust.map((t) => <div class="flex items-center gap-3"><t.icon className="size-5 text-primary" aria-hidden="true" /><span class="text-sm font-medium">{t.text}</span></div>)}
       </CardContent></Card>
     </section>
+    <div class="mt-12"><ShareButtons title="Oriz: free tools and guides" /></div>
   </div>
 </SiteLayout>

@@ -1,4 +1,5 @@
 ---
+import ShareButtons from '@chirag127/oriz-shell/ShareButtons.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { Badge } from '@chirag127/oriz-shell/ui/badge';
 import { TOTAL_PUBLISHED_POSTS, FEED_AS_OF } from '../../lib/posts';
@@ -31,5 +32,6 @@ const rows = [
       </table>
     </div>
     <p class="max-w-prose text-sm text-muted-foreground">Catalog as of {AS_OF}. Open data files are published in the <a class="underline" href="https://github.com/chirag127/oriz-site">GitHub repository</a>.</p>
+    <div class="mt-12"><ShareButtons title="Oriz open data" /></div>
   </div>
 </SiteLayout>
