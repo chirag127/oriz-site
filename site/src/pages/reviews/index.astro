@@ -1,0 +1,40 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ReviewPage from '@chirag127/oriz-shell/ReviewPage.astro';
+
+const checked = '2026-12-16';
+const needs = [
+  { id: 'jobs', need: 'Jobs', pick: 'Use NCS to search. For UPSC posts, apply only on upsc.gov.in.', sources: ['https://www.ncs.gov.in/', 'https://upsc.gov.in/'], options: [
+    { name: 'National Career Service (NCS)', href: 'https://www.ncs.gov.in/', pros: ['Government job portal', 'Has government and private listings', 'Free career services'], cons: ['A listing does not prove the employer is real', 'Fake sites copy its name'] },
+    { name: 'UPSC', href: 'https://upsc.gov.in/', pros: ['Official notices for UPSC exams and posts'], cons: ['Covers only UPSC, not state or private jobs'] } ] },
+  { id: 'apprenticeships', need: 'Apprenticeships and skills', pick: 'Use Apprenticeship India for paid training places.', sources: ['https://www.apprenticeshipindia.gov.in/'], options: [
+    { name: 'Apprenticeship India', href: 'https://www.apprenticeshipindia.gov.in/', pros: ['Official apprenticeship portal', 'Candidates and employers register in one place'], cons: ['Only apprenticeships, not full-time jobs'] } ] },
+  { id: 'trains', need: 'Train booking', pick: 'Book on IRCTC. Use RailOne for status and PNR on your phone.', sources: ['https://www.irctc.co.in/', 'https://railmadad.indianrailways.gov.in/madad/final/foishome.jsp'], options: [
+    { name: 'IRCTC', href: 'https://www.irctc.co.in/', pros: ['Official railway booking site'], cons: ['Busy at tatkal time', 'Check fees on the site before you pay'] },
+    { name: 'RailOne (Indian Railways app)', href: 'https://railmadad.indianrailways.gov.in/madad/final/foishome.jsp', pros: ['Official app for tickets, train status, PNR and food'], cons: ['An app, not a website'] } ] },
+  { id: 'govt', need: 'Government services', pick: 'Use UMANG for services and DigiLocker for documents.', sources: ['https://web.umang.gov.in/', 'https://www.digilocker.gov.in/'], options: [
+    { name: 'UMANG', href: 'https://web.umang.gov.in/', pros: ['Central and state services in one app'], cons: ['Each department runs its own service, so quality varies'] },
+    { name: 'DigiLocker', href: 'https://www.digilocker.gov.in/', pros: ['Official digital copies of documents like marksheets'], cons: ['Not every document is available'] } ] },
+  { id: 'courses', need: 'Free online courses', pick: 'Start with SWAYAM. For engineering and science, use NPTEL.', sources: ['https://swayam.gov.in/', 'https://nptel.ac.in/'], options: [
+    { name: 'SWAYAM', href: 'https://swayam.gov.in/', pros: ['Ministry of Education platform', 'Learning is free'], cons: ['Certificate exam may need a fee'] },
+    { name: 'NPTEL', href: 'https://nptel.ac.in/', pros: ['Courses from IITs and IISc', 'Open to anyone, free to learn'], cons: ['Certificate needs a paid proctored exam'] } ] },
+  { id: 'news', need: 'News', pick: 'Use PIB for what the government said. Use NewsOnAir for short audio bulletins.', sources: ['https://pib.gov.in/', 'https://newsonair.gov.in/'], options: [
+    { name: 'Press Information Bureau (PIB)', href: 'https://pib.gov.in/', pros: ['Official government press releases'], cons: ['Government view only, not independent news'] },
+    { name: 'NewsOnAir (Akashvani)', href: 'https://newsonair.gov.in/', pros: ['Public broadcaster news', 'Audio bulletins in regional languages'], cons: ['Fewer features than big news sites'] } ] },
+  { id: 'shopping', need: 'Shopping problems and deals', pick: 'Buy from the seller\'s own site. If something goes wrong, call or file with the National Consumer Helpline.', sources: ['https://www.consumerhelpline.gov.in/', 'https://consumeraffairs.gov.in/pages/nch'], options: [
+    { name: 'National Consumer Helpline', href: 'https://www.consumerhelpline.gov.in/', pros: ['Free government complaint help before court', 'File by phone, app or web'], cons: ['Not a court order; formal cases go to a consumer commission'] } ] },
+  { id: 'health', need: 'Health information', pick: 'Use the Health Ministry site for official advice. See a doctor for your own case.', sources: ['https://www.mohfw.gov.in/'], options: [
+    { name: 'Ministry of Health and Family Welfare', href: 'https://www.mohfw.gov.in/', pros: ['Official health notices and programmes'], cons: ['Not personal medical advice', 'Hard to navigate'] } ] },
+  { id: 'legal', need: 'Free legal help', pick: 'Apply on NALSA or call 15100 to check if you qualify.', sources: ['https://nalsa.gov.in/legal-aid/', 'https://nalsa.gov.in/faqs/'], options: [
+    { name: 'NALSA legal aid', href: 'https://nalsa.gov.in/legal-aid/', pros: ['Free lawyer for eligible people', 'Online application', 'Helpline 15100'], cons: ['Eligibility rules apply', 'State rules differ'] } ] },
+  { id: 'banking', need: 'Banking complaints and safety', pick: 'Complain to your bank first, then use RBI CMS. Report deposit scams on Sachet.', sources: ['https://cms.rbi.org.in/', 'https://sachet.rbi.org.in/', 'https://rbi.org.in/SCRIPts/OtherLinks.aspx'], options: [
+    { name: 'RBI Complaint Management System', href: 'https://cms.rbi.org.in/', pros: ['Official RBI complaint route for banks and NBFCs'], cons: ['Complain to the bank first', 'Only RBI-regulated entities'] },
+    { name: 'RBI Sachet', href: 'https://sachet.rbi.org.in/', pros: ['Report illegal deposit schemes', 'Shows the right regulator'], cons: ['Not for normal bank service issues'] } ] },
+  { id: 'entertainment', need: 'Free legal entertainment', pick: 'Stream on WAVES. For TV without a monthly fee, use DD Free Dish.', sources: ['https://prasarbharati.gov.in/en/waves/', 'https://prasarbharati.gov.in/en/free-dish/'], options: [
+    { name: 'WAVES (Prasar Bharati)', href: 'https://prasarbharati.gov.in/en/waves/', pros: ['Official public broadcaster OTT', 'Live TV, radio and archives'], cons: ['Mostly Doordarshan and Akashvani content'] },
+    { name: 'DD Free Dish', href: 'https://prasarbharati.gov.in/en/free-dish/', pros: ['Free-to-air TV, no monthly fee'], cons: ['Needs a dish and set-top box', 'Not internet streaming'] } ] },
+];
+---
+<SiteLayout title="Best websites for everyday needs | Oriz" description="Official websites for jobs, trains, government services, courses, news, consumer help, health, legal aid, banking and entertainment in India, with pros and cons.">
+  <ReviewPage title="Best websites for everyday needs" intro="We list official sites first. Each has pros, cons and which one to use." checked={checked} needs={needs} />
+</SiteLayout>
