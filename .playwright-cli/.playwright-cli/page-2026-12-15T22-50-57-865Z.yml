@@ -1,0 +1,435 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Oriz Guides" [ref=e5] [cursor=pointer]:
+        - /url: /blog/
+        - generic [aria-hidden] [ref=e6]: O
+        - generic [ref=e7]: Oriz
+        - generic [ref=e8]: Guides
+      - navigation "Sections" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "All hubs" [ref=e12] [cursor=pointer]:
+              - /url: /blog/
+          - listitem [ref=e13]:
+            - link "Notes" [ref=e14] [cursor=pointer]:
+              - /url: /notes/
+          - listitem [ref=e15]:
+            - link "RSS" [ref=e16] [cursor=pointer]:
+              - /url: /blog/rss.xml
+          - listitem [ref=e17]:
+            - link "All tools" [ref=e18] [cursor=pointer]:
+              - /url: /tools/
+      - generic [ref=e19]:
+        - button "Search Ctrl K" [ref=e20]:
+          - generic [ref=e21]: Search
+          - generic [ref=e22]: Ctrl K
+        - group [ref=e23]:
+          - generic "Theme" [ref=e24]
+    - generic [ref=e26]:
+      - heading "Search pages" [level=2] [ref=e27]
+      - paragraph [ref=e28]: Type to search pages and tools
+  - main [ref=e30]:
+    - generic [ref=e31]:
+      - complementary "Hub navigation" [ref=e32]:
+        - navigation "On this page" [ref=e33]:
+          - paragraph [ref=e34]: On this page
+          - list [ref=e35]:
+            - listitem [ref=e36]:
+              - link "12 guide areas" [ref=e37] [cursor=pointer]:
+                - /url: "#areas"
+            - listitem [ref=e38]:
+              - link "All 16 hubs" [ref=e39] [cursor=pointer]:
+                - /url: "#hubs"
+            - listitem [ref=e40]:
+              - link "Your progress" [ref=e41] [cursor=pointer]:
+                - /url: "#progress"
+        - navigation "Blog hubs" [ref=e42]:
+          - paragraph [ref=e43]: 16 blog hubs
+          - list [ref=e44]:
+            - listitem [ref=e45]:
+              - link "Investing" [ref=e46] [cursor=pointer]:
+                - /url: /blog/invest/
+            - listitem [ref=e47]:
+              - link "Tax" [ref=e48] [cursor=pointer]:
+                - /url: /blog/tax/
+            - listitem [ref=e49]:
+              - link "Banking" [ref=e50] [cursor=pointer]:
+                - /url: /blog/banking/
+            - listitem [ref=e51]:
+              - link "Careers" [ref=e52] [cursor=pointer]:
+                - /url: /blog/careers/
+            - listitem [ref=e53]:
+              - link "Business" [ref=e54] [cursor=pointer]:
+                - /url: /blog/business/
+            - listitem [ref=e55]:
+              - link "Tech" [ref=e56] [cursor=pointer]:
+                - /url: /blog/tech/
+            - listitem [ref=e57]:
+              - link "AI" [ref=e58] [cursor=pointer]:
+                - /url: /blog/ai/
+            - listitem [ref=e59]:
+              - link "Government and law" [ref=e60] [cursor=pointer]:
+                - /url: /blog/gov/
+            - listitem [ref=e61]:
+              - link "Learning" [ref=e62] [cursor=pointer]:
+                - /url: /blog/learn/
+            - listitem [ref=e63]:
+              - link "Health" [ref=e64] [cursor=pointer]:
+                - /url: /blog/health/
+            - listitem [ref=e65]:
+              - link "Family" [ref=e66] [cursor=pointer]:
+                - /url: /blog/family/
+            - listitem [ref=e67]:
+              - link "Home and land" [ref=e68] [cursor=pointer]:
+                - /url: /blog/home/
+            - listitem [ref=e69]:
+              - link "Food" [ref=e70] [cursor=pointer]:
+                - /url: /blog/food/
+            - listitem [ref=e71]:
+              - link "Travel and vehicles" [ref=e72] [cursor=pointer]:
+                - /url: /blog/travel/
+            - listitem [ref=e73]:
+              - link "Style" [ref=e74] [cursor=pointer]:
+                - /url: /blog/style/
+            - listitem [ref=e75]:
+              - link "Leisure" [ref=e76] [cursor=pointer]:
+                - /url: /blog/leisure/
+      - article [ref=e77]:
+        - generic [ref=e78]:
+          - heading "Guides" [level=1] [ref=e79]
+          - paragraph [ref=e80]: 843 guides in 12 areas. Each area is a learning path from beginner to advanced, with a checklist, key points and a 5-question quiz for every guide. Money, tax, health and law guides cite primary sources and show the date they were last checked.
+          - paragraph [ref=e81]:
+            - link "RSS feed of the 100 newest guides" [ref=e82] [cursor=pointer]:
+              - /url: /blog/rss.xml
+            - text: ·
+            - link "Your progress" [ref=e83] [cursor=pointer]:
+              - /url: /blog/progress/
+        - heading "12 guide areas" [level=2] [ref=e84]
+        - list [ref=e85]:
+          - listitem [ref=e86]:
+            - generic [ref=e88]:
+              - generic [ref=e89]:
+                - generic [ref=e90]: 92 guides
+                - generic [ref=e91]: Sources checked
+              - link "Investing and planning" [ref=e93] [cursor=pointer]:
+                - /url: /blog/areas/investing/
+              - generic [ref=e94]: Mutual funds, stocks, gold, bonds, retirement products and financial planning.
+          - listitem [ref=e95]:
+            - generic [ref=e97]:
+              - generic [ref=e98]:
+                - generic [ref=e99]: 38 guides
+                - generic [ref=e100]: Sources checked
+              - link "Tax" [ref=e102] [cursor=pointer]:
+                - /url: /blog/areas/tax/
+              - generic [ref=e103]: Income tax, capital gains, TDS, ITR filing, NRI tax and GST for individuals.
+          - listitem [ref=e104]:
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - generic [ref=e108]: 34 guides
+                - generic [ref=e109]: Sources checked
+              - link "Banking and credit" [ref=e111] [cursor=pointer]:
+                - /url: /blog/areas/banking/
+              - generic [ref=e112]: Accounts, deposits, loans, credit cards, credit scores, UPI and insurance.
+          - listitem [ref=e113]:
+            - generic [ref=e115]:
+              - generic [ref=e116]: 76 guides
+              - link "Work and business" [ref=e119] [cursor=pointer]:
+                - /url: /blog/areas/work-and-business/
+              - generic [ref=e120]: Salary and CTC, job search, offers, workplace rights, GST for sellers and running a business.
+          - listitem [ref=e121]:
+            - generic [ref=e123]:
+              - generic [ref=e124]: 69 guides
+              - link "Tech and security" [ref=e127] [cursor=pointer]:
+                - /url: /blog/areas/tech-and-security/
+              - generic [ref=e128]: Phones, computers, privacy, scams and smart buying.
+          - listitem [ref=e129]:
+            - generic [ref=e131]:
+              - generic [ref=e132]: 43 guides
+              - link "AI" [ref=e135] [cursor=pointer]:
+                - /url: /blog/areas/ai/
+              - generic [ref=e136]: AI assistants, coding agents, local AI, prompts, media and pricing.
+          - listitem [ref=e137]:
+            - generic [ref=e139]:
+              - generic [ref=e140]:
+                - generic [ref=e141]: 37 guides
+                - generic [ref=e142]: Sources checked
+              - link "Government and law" [ref=e144] [cursor=pointer]:
+                - /url: /blog/areas/government-and-law/
+              - generic [ref=e145]: IDs and documents, schemes, consumer rights, RTI and NRI life.
+          - listitem [ref=e146]:
+            - generic [ref=e148]:
+              - generic [ref=e149]: 38 guides
+              - link "Learning and exams" [ref=e152] [cursor=pointer]:
+                - /url: /blog/areas/learning/
+              - generic [ref=e153]: Exams, study skills, science and space, books and reading.
+          - listitem [ref=e154]:
+            - generic [ref=e156]:
+              - generic [ref=e157]:
+                - generic [ref=e158]: 61 guides
+                - generic [ref=e159]: Sources checked
+              - link "Health" [ref=e161] [cursor=pointer]:
+                - /url: /blog/areas/health/
+              - generic [ref=e162]: Healthcare access and costs, mental health, nutrition and fitness.
+          - listitem [ref=e163]:
+            - generic [ref=e165]:
+              - generic [ref=e166]: 120 guides
+              - link "Family and home" [ref=e169] [cursor=pointer]:
+                - /url: /blog/areas/family-and-home/
+              - generic [ref=e170]: Family money, pregnancy and babies, kids, marriage, senior care, buying and renting a home.
+          - listitem [ref=e171]:
+            - generic [ref=e173]:
+              - generic [ref=e174]: 121 guides
+              - link "Food and travel" [ref=e177] [cursor=pointer]:
+                - /url: /blog/areas/food-and-travel/
+              - generic [ref=e178]: Cooking technique, Indian regional food, labels and safety, cars, driving and trips.
+          - listitem [ref=e179]:
+            - generic [ref=e181]:
+              - generic [ref=e182]: 114 guides
+              - link "Style and leisure" [ref=e185] [cursor=pointer]:
+                - /url: /blog/areas/style-and-leisure/
+              - generic [ref=e186]: Clothing and fit, skincare, grooming, movies, music, games, photography and collecting.
+        - heading "All 16 hubs" [level=2] [ref=e187]
+        - list [ref=e188]:
+          - listitem [ref=e189]:
+            - generic [ref=e190]:
+              - generic [ref=e191]:
+                - generic [ref=e192]:
+                  - generic [ref=e193]: 92 guides
+                  - generic [ref=e194]: Sources checked
+                - link "Investing" [ref=e196] [cursor=pointer]:
+                  - /url: /blog/invest/
+                - generic [ref=e197]: Mutual funds, stocks, gold, bonds and financial planning.
+              - paragraph [ref=e199]:
+                - text: "Start with:"
+                - 'link "Financial planning in India: the complete guide for 2026" [ref=e200] [cursor=pointer]':
+                  - /url: /blog/invest/financial-planning-india-guide/
+          - listitem [ref=e201]:
+            - generic [ref=e202]:
+              - generic [ref=e203]:
+                - generic [ref=e204]:
+                  - generic [ref=e205]: 38 guides
+                  - generic [ref=e206]: Sources checked
+                - link "Tax" [ref=e208] [cursor=pointer]:
+                  - /url: /blog/tax/
+                - generic [ref=e209]: Income tax under the 2025 Act, capital gains, TDS, ITR and NRI tax.
+              - paragraph [ref=e211]:
+                - text: "Start with:"
+                - 'link "GST for individuals in India: the 5%, 18% and 40% slabs, what you pay on daily spending, housing, services and side income" [ref=e212] [cursor=pointer]':
+                  - /url: /blog/tax/gst-for-individuals-india-complete-guide/
+          - listitem [ref=e213]:
+            - generic [ref=e214]:
+              - generic [ref=e215]:
+                - generic [ref=e216]:
+                  - generic [ref=e217]: 34 guides
+                  - generic [ref=e218]: Sources checked
+                - link "Banking" [ref=e220] [cursor=pointer]:
+                  - /url: /blog/banking/
+                - generic [ref=e221]: Accounts, deposits, credit cards, credit scores, UPI and insurance.
+              - paragraph [ref=e223]:
+                - text: "Start with:"
+                - 'link "Credit cards in India: the complete guide to bills, interest, fees, rewards and your rights" [ref=e224] [cursor=pointer]':
+                  - /url: /blog/banking/credit-cards-india-complete-guide/
+          - listitem [ref=e225]:
+            - generic [ref=e226]:
+              - generic [ref=e227]:
+                - generic [ref=e228]: 45 guides
+                - link "Careers" [ref=e231] [cursor=pointer]:
+                  - /url: /blog/careers/
+                - generic [ref=e232]: Salary and CTC, job search, offers, workplace rights and growth.
+              - paragraph [ref=e234]:
+                - text: "Start with:"
+                - 'link "CTC to in-hand salary in India: where every rupee of your offer goes (tax year 2026-27)" [ref=e235] [cursor=pointer]':
+                  - /url: /blog/careers/ctc-to-in-hand-salary-india/
+          - listitem [ref=e236]:
+            - generic [ref=e237]:
+              - generic [ref=e238]:
+                - generic [ref=e239]: 31 guides
+                - link "Business" [ref=e242] [cursor=pointer]:
+                  - /url: /blog/business/
+                - generic [ref=e243]: GST for sellers, setup and compliance, selling online and creators.
+              - paragraph [ref=e245]:
+                - text: "Start with:"
+                - 'link "Getting paid in India: invoices, e-invoicing, UPI and gateways, foreign clients and late payments" [ref=e246] [cursor=pointer]':
+                  - /url: /blog/business/getting-paid-invoicing-payments-india-guide/
+          - listitem [ref=e247]:
+            - generic [ref=e248]:
+              - generic [ref=e249]:
+                - generic [ref=e250]: 69 guides
+                - link "Tech" [ref=e253] [cursor=pointer]:
+                  - /url: /blog/tech/
+                - generic [ref=e254]: Phones, computers, privacy and security, scams and smart buying.
+              - paragraph [ref=e256]:
+                - text: "Start with:"
+                - 'link "Account security in India: passwords, passkeys, two-factor sign-in and recovery, explained end to end" [ref=e257] [cursor=pointer]':
+                  - /url: /blog/tech/account-security-india-guide/
+          - listitem [ref=e258]:
+            - generic [ref=e259]:
+              - generic [ref=e260]:
+                - generic [ref=e261]: 43 guides
+                - link "AI" [ref=e264] [cursor=pointer]:
+                  - /url: /blog/ai/
+                - generic [ref=e265]: AI assistants, coding agents, local AI, prompts, media and pricing.
+              - paragraph [ref=e267]:
+                - text: "Start with:"
+                - 'link "AI Assistants in India: The Complete Guide to ChatGPT, Gemini, Claude and Perplexity" [ref=e268] [cursor=pointer]':
+                  - /url: /blog/ai/ai-assistants-india-guide/
+          - listitem [ref=e269]:
+            - generic [ref=e270]:
+              - generic [ref=e271]:
+                - generic [ref=e272]:
+                  - generic [ref=e273]: 37 guides
+                  - generic [ref=e274]: Sources checked
+                - link "Government and law" [ref=e276] [cursor=pointer]:
+                  - /url: /blog/gov/
+                - generic [ref=e277]: IDs and documents, schemes, consumer rights, RTI and NRI life.
+              - paragraph [ref=e279]:
+                - text: "Start with:"
+                - 'link "Consumer rights and everyday law in India: refunds, RERA, ombudsmen, police FIRs, data privacy and free legal aid" [ref=e280] [cursor=pointer]':
+                  - /url: /blog/gov/consumer-rights-everyday-law-guide-india/
+          - listitem [ref=e281]:
+            - generic [ref=e282]:
+              - generic [ref=e283]:
+                - generic [ref=e284]: 38 guides
+                - link "Learning" [ref=e287] [cursor=pointer]:
+                  - /url: /blog/learn/
+                - generic [ref=e288]: Exams, study skills, science and space, books and reading.
+              - paragraph [ref=e290]:
+                - text: "Start with:"
+                - 'link "Degrees While Working in India: Every Legal Route, Cost and Catch" [ref=e291] [cursor=pointer]':
+                  - /url: /blog/learn/degrees-while-working-india/
+          - listitem [ref=e292]:
+            - generic [ref=e293]:
+              - generic [ref=e294]:
+                - generic [ref=e295]:
+                  - generic [ref=e296]: 61 guides
+                  - generic [ref=e297]: Sources checked
+                - link "Health" [ref=e299] [cursor=pointer]:
+                  - /url: /blog/health/
+                - generic [ref=e300]: Healthcare access and costs, mental health, nutrition and fitness.
+              - paragraph [ref=e302]:
+                - text: "Start with:"
+                - 'link "Depression and anxiety in India: the complete guide to symptoms, treatment, costs and getting help" [ref=e303] [cursor=pointer]':
+                  - /url: /blog/health/depression-anxiety-india-guide/
+          - listitem [ref=e304]:
+            - generic [ref=e305]:
+              - generic [ref=e306]:
+                - generic [ref=e307]: 55 guides
+                - link "Family" [ref=e310] [cursor=pointer]:
+                  - /url: /blog/family/
+                - generic [ref=e311]: Family money, pregnancy and babies, kids, marriage and senior care.
+              - paragraph [ref=e313]:
+                - text: "Start with:"
+                - 'link "Caring for ageing parents in India: the complete guide to money, health, care, law and safety (2026)" [ref=e314] [cursor=pointer]':
+                  - /url: /blog/family/caring-for-ageing-parents-guide-india/
+          - listitem [ref=e315]:
+            - generic [ref=e316]:
+              - generic [ref=e317]:
+                - generic [ref=e318]: 65 guides
+                - link "Home and land" [ref=e321] [cursor=pointer]:
+                  - /url: /blog/home/
+                - generic [ref=e322]: Buying and renting, land records, home improvement, farming and climate.
+              - paragraph [ref=e324]:
+                - text: "Start with:"
+                - 'link "Buying a home in India: the complete guide from budget to mutation (2026)" [ref=e325] [cursor=pointer]':
+                  - /url: /blog/home/buying-a-home-in-india-guide/
+          - listitem [ref=e326]:
+            - generic [ref=e327]:
+              - generic [ref=e328]:
+                - generic [ref=e329]: 59 guides
+                - link "Food" [ref=e332] [cursor=pointer]:
+                  - /url: /blog/food/
+                - generic [ref=e333]: Technique, Indian regional cooking, labels and safety, kitchen gear.
+              - paragraph [ref=e335]:
+                - text: "Start with:"
+                - 'link "Baking in Indian Kitchens: Ovens, Flours, Eggless Cakes, Bread and Climate" [ref=e336] [cursor=pointer]':
+                  - /url: /blog/food/baking-in-indian-kitchens-guide/
+          - listitem [ref=e337]:
+            - generic [ref=e338]:
+              - generic [ref=e339]:
+                - generic [ref=e340]: 62 guides
+                - link "Travel and vehicles" [ref=e343] [cursor=pointer]:
+                  - /url: /blog/travel/
+                - generic [ref=e344]: Cars, driving, India travel, international trips and travel rewards.
+              - paragraph [ref=e346]:
+                - text: "Start with:"
+                - 'link "Buying and Owning a Bike or Scooter in India (2026): GST, ABS, Helmets, EV Scooters, Insurance and Running Costs" [ref=e347] [cursor=pointer]':
+                  - /url: /blog/travel/buying-owning-two-wheeler-india-complete-guide/
+          - listitem [ref=e348]:
+            - generic [ref=e349]:
+              - generic [ref=e350]:
+                - generic [ref=e351]: 56 guides
+                - link "Style" [ref=e354] [cursor=pointer]:
+                  - /url: /blog/style/
+                - generic [ref=e355]: Clothing and fit, skincare, hair, grooming, jewellery and shopping.
+              - paragraph [ref=e357]:
+                - text: "Start with:"
+                - 'link "Beauty labels, ingredients and safety in India: the complete buyer''s reference" [ref=e358] [cursor=pointer]':
+                  - /url: /blog/style/beauty-labels-ingredients-safety-guide-india/
+          - listitem [ref=e359]:
+            - generic [ref=e360]:
+              - generic [ref=e361]:
+                - generic [ref=e362]: 58 guides
+                - link "Leisure" [ref=e365] [cursor=pointer]:
+                  - /url: /blog/leisure/
+                - generic [ref=e366]: Movies and TV, music, games, photography and collecting.
+              - paragraph [ref=e368]:
+                - text: "Start with:"
+                - 'link "Chess in India: the complete guide to ratings, tournaments, training and titles" [ref=e369] [cursor=pointer]':
+                  - /url: /blog/leisure/chess-in-india-guide/
+        - heading "Your progress" [level=2] [ref=e370]
+        - paragraph [ref=e371]:
+          - text: Progress is saved in this browser.
+          - link "See it, export it or import it" [ref=e372] [cursor=pointer]:
+            - /url: /blog/progress/
+          - text: .
+  - contentinfo [ref=e373]:
+    - generic [ref=e374]:
+      - generic [ref=e375]:
+        - paragraph [ref=e376]: Oriz Guides
+        - paragraph [ref=e377]: Free tools, guides and open data for India. The tools run in your browser.
+      - 'navigation "Footer: Guides" [ref=e378]':
+        - paragraph [ref=e379]: Guides
+        - list [ref=e380]:
+          - listitem [ref=e381]:
+            - link "All hubs" [ref=e382] [cursor=pointer]:
+              - /url: /blog/
+          - listitem [ref=e383]:
+            - link "Notes" [ref=e384] [cursor=pointer]:
+              - /url: /notes/
+          - listitem [ref=e385]:
+            - link "RSS" [ref=e386] [cursor=pointer]:
+              - /url: /blog/rss.xml
+          - listitem [ref=e387]:
+            - link "All tools" [ref=e388] [cursor=pointer]:
+              - /url: /tools/
+      - 'navigation "Footer: More" [ref=e389]':
+        - paragraph [ref=e390]: More
+        - list [ref=e391]:
+          - listitem [ref=e392]:
+            - link "Oriz home" [ref=e393] [cursor=pointer]:
+              - /url: https://oriz.in/
+          - listitem [ref=e394]:
+            - link "About" [ref=e395] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=e396]:
+            - link "Contact" [ref=e397] [cursor=pointer]:
+              - /url: /contact/
+          - listitem [ref=e398]:
+            - link "Source code (MIT)" [ref=e399] [cursor=pointer]:
+              - /url: https://github.com/chirag127/oriz-guides
+      - 'navigation "Footer: Legal" [ref=e400]':
+        - paragraph [ref=e401]: Legal
+        - list [ref=e402]:
+          - listitem [ref=e403]:
+            - link "Privacy policy" [ref=e404] [cursor=pointer]:
+              - /url: /legal/privacy/
+          - listitem [ref=e405]:
+            - link "Terms of use" [ref=e406] [cursor=pointer]:
+              - /url: /legal/terms/
+          - listitem [ref=e407]:
+            - link "Cookie policy" [ref=e408] [cursor=pointer]:
+              - /url: /legal/cookies/
+    - paragraph [ref=e409]: © 2026 Oriz by Chirag Singhal. Guides are not professional advice.
