@@ -353,7 +353,7 @@ All: pnpm, Biome, Vitest, Playwright + axe, Wrangler. No Next.js.
 ## 8. Process rules
 
 - Plan first: Claude posts a plan in chat and waits for owner approval before any subagent or workflow.
-- Models by job: Opus plans and hard work, Sonnet building, Haiku checks.
+- Models by job (owner, 2026-12-17, matches `C:/ws/AGENTS.md`): Opus does plans, research, writing, building, fixes, tests, deploys and reviews (Opus replaces Sonnet). Haiku only for mechanical work: scans, crawls, link and curl checks, leak scans, renames, license files. An Opus agent checks any Haiku result that changes code or reaches users.
 - Checks: build and leak scan before push; tests and axe once per site; one crawl at the end.
 - Deletes: only after owner approval of the exact list.
 - Commit identity: `76880977+chirag127@users.noreply.github.com`. No force-push.

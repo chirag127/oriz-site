@@ -12,6 +12,7 @@ export const SITES = [
   cat('oriz-learn', 'learn'),
   { ...cat('oriz-money', 'money'), name: 'oriz-money' },
   cat('oriz-personal', 'personal'),
+  { name: 'oriz-site-me', dir: 'subs/oriz-personal/subs/oriz-personal-me', prefix: 'me' },
   { ...cat('oriz-play', 'play'), name: 'oriz-play', noBuild: true },
   cat('oriz-read', 'read'),
   cat('oriz-shop', 'shop'),
