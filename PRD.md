@@ -174,7 +174,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 - FR-2 DONE. Footer lists all 18 categories.
 - FR-3 DONE. Sidebar and top links use kit components on every site. The `/guides/` page shows browser-default buttons and boxes (bug).
 - FR-4 DONE. Breadcrumbs on deep pages.
-- FR-5 TODO. Every page ends with related links and a next step, to keep users engaged.
+- FR-5 TODO. Every page ends with related links and a next step, to keep users engaged. Plan approved (owner, 2026-12-17): one kit `NextSteps` block, filled at build time from the site's `oriz.json` and a shared category list; the main button points to the most useful related item. Assigned to ws-82.
 
 ### 4.2 Catalog and counts
 
