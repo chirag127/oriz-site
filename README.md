@@ -81,4 +81,4 @@ git commit -m "chore: bump umbrella pointers"
 
 ## License
 
-MIT
+AGPL-3.0-or-later. See `LICENSE`.

@@ -159,8 +159,8 @@ oriz-site/
 - FR-112 TODO. Rename `oriz-money-tools` to `oriz-money-calculators`.
 - FR-113 TODO. Move screen watch to `oriz-apps-screen-watch` at `/apps/screen-watch/`; 301 from `screen-watch.oriz.in`.
 - FR-114 TODO. Find the Pashu Sathi and JanAushadhi repos; plan their move under `oriz-shop`.
-- FR-115 TODO. Delete old repos replaced by new ones (old `oriz-apps-oriz-*`, old `oriz-tools-*-*`) after owner approves the exact list.
-- FR-116 TODO. Add AGPL-3.0 `LICENSE` to every ORIZ repo.
+- FR-115 PARTIAL. Owner chose archive, not delete (2026-12-17). Archived: oriz-guides-ai, -business, -family, -food, -leisure, -style, -tax, oriz-tools-text-case, oriz-tools-generators-name (oriz-money-markets-tools was already archived). Under review: oriz-muse, oriz-persona, oriz-tools-design-palette-ai, oriz-tools-calculators-finance, oriz-networth, oriz-portfolio-lab.
+- FR-116 PARTIAL. AGPL-3.0-or-later on origin/main in 59 repos (ws-82, checked 2026-12-17) and the top repo. Still owed: the money tree (ws-e5) and the apps, screen watch and shop trees (ws-fe). oriz-tools-media-tts keeps MIT until the owner decides.
 
 ---
 
@@ -265,7 +265,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 | --- | --- | --- | --- |
 | NFR-1 | Cost | Free only; paid only with owner approval | Review before any new service |
 | NFR-2 | Hosting | Static files on Cloudflare Workers assets; no server code | Review |
-| NFR-3 | Workers | Target about 60, CI stops at 90, hard limit 100 | `sites.mjs` count |
+| NFR-3 | Workers | Keep the total below 70 (owner, 2026-12-17); CI stops at 90; hard limit 100 | `sites.mjs` count |
 | NFR-4 | Speed | LCP under 2.5 s on mobile; JS under 100 KB gzip per page | budget check |
 | NFR-5 | Accessibility | 0 serious or critical axe issues at 390 and 1280 px | axe per site |
 | NFR-6 | SEO | Unique title and description, canonical, sitemap, JSON-LD | build check |
@@ -279,7 +279,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 | NFR-14 | Look | Same kit design on every site | screenshots |
 | NFR-15 | Language | Plain US English; India focus | review |
 | NFR-16 | Stack | No Next.js in any repo | grep for `next` in package.json |
-| NFR-17 | License | AGPL-3.0 `LICENSE` in every repo | file check |
+| NFR-17 | License | AGPL-3.0-or-later `LICENSE` in every repo; third-party code keeps its upstream license (owner, 2026-12-17) | file check |
 | NFR-18 | Engagement | Related links and a next step on every page | crawl check |
 
 ---
