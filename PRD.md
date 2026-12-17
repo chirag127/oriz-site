@@ -160,7 +160,7 @@ oriz-site/
 - FR-113 DONE (2026-12-17). `oriz-apps-screen-watch` (463e4d7) is live at `/apps/screen-watch/` (curl 200, data 200). `screen-watch.oriz.in/*` returns 301 to `https://oriz.in/apps/screen-watch/:splat` (curl checked) from a redirect-only Worker. Worker count unchanged. Old repo `oriz-screen-watch` is now unused (for FR-115).
 - FR-114 TODO. Find the Pashu Sathi and JanAushadhi repos; plan their move under `oriz-shop`.
 - FR-115 PARTIAL. Owner chose archive, not delete (2026-12-17). Archived: oriz-guides-ai, -business, -family, -food, -leisure, -style, -tax, oriz-tools-text-case, oriz-tools-generators-name (oriz-money-markets-tools was already archived). Also archived: oriz-muse, oriz-persona (their merged copies in oriz-apps-chat will be served at /apps/chat/muse/ and /apps/chat/persona/). Deleted with owner approval, git bundles kept in `%LOCALAPPDATA%/oriz-archive/2026-12-17`: oriz-tools-calculators-finance, oriz-tools-design-palette-ai (duplicate of /tools/design/brand-kit/). To nest under oriz-money (ws-e5, queued): oriz-networth, oriz-portfolio-lab.
-- FR-116 PARTIAL. AGPL-3.0-or-later on origin/main in 59 repos (ws-82, checked 2026-12-17) and the top repo. Still owed: the money tree (ws-e5) and the apps, screen watch and shop trees (ws-fe). oriz-tools-media-tts relicensed by owner choice (9fa876d).
+- FR-116 PARTIAL. AGPL-3.0-or-later on origin/main in 59 repos (ws-82, checked 2026-12-17) and the top repo. Apps, screen watch and shop trees done (ws-fe, 13 repos: oriz-apps 34d9dee, oriz-screen-watch c333aa0, oriz-shop a1451dc, checked 2026-12-17). Still owed: the money tree (ws-e5), and leftover "MIT" text in footers (SiteShell.tsx), READMEs, okf frontmatter and llms.txt. oriz-tools-media-tts relicensed by owner choice (9fa876d).
 
 ---
 
@@ -422,7 +422,7 @@ Next-month priority: traffic and revenue.
 
 - FR-195 TODO. A "What's new" page and RSS feed, built from the catalog.
 - FR-196 PARTIAL. Share buttons and Open Graph images for every page, to grow traffic.
-- FR-197 TODO. A public status page linked in the footer.
+- FR-197 TODO. A public status page linked in the footer. Known gap (2026-12-17): `oriz.in/status/` returns 404 and the catalog marks it unreachable since 664b3c2; `status.oriz.in` and `oriz-status.pages.dev` do not answer. `oriz-status` has no entry in `sites.mjs`.
 
 ---
 
