@@ -22,6 +22,7 @@
   ],
   "sitemaps": [
     "/apps/chat/sitemap-index.xml",
+    "/blog/banking/sitemap-index.xml",
     "/blog/business/sitemap-index.xml",
     "/blog/careers/sitemap.xml",
     "/blog/family/sitemap.xml",
