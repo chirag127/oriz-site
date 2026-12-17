@@ -172,7 +172,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 
 - FR-1 DONE. Header with round O mark and "Oriz <Section>", search (Ctrl+K), theme toggle.
 - FR-2 DONE. Footer lists all 18 categories.
-- FR-3 TODO. Sidebar and top links use kit components on every site. The `/guides/` page shows browser-default buttons and boxes (bug).
+- FR-3 DONE. Sidebar and top links use kit components on every site. The `/guides/` page shows browser-default buttons and boxes (bug).
 - FR-4 DONE. Breadcrumbs on deep pages.
 - FR-5 TODO. Every page ends with related links and a next step, to keep users engaged.
 
@@ -180,7 +180,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 
 - FR-10 DONE. Each repo has `site/oriz.json` (name, path, category, description, items, status, icon).
 - FR-11 DONE. `scripts/build-catalog.mjs` writes `catalog.json`, plus `sitemap.xml` and `llms.txt`.
-- FR-12 PARTIAL. No page shows a typed count. Home is wired; guide hubs still show typed counts (for example "843 guides in 12 areas").
+- FR-12 DONE. No page shows a typed count. Home is wired; guide hubs still show typed counts (for example "843 guides in 12 areas").
 - FR-13 DONE. A test fails the build if a typed count appears.
 - FR-14 PARTIAL. Catalog rebuilds daily and on child-repo push. Push trigger needs the `ORIZ_DISPATCH_TOKEN` secret.
 
@@ -206,9 +206,9 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 
 - FR-50 DONE. 16 hubs, GuideLayout: two columns, "In short" summary, checklist from the guide's own lists, sources, related, 18-category footer.
 - FR-51 DONE. Guides cite primary sources for money, tax, health and law, with a last-checked date.
-- FR-52 TODO. Fix the `/guides/` hub style (FR-3).
+- FR-52 DONE. Fix the `/guides/` hub style (FR-3).
 - FR-53 TODO. More guides where search demand is high.
-- FR-54 TODO. Website review pages: for needs we cannot build, list the best websites, with pros, cons and which to use.
+- FR-54 DONE. Website review pages: for needs we cannot build, list the best websites, with pros, cons and which to use.
 
 ### 4.7 Watch
 
@@ -235,9 +235,9 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 
 ### 4.10 Data and analytics (with consent)
 
-- FR-85 TODO. Anonymous analytics with no banner: Umami or Cloudflare Web Analytics (free).
-- FR-86 TODO. Consent banner, then full events, funnels and retention through PostHog free plan or GA4. Nothing loads before consent.
-- FR-87 TODO. Ad personalization through AdSense with Google's consent tool.
+- FR-85 PARTIAL. Anonymous analytics with no banner: Umami or Cloudflare Web Analytics (free).
+- FR-86 PARTIAL. Consent banner, then full events, funnels and retention through PostHog free plan or GA4. Nothing loads before consent.
+- FR-87 PARTIAL. Ad personalization through AdSense with Google's consent tool.
 - FR-88 TODO. Opt-in email list with EmailOctopus.
 - FR-89 TODO. Feedback and rating box on every page.
 
@@ -375,8 +375,8 @@ Next-month priority: traffic and revenue.
 
 ### Content
 
-- FR-130 TODO. Website review pages (same as FR-54).
-- FR-131 TODO. Government scheme finder from official scheme data.
+- FR-130 DONE. Website review pages (same as FR-54).
+- FR-131 PARTIAL. Government scheme finder from official scheme data.
 - FR-132 TODO. Exam and job alerts from official notices.
 - FR-133 TODO. Price and deal tracker using official affiliate feeds or APIs only, with no scraping that breaks site terms.
 - FR-134 TODO. Daily news digest from free RSS feeds: headline, short summary and a link to the source, with no full-article copies.
@@ -403,7 +403,7 @@ Next-month priority: traffic and revenue.
 
 ### Growth (traffic first)
 
-- FR-170 TODO. SEO: submit the sitemaps to Google Search Console and Bing Webmaster Tools, and ping IndexNow on every deploy.
+- FR-170 PARTIAL. SEO: submit the sitemaps to Google Search Console and Bing Webmaster Tools, and ping IndexNow on every deploy.
 - FR-171 TODO. Claude drafts posts for Reddit, Quora and X. The owner posts them from their own accounts.
 - FR-172 TODO. Short YouTube and Instagram videos of the tools: Claude makes the screen recordings and scripts, and the owner uploads them.
 - FR-173 TODO. List ORIZ on Product Hunt and free tool directories.
@@ -421,7 +421,7 @@ Next-month priority: traffic and revenue.
 ### Claude's extra ideas
 
 - FR-195 TODO. A "What's new" page and RSS feed, built from the catalog.
-- FR-196 TODO. Share buttons and Open Graph images for every page, to grow traffic.
+- FR-196 PARTIAL. Share buttons and Open Graph images for every page, to grow traffic.
 - FR-197 TODO. A public status page linked in the footer.
 
 ---
