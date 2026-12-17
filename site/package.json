@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
-    "@chirag127/oriz-design": "link:../subs/oriz-kit/packages/oriz-design",
-    "@chirag127/oriz-shell": "link:../subs/oriz-kit/packages/oriz-shell",
+    "@chirag127/oriz-design": "link:../subs/oriz-misc/subs/oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "link:../subs/oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "7.5.1",
     "class-variance-authority": "^0.7.1",

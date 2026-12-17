@@ -33,7 +33,7 @@ jobs:
         with:
           submodules: false
       - name: Check out the kit submodule
-        run: git submodule update --init --depth 1 subs/oriz-kit
+        run: git submodule update --init --depth 1 subs/oriz-misc && git -C subs/oriz-misc submodule update --init --depth 1 subs/oriz-kit
       - uses: actions/checkout@v7
         with:
           repository: chirag127/oriz-read-guides
@@ -47,13 +47,13 @@ jobs:
           node-version: '24'
           cache: pnpm
           cache-dependency-path: |
-            subs/oriz-kit/pnpm-lock.yaml
+            subs/oriz-misc/subs/oriz-kit/pnpm-lock.yaml
             site/pnpm-lock.yaml
       # Kit step: install and build @chirag127/oriz-shell (site/ links it, and it ships dist/).
       - run: pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."
-        working-directory: subs/oriz-kit
+        working-directory: subs/oriz-misc/subs/oriz-kit
       - run: pnpm --filter "@chirag127/oriz-shell" build
-        working-directory: subs/oriz-kit
+        working-directory: subs/oriz-misc/subs/oriz-kit
       - run: pnpm install --frozen-lockfile
         working-directory: site
       - name: Refresh the catalog from the child repos
