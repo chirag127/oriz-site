@@ -106,4 +106,5 @@ SITES.push(
   hub('invest', 'invest', 'invest'), hub('invest', 'tax', 'tax'),
   hub('tech', 'tech', 'tech'), hub('tech', 'ai', 'ai'),
   hub('travel', 'travel', 'travel'), hub('travel', 'leisure', 'leisure'),
+  hub('livestock', 'livestock'),
 );
