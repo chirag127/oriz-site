@@ -10,7 +10,7 @@ const run = (s) => new Promise((res) => {
   const cwd = path.join(root, s.dir);
   if (!existsSync(path.join(cwd, 'package.json'))) return res({ s, ok: false, why: 'no package.json' });
   const cmd = s.baseArg ? `pnpm exec astro build --base ${s.baseArg}` : 'pnpm build';
-  const p = spawn(cmd, { cwd, shell: true, env: { ...process.env, MSYS_NO_PATHCONV: '1' } });
+  const p = spawn(cmd, { cwd, shell: true, env: { ...process.env, MSYS_NO_PATHCONV: '1', ORIZ_PATH_PREFIX: s.prefix } });
   let tail = '';
   p.stdout.on('data', (d) => (tail = (tail + d).slice(-600)));
   p.stderr.on('data', (d) => (tail = (tail + d).slice(-600)));
