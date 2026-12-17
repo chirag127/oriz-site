@@ -154,13 +154,13 @@ oriz-site/
 
 ### 3.3 Moves and cleanup owed
 
-- FR-110 TODO. Create `oriz-misc`; move `oriz-kit` and `oriz-status` under it; fix kit paths everywhere.
+- FR-110 PARTIAL. `chirag127/oriz-misc` created (0074ebb) and added at `subs/oriz-misc` with kit and status inside; kit builds there; build-catalog reads container repos (tests pass). Still owed: consumer path rewrites (Step 3), CI and sites.mjs kit paths, then removing the old `subs/oriz-kit` and `subs/oriz-status` (owner approved, 2026-12-17).
 - FR-111 TODO. Move ipo, mmi and nifty-signal from under `oriz-money-markets` to `oriz-money`, renamed `oriz-money-ipo`, `-mmi`, `-nifty-signal`, with 301 redirects.
 - FR-112 TODO. Rename `oriz-money-tools` to `oriz-money-calculators`.
-- FR-113 TODO. Move screen watch to `oriz-apps-screen-watch` at `/apps/screen-watch/`; 301 from `screen-watch.oriz.in`.
+- FR-113 DONE (2026-12-17). `oriz-apps-screen-watch` (463e4d7) is live at `/apps/screen-watch/` (curl 200, data 200). `screen-watch.oriz.in/*` returns 301 to `https://oriz.in/apps/screen-watch/:splat` (curl checked) from a redirect-only Worker. Worker count unchanged. Old repo `oriz-screen-watch` is now unused (for FR-115).
 - FR-114 TODO. Find the Pashu Sathi and JanAushadhi repos; plan their move under `oriz-shop`.
-- FR-115 PARTIAL. Owner chose archive, not delete (2026-12-17). Archived: oriz-guides-ai, -business, -family, -food, -leisure, -style, -tax, oriz-tools-text-case, oriz-tools-generators-name (oriz-money-markets-tools was already archived). Under review: oriz-muse, oriz-persona, oriz-tools-design-palette-ai, oriz-tools-calculators-finance, oriz-networth, oriz-portfolio-lab.
-- FR-116 PARTIAL. AGPL-3.0-or-later on origin/main in 59 repos (ws-82, checked 2026-12-17) and the top repo. Still owed: the money tree (ws-e5) and the apps, screen watch and shop trees (ws-fe). oriz-tools-media-tts keeps MIT until the owner decides.
+- FR-115 PARTIAL. Owner chose archive, not delete (2026-12-17). Archived: oriz-guides-ai, -business, -family, -food, -leisure, -style, -tax, oriz-tools-text-case, oriz-tools-generators-name (oriz-money-markets-tools was already archived). Also archived: oriz-muse, oriz-persona (their merged copies in oriz-apps-chat will be served at /apps/chat/muse/ and /apps/chat/persona/). Deleted with owner approval, git bundles kept in `%LOCALAPPDATA%/oriz-archive/2026-12-17`: oriz-tools-calculators-finance, oriz-tools-design-palette-ai (duplicate of /tools/design/brand-kit/). To nest under oriz-money (ws-e5, queued): oriz-networth, oriz-portfolio-lab.
+- FR-116 PARTIAL. AGPL-3.0-or-later on origin/main in 59 repos (ws-82, checked 2026-12-17) and the top repo. Still owed: the money tree (ws-e5) and the apps, screen watch and shop trees (ws-fe). oriz-tools-media-tts relicensed by owner choice (9fa876d).
 
 ---
 
@@ -223,7 +223,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 
 - FR-70 DONE. `/apps/` hub with how-to guides and JSON-LD.
 - FR-71 DONE. Chat at `/apps/chat/` (Vite + React), PWA works.
-- FR-72 PARTIAL. Screen watch is live at `screen-watch.oriz.in`; move to `/apps/screen-watch/` (FR-113).
+- FR-72 DONE. Screen watch is live at `/apps/screen-watch/`; the old subdomain sends 301s (FR-113).
 - FR-73 DONE. Android APK and Windows EXE wrappers, releases on GitHub. Release signing keystore made.
 - FR-74 TODO. Fuller Android app (offline tools, share targets, widgets) per `android-native-plan.md`.
 

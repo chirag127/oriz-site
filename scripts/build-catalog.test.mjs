@@ -1,6 +1,6 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'; import { join } from 'node:path'; import { tmpdir } from 'node:os';
-import { assemble, buildCatalog, checkCatalog, probe, repoNames } from './build-catalog.mjs';
+import { assemble, buildCatalog, buildRemote, checkCatalog, probe, repoNames } from './build-catalog.mjs';
 
 const entry = (over = {}) => ({ name: 'A', path: '/a/', category: 'a', description: 'x', status: 'live', icon: 'i', items: [], ...over });
 
@@ -38,6 +38,31 @@ test('checkCatalog rejects a stale liveCount', () => {
 
 test('repoNames reads github urls from .gitmodules', () => {
   assert.deepEqual(repoNames('[submodule "x"]\n\tpath = subs/b\n\turl = https://github.com/chirag127/oriz-b.git\n[submodule "y"]\n\turl = https://github.com/chirag127/oriz-a.git\n'), ['oriz-a', 'oriz-b']);
+});
+
+test('local build reads the children of a container repo (oriz-misc)', () => {
+  const d = mkdtempSync(join(tmpdir(), 'cat-'));
+  try {
+    mkdirSync(join(d, 'oriz-misc/subs/oriz-kit'), { recursive: true }); mkdirSync(join(d, 'oriz-misc/subs/oriz-status'), { recursive: true });
+    writeFileSync(join(d, 'oriz-misc/subs/oriz-kit/oriz.json'), JSON.stringify(entry({ path: '/docs/' })));
+    writeFileSync(join(d, 'oriz-misc/subs/oriz-status/oriz.json'), JSON.stringify(entry({ path: '/status/' })));
+    const c = buildCatalog(d, '2026-01-01');
+    assert.deepEqual(c.entries.map((e) => e.path), ['/docs/', '/status/']);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('remote build reads a container repo .gitmodules instead of its oriz.json', async () => {
+  const asked = [];
+  const get = async (url) => {
+    asked.push(url);
+    if (url.endsWith('/oriz-misc/main/.gitmodules')) return { ok: true, status: 200, text: async () => '[submodule "subs/oriz-kit"]\n\turl = https://github.com/chirag127/oriz-kit.git\n' };
+    if (url.endsWith('/oriz-kit/main/oriz.json')) return { ok: true, status: 200, text: async () => JSON.stringify(entry({ path: '/docs/' })) };
+    return { ok: false, status: 404, text: async () => '' };
+  };
+  const c = await buildRemote(['oriz-kit', 'oriz-misc'], '2026-01-01', get);
+  assert.deepEqual(c.entries.map((e) => e.path), ['/docs/']);
+  assert.ok(!asked.some((u) => u.endsWith('/oriz-misc/main/oriz.json')));
+  assert.equal(asked.filter((u) => u.endsWith('/oriz-kit/main/oriz.json')).length, 1);
 });
 
 test('probe marks unreachable items and keeps only xml sitemaps', async () => {

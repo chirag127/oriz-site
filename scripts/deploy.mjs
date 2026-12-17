@@ -33,7 +33,24 @@ const keepLines = (file, prefix) => {
   return readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => !/ 200$/.test(l)).filter((l) => l.startsWith(`/${prefix}`) || l.startsWith('  ') || l.startsWith('/*')).join('\n');
 };
 
+function stageRedirectOnly(s, sd) {
+  // A Worker that only answers with 301s (for example an old subdomain that moved under oriz.in).
+  const assets = path.join(sd, 'assets');
+  mkdirSync(assets, { recursive: true });
+  writeFileSync(path.join(assets, '_redirects'), s.redirectOnly.join('\n') + '\n');
+  const to = s.redirectOnly[0].split(' ')[1];
+  writeFileSync(path.join(assets, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${to}"><p>This page moved to <a href="${to}">${to}</a>.</p>\n`);
+}
+
 function stage(s) {
+  if (s.redirectOnly) {
+    const sd = path.join(stageRoot, s.name);
+    rmSync(sd, { recursive: true, force: true });
+    stageRedirectOnly(s, sd);
+    const cfg = { name: s.name, compatibility_date: '2026-12-01', workers_dev: false, routes: [{ pattern: s.host, custom_domain: true }], assets: { directory: './assets', not_found_handling: 'none' } };
+    writeFileSync(path.join(sd, 'wrangler.jsonc'), JSON.stringify(cfg, null, 2));
+    return sd;
+  }
   const out = pick(path.join(root, s.dir));
   if (!out) throw new Error('no build output');
   const sd = path.join(stageRoot, s.name);

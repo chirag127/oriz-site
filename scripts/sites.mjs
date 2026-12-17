@@ -25,7 +25,8 @@ export const SITES = [
   { name: 'oriz-site-guides', dir: 'subs/oriz-read/subs/oriz-read-guides/site', prefix: '', asIs: true, patterns: ['blog', 'guides', 'notes', 'cards', 'dev-tools/cron', 'dev-tools/subnet', 'dev-tools/jwt', 'images/exif', 'images/qr', 'design/contrast', 'design/gradient'] },
   ...['ai', 'audio', 'calc', 'convert', 'design', 'dev', 'files', 'images', 'security', 'text', 'video', 'web'].map((x) => tool(x)),
   { name: 'oriz-site-tools-files-pdf', dir: 'subs/oriz-tools/subs/oriz-tools-files-pdf/site', prefix: 'tools/files/pdf' },
-  { name: 'oriz-site-screen-watch', dir: 'subs/oriz-screen-watch/site', prefix: '', asIs: true, host: 'screen-watch.oriz.in' },
+  // FR-113: screen watch moved to /apps/screen-watch/ (oriz-site-apps). This Worker only sends 301s, path kept.
+  { name: 'oriz-site-screen-watch', dir: 'subs/oriz-screen-watch/site', prefix: '', host: 'screen-watch.oriz.in', redirectOnly: ['/ https://oriz.in/apps/screen-watch/ 301', '/* https://oriz.in/apps/screen-watch/:splat 301'] },
 ];
 
 // Round 1 crawl fixes: money sub-sites, watch order, chat, and redirect generators.

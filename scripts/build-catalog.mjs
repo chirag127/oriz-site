@@ -40,9 +40,16 @@ export function assemble(raw, asOf = new Date().toISOString().slice(0, 10), extr
   return { asOf, categories: entries.length, items: entries.reduce((n, e) => n + e.liveCount, 0), hubs: [], sitemaps: [], ...extra, entries };
 }
 
+/** Container repos hold supporting repos in subs/ and have no oriz.json of their own (PRD 3.1). */
+export const CONTAINERS = new Set(['oriz-misc']);
+
 export function buildCatalog(subsDir, asOf) {
-  const raw = readdirSync(subsDir).sort().map((d) => join(subsDir, d, 'oriz.json')).filter(existsSync)
-    .map((f) => validate(JSON.parse(readFileSync(f, 'utf8')), f));
+  const files = readdirSync(subsDir).sort().flatMap((d) => {
+    if (!CONTAINERS.has(d)) return [join(subsDir, d, 'oriz.json')];
+    const inner = join(subsDir, d, 'subs');
+    return existsSync(inner) ? readdirSync(inner).sort().map((x) => join(inner, x, 'oriz.json')) : [];
+  });
+  const raw = files.filter(existsSync).map((f) => validate(JSON.parse(readFileSync(f, 'utf8')), f));
   return assemble(raw, asOf);
 }
 
@@ -51,8 +58,16 @@ export function repoNames(gitmodules) {
 }
 
 export async function buildRemote(names, asOf, get = fetch) {
-  const raw = [];
+  const all = new Set();
   for (const n of names) {
+    if (!CONTAINERS.has(n)) { all.add(n); continue; }
+    const url = `https://raw.githubusercontent.com/chirag127/${n}/main/.gitmodules`;
+    const res = await get(url);
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+    for (const c of repoNames(await res.text())) all.add(c);
+  }
+  const raw = [];
+  for (const n of [...all].sort()) {
     const url = `https://raw.githubusercontent.com/chirag127/${n}/main/oriz.json`;
     const res = await get(url);
     if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
