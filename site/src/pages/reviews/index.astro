@@ -2,7 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ReviewPage from '@chirag127/oriz-shell/ReviewPage.astro';
 
-const checked = '2026-12-16';
+const checked = '2026-12-17';
 const needs = [
   { id: 'jobs', need: 'Jobs', pick: 'Use NCS to search. For UPSC posts, apply only on upsc.gov.in.', sources: ['https://www.ncs.gov.in/', 'https://upsc.gov.in/'], options: [
     { name: 'National Career Service (NCS)', href: 'https://www.ncs.gov.in/', pros: ['Government job portal', 'Has government and private listings', 'Free career services'], cons: ['A listing does not prove the employer is real', 'Fake sites copy its name'] },
@@ -11,13 +11,13 @@ const needs = [
     { name: 'Apprenticeship India', href: 'https://www.apprenticeshipindia.gov.in/', pros: ['Official apprenticeship portal', 'Candidates and employers register in one place'], cons: ['Only apprenticeships, not full-time jobs'] } ] },
   { id: 'trains', need: 'Train booking', pick: 'Book on IRCTC. Use RailOne for status and PNR on your phone.', sources: ['https://www.irctc.co.in/', 'https://railmadad.indianrailways.gov.in/madad/final/foishome.jsp'], options: [
     { name: 'IRCTC', href: 'https://www.irctc.co.in/', pros: ['Official railway booking site'], cons: ['Busy at tatkal time', 'Check fees on the site before you pay'] },
-    { name: 'RailOne (Indian Railways app)', href: 'https://railmadad.indianrailways.gov.in/madad/final/foishome.jsp', pros: ['Official app for tickets, train status, PNR and food'], cons: ['An app, not a website'] } ] },
+    { name: 'RailOne (Indian Railways app, promoted on RailMadad)', href: 'https://railmadad.indianrailways.gov.in/madad/final/foishome.jsp', pros: ['Official app for tickets, train status, PNR and food'], cons: ['An app, not a website'] } ] },
   { id: 'govt', need: 'Government services', pick: 'Use UMANG for services and DigiLocker for documents.', sources: ['https://web.umang.gov.in/', 'https://www.digilocker.gov.in/'], options: [
     { name: 'UMANG', href: 'https://web.umang.gov.in/', pros: ['Central and state services in one app'], cons: ['Each department runs its own service, so quality varies'] },
     { name: 'DigiLocker', href: 'https://www.digilocker.gov.in/', pros: ['Official digital copies of documents like marksheets'], cons: ['Not every document is available'] } ] },
   { id: 'courses', need: 'Free online courses', pick: 'Start with SWAYAM. For engineering and science, use NPTEL.', sources: ['https://swayam.gov.in/', 'https://nptel.ac.in/'], options: [
     { name: 'SWAYAM', href: 'https://swayam.gov.in/', pros: ['Ministry of Education platform', 'Learning is free'], cons: ['Certificate exam may need a fee'] },
-    { name: 'NPTEL', href: 'https://nptel.ac.in/', pros: ['Courses from IITs and IISc', 'Open to anyone, free to learn'], cons: ['Certificate needs a paid proctored exam'] } ] },
+    { name: 'NPTEL', href: 'https://nptel.ac.in/', pros: ['Courses from IITs and IISc', 'Open to anyone, free to learn'], cons: ['Certificate needs an optional in-person exam at a centre, listed at Rs 1,000 on the NPTEL home page'] } ] },
   { id: 'news', need: 'News', pick: 'Use PIB for what the government said. Use NewsOnAir for short audio bulletins.', sources: ['https://pib.gov.in/', 'https://newsonair.gov.in/'], options: [
     { name: 'Press Information Bureau (PIB)', href: 'https://pib.gov.in/', pros: ['Official government press releases'], cons: ['Government view only, not independent news'] },
     { name: 'NewsOnAir (Akashvani)', href: 'https://newsonair.gov.in/', pros: ['Public broadcaster news', 'Audio bulletins in regional languages'], cons: ['Fewer features than big news sites'] } ] },
