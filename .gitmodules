@@ -64,3 +64,6 @@
 [submodule "subs/oriz-misc"]
 	path = subs/oriz-misc
 	url = https://github.com/chirag127/oriz-misc.git
+[submodule "subs/oriz-books"]
+	path = subs/oriz-books
+	url = https://github.com/chirag127/oriz-books-app.git

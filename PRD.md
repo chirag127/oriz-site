@@ -18,12 +18,12 @@ ORIZ (<https://oriz.in>) is one free, static website with many sections. It aims
 - reviews of other websites, saying which ones to use and which to avoid, when we cannot build the thing ourselves;
 - learning material and legal watch guides.
 
-Everything runs in the browser. There are no servers of our own.
+Most things run in the browser. Server parts are allowed when needed (owner, 2026-12-20), with portable code (Hono, plain SQL, env config, Docker) that can run on Cloudflare, the Oracle VPS or another host.
 
 ### 1.1 Non-goals
 
 - No Next.js anywhere.
-- No servers or databases of our own. Free BaaS (Firebase Spark) and the user's own Google Drive only.
+- No host lock-in. Servers, Workers with code, D1 and cron jobs are allowed (owner, 2026-12-20), but code must stay portable and move between hosts, with fallback when one host fails. Free plans only.
 - No unlicensed media and no embeds from unlicensed sources.
 - No tracking, fingerprinting or data sale without clear consent.
 - No dark patterns (for example blocking the back button).
@@ -264,7 +264,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 | ID | Area | Requirement | Check |
 | --- | --- | --- | --- |
 | NFR-1 | Cost | Free only; paid only with owner approval | Review before any new service |
-| NFR-2 | Hosting | Static files on Cloudflare Workers assets; no server code | Review |
+| NFR-2 | Hosting | Static assets by default; server code allowed if portable (Hono, plain SQL, env config, Docker) with host fallback (owner, 2026-12-20) | Review |
 | NFR-3 | Workers | Keep the total below 70 (owner, 2026-12-17); CI stops at 90; hard limit 100 | `sites.mjs` count |
 | NFR-4 | Speed | LCP under 2.5 s on mobile; JS under 100 KB gzip per page | budget check |
 | NFR-5 | Accessibility | 0 serious or critical axe issues at 390 and 1280 px | axe per site |

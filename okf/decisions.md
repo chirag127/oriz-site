@@ -9,6 +9,16 @@ generated:
 
 # Decisions
 
+## Servers allowed, code stays portable (owner, 2026-12-20)
+
+- The owner removed the static-only, no-servers, no-D1 and no-new-cron rules.
+- New rule: code must stay platform independent (Hono, plain SQL, config from env, Docker for server
+  parts), so it can move from Cloudflare to the Oracle VPS or another host, with fallback when one
+  host fails. Free plans only; keep the Worker count below 70.
+- First use: Worker `oriz-books` (repo `chirag127/oriz-books-app`) on route `oriz.in/books*`, with a
+  D1 database, a 6-hour Hardcover sync cron, and a private API behind Cloudflare Access.
+- The root Worker `oriz-in` stays assets only.
+
 ## Next.js 16 static export, rebuilt on a fresh tree (2026-12-11)
 
 - Grill round 21: all public sites and the umbrella site are Next.js. The Astro tree was removed in one

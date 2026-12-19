@@ -52,9 +52,11 @@ Workspace path: `C:/ws/repos/own/public/oriz-in` (the folder keeps its old name 
 
 - shadcn/ui default look (Base UI), light and dark, system font. Header and sidebar from
   `@chirag127/layout`; nothing sticky. Header gear links to `/settings/`.
-- Static only: no Worker script, `run_worker_first` off, `not_found_handling: 404-page`.
-  Do not add `oriz.in` routes here; the Finalize stage attaches them.
-- Nothing may use up a free-tier limit: no new Worker, route or cron job.
+- This root site stays assets only: no Worker script, `run_worker_first` off, `not_found_handling: 404-page`.
+- Servers, Workers with code, D1 and cron jobs are allowed (owner, 2026-12-20). Code must stay portable:
+  Hono, plain SQL, config from env, Docker for server parts, so it can move between Cloudflare, the
+  Oracle VPS or another host, with fallback when one host fails. Example: `oriz-books` (`/books/`).
+- Free plan only, and no free-tier limit may run out. Keep the Worker count below 70.
 - AI is client side only (`@chirag127/oz-ai` + `@chirag127/ai-settings`). No site-owned AI keys.
 - Facts cite an official source; unknown values are `null`.
 - Third-party scripts load only from a `NEXT_PUBLIC_*` value; empty means not loaded.
