@@ -1,4 +1,37 @@
 # Root redirects for oriz.in. Cloudflare limit: 100 rules; a splat or :placeholder rule beats static rules, so /pdf/<tool>/ stays static.
+# Old Next.js app paths moved to /tools/ (Next.js audit, 2026-12-17)
+/design/brand-kit/ /tools/design/brand-kit/ 301
+/design/color-blind/ /tools/design/color-blind/ 301
+/design/color/ /tools/design/color/ 301
+/design/font-pairs/ /tools/design/font-pairs/ 301
+/design/image-palette/ /tools/design/image-palette/ 301
+/design/palette/ /tools/design/palette/ 301
+/design/type-scale/ /tools/design/type-scale/ 301
+/dev-tools/diagram/ /tools/dev/diagram/ 301
+/dev-tools/diff/ /tools/dev/diff/ 301
+/dev-tools/regex/ /tools/dev/regex/ 301
+/dev-tools/sql/ /tools/dev/sql/ 301
+/dev-tools/timestamp/ /tools/dev/timestamp/ 301
+/dev-tools/url-encode/ /tools/dev/url-encode/ 301
+/dev-tools/uuid/ /tools/dev/uuid/ 301
+/images/background-remove/ /tools/images/remove-background/ 301
+/images/convert/ /tools/images/convert/ 301
+/images/crop/ /tools/images/crop/ 301
+/images/passport-photo/ /tools/images/passport-photo/ 301
+/images/resize/ /tools/images/resize/ 301
+/text/word-counter/ /tools/text/word-counter/ 301
+/text/readability/ /tools/text/readability/ 301
+/text/case-converter/ /tools/text/case-converter/ 301
+/text/find-replace/ /tools/text/find-replace/ 301
+/text/markdown-editor/ /tools/text/markdown-editor/ 301
+/text/transliterate/ /tools/text/transliterate/ 301
+/text/lorem-ipsum/ /tools/text/lorem-ipsum/ 301
+/text/name-generator/ /tools/text/name-generator/ 301
+/text/line-tools/ /tools/text/lines/ 301
+/text/text-diff/ /tools/text/diff/ 301
+/text/summarizer/ /tools/ai/summarize/ 301
+/text/rewriter/ /tools/ai/rewrite/ 301
+/images/generate/ /tools/ai/image-generate/ 301
 /app/settings/* /settings/ 301
 /chat/* /apps/chat/:splat 301
 /cards/* /money/cards/:splat 301
