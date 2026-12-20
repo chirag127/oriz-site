@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import os from 'node:os';
 import path from 'node:path';
 import { SITES } from './sites.mjs';
+import { injectBeacon } from './beacon.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -15,9 +16,12 @@ const wrangler = path.join(root, 'site/node_modules/wrangler/bin/wrangler.js');
 
 const env = { ...process.env };
 for (const line of readFileSync('C:/ws/.env', 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^(CLOUDFLARE_ACCOUNT_ID|CLOUDFLARE_API_TOKEN)=(.*)$/);
+  const m = line.match(/^(CLOUDFLARE_ACCOUNT_ID|CLOUDFLARE_API_TOKEN|CF_WEB_ANALYTICS_TOKEN_ORIZ_IN)=(.*)$/);
   if (m) env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '');
 }
+// Beacon token for oriz.in pages. Kept out of the wrangler child env.
+const beaconToken = env.CF_WEB_ANALYTICS_TOKEN_ORIZ_IN || '';
+delete env.CF_WEB_ANALYTICS_TOKEN_ORIZ_IN;
 delete env.CLOUDFLARE_API_KEY; delete env.CLOUDFLARE_EMAIL;
 
 const pick = (dir) => ['dist-worker', 'dist', 'out'].map((d) => path.join(dir, d)).find((d) => existsSync(d));
@@ -70,6 +74,8 @@ function stage(s) {
     const nf = path.join(dst, '404.html');
     if (existsSync(nf) && !existsSync(path.join(assets, '404.html'))) cpSync(nf, path.join(assets, '404.html'));
   }
+  // Cloudflare Web Analytics on every oriz.in page (owner 2026-12-20). Other hosts and private sites skip it.
+  if (!s.host && !s.noBeacon && beaconToken) { const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name.endsWith('.html')) { const h = readFileSync(f, 'utf8'); const n = injectBeacon(h, beaconToken); if (n !== h) writeFileSync(f, n); } } }; walk(assets); }
   if (s.rewrite) { const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name.endsWith('.html')) { const h = readFileSync(f, 'utf8'); const n = s.rewrite(h, out); if (n !== h) writeFileSync(f, n); } } }; walk(assets); }
   if (s.extraRedirects) { const f = path.join(assets, '_redirects'); const prev = existsSync(f) ? readFileSync(f, 'utf8').trimEnd() + '\n' : ''; writeFileSync(f, prev + s.extraRedirects().join('\n') + '\n'); }
   const routes = s.host
