@@ -265,7 +265,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 | --- | --- | --- | --- |
 | NFR-1 | Cost | Free only; paid only with owner approval | Review before any new service |
 | NFR-2 | Hosting | Static assets by default; server code allowed if portable (Hono, plain SQL, env config, Docker) with host fallback (owner, 2026-12-20) | Review |
-| NFR-3 | Workers | Keep the total below 70 (owner, 2026-12-17); CI stops at 90; hard limit 100 | `sites.mjs` count |
+| NFR-3 | Workers | Owner raised the 70 limit (2026-12-20); the account has 70 Workers; CI stops at 90; hard limit 100 | `sites.mjs` count and the Cloudflare account list |
 | NFR-4 | Speed | LCP under 2.5 s on mobile; JS under 100 KB gzip per page | budget check |
 | NFR-5 | Accessibility | 0 serious or critical axe issues at 390 and 1280 px | axe per site |
 | NFR-6 | SEO | Unique title and description, canonical, sitemap, JSON-LD | build check |
@@ -422,6 +422,8 @@ Next-month priority: traffic and revenue.
 
 - FR-195 TODO. A "What's new" page and RSS feed, built from the catalog.
 - FR-196 PARTIAL. Share buttons and Open Graph images for every page, to grow traffic.
+- FR-198 DONE. `/me/` personal site (oriz-personal-me, Worker `oriz-site-me`). Owner-approved zone changes (2026-12-17, confirmed 2026-12-20): `me.oriz.in/*` and `chirag127.com/*` 301 to `oriz.in/me/`, and Resend sending records on oriz.in.
+- FR-199 PARTIAL. Books app (`oriz-books`, D1, cron, private API behind Cloudflare Access) is live at `/books/` (route `oriz.in/books*`, 2026-12-20). Owner chose to move it to `/me/books/`; after the rebase, swap the route and 301 `/books/*` to `/me/books/:splat`.
 - FR-197 TODO. A public status page linked in the footer. Known gap (2026-12-17): `oriz.in/status/` returns 404 and the catalog marks it unreachable since 664b3c2; `status.oriz.in` and `oriz-status.pages.dev` do not answer. `oriz-status` has no entry in `sites.mjs`.
 
 ---

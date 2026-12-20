@@ -32,6 +32,21 @@
 /text/summarizer/ /tools/ai/summarize/ 301
 /text/rewriter/ /tools/ai/rewrite/ 301
 /images/generate/ /tools/ai/image-generate/ 301
+# Ported Next.js pages (2026-12-20)
+/design/favicon/ /tools/design/favicon/ 301
+/design/radius/ /tools/design/radius/ 301
+/design/scale/ /tools/design/color-scale/ 301
+/design/shadow/ /tools/design/shadow/ 301
+/dev-tools/json-to-ts/ /tools/dev/json-to-ts/ 301
+/dev-tools/value-score/ /tools/dev/value-score/ 301
+/images/qr-scan/ /tools/images/qr-scan/ 301
+/text/writing-assistant/ /tools/ai/writing-assistant/ 301
+/text/headline-ideas/ /tools/ai/headline-ideas/ 301
+/text/language-detector/ /tools/text/language-detector/ 301
+/text/unicode-inspector/ /tools/text/unicode-inspector/ 301
+/text/text-cleaner/ /tools/text/text-cleaner/ 301
+/text/slug-generator/ /tools/text/slug-generator/ 301
+/text/fancy-text/ /tools/text/fancy-text/ 301
 /app/settings/* /settings/ 301
 /chat/* /apps/chat/:splat 301
 /cards/* /money/cards/:splat 301
