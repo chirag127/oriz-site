@@ -48,6 +48,9 @@
 /text/slug-generator/ /tools/text/slug-generator/ 301
 /text/fancy-text/ /tools/text/fancy-text/ 301
 /text/text-to-speech/ /tools/audio/text-to-speech/ 301
+# Me site moved to chirag127.com (owner, 2026-12-20). Inert while the oriz.in/me routes exist.
+/me https://chirag127.com/ 301
+/me/ https://chirag127.com/ 301
 /app/settings/* /settings/ 301
 /chat/* /apps/chat/:splat 301
 /cards/* /money/cards/:splat 301
@@ -150,3 +153,4 @@
 /images/ocr/ /tools/images/ocr/ 301
 /dev-tools/json/ /tools/dev/json/ 301
 /dev-tools/base64/ /tools/dev/base64/ 301
+/me/* https://chirag127.com/:splat 301

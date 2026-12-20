@@ -12,7 +12,8 @@ export const SITES = [
   cat('oriz-learn', 'learn'),
   { ...cat('oriz-money', 'money'), name: 'oriz-money' },
   cat('oriz-personal', 'personal'),
-  { name: 'oriz-site-me', dir: 'subs/oriz-personal/subs/oriz-personal-me', prefix: 'me' },
+  // Me site lives at the root of chirag127.com (owner, 2026-12-20). oriz.in/me/* 301s there (site/public/_redirects).
+  { name: 'oriz-site-me', dir: 'subs/oriz-personal/subs/oriz-personal-me', prefix: '', asIs: true, host: 'chirag127.com' },
   { ...cat('oriz-play', 'play'), name: 'oriz-play', noBuild: true },
   cat('oriz-read', 'read'),
   cat('oriz-shop', 'shop'),
