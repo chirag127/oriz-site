@@ -12,8 +12,9 @@ export const SITES = [
   cat('oriz-learn', 'learn'),
   { ...cat('oriz-money', 'money'), name: 'oriz-money' },
   cat('oriz-personal', 'personal'),
-  // Me site lives at the root of chirag127.com (owner, 2026-12-20). oriz.in/me/* 301s there (site/public/_redirects).
-  { name: 'oriz-site-me', dir: 'subs/oriz-personal/subs/oriz-personal-me', prefix: '', asIs: true, host: 'chirag127.com' },
+  // Me site (Worker oriz-site-me at chirag127.com) is NOT deployed from here: it has its own Hono Worker,
+  // D1 and Cloudflare Access. Deploy it from its repo with `pnpm run worker:deploy` (2026-12-20).
+  // oriz.in/me/* 301s there (site/public/_redirects).
   { ...cat('oriz-play', 'play'), name: 'oriz-play', noBuild: true },
   cat('oriz-read', 'read'),
   cat('oriz-shop', 'shop'),
