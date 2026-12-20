@@ -1,19 +1,23 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import type { LinkCardItem } from '@chirag127/oriz-shell';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' }];
-const pages = [
-  ['about', 'About'], ['contact', 'Contact'], ['privacy', 'Privacy policy'], ['terms', 'Terms of use'],
-  ['disclaimer', 'Disclaimer'], ['affiliate', 'Affiliate disclosure'], ['cookies', 'Cookie policy'],
-  ['editorial', 'Editorial policy'], ['grievance', 'Grievance officer'],
-];
+const pages: LinkCardItem[] = [
+  { title: 'About', href: '/legal/about/', description: 'Who runs Oriz and how it is built.' },
+  { title: 'Contact', href: '/legal/contact/', description: 'Send a question, correction or bug report.' },
+  { title: 'Privacy policy', href: '/legal/privacy/', description: 'What data Oriz handles and where it stays.' },
+  { title: 'Terms of use', href: '/legal/terms/', description: 'The rules for using Oriz tools and guides.' },
+  { title: 'Disclaimer', href: '/legal/disclaimer/', description: 'Tool results and guides are information, not advice.' },
+  { title: 'Affiliate disclosure', href: '/legal/affiliate/', description: 'How Oriz uses affiliate links.' },
+  { title: 'Cookies', href: '/legal/cookies/', description: 'Oriz sets no analytics or advertising cookies.' },
+  { title: 'Editorial policy', href: '/legal/editorial/', description: 'How guides and tools are written and checked.' },
+  { title: 'Grievance officer', href: '/legal/grievance/', description: 'Complaints under the Indian IT Rules.' },
+].map((p) => ({ ...p, arrow: true }));
 ---
 
 <SiteLayout title="Legal | Oriz" description="About, contact, privacy, terms and other policies for all Oriz sites." breadcrumbs={crumbs}>
   <h1 class="text-3xl font-bold tracking-tight">Legal and trust</h1>
   <p class="mt-3 text-muted-foreground">These pages cover oriz.in and every Oriz tool and guide site.</p>
-  <ul class="mt-6 grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))">
-    {pages.map(([slug, label]) => (
-      <li><a class="block rounded-xl border bg-card p-4 font-medium hover:bg-muted" href={`/legal/${slug}/`}>{label}</a></li>
-    ))}
-  </ul>
+  <div class="mt-6"><CardGrid items={pages} cols={3} label="Legal pages" /></div>
 </SiteLayout>

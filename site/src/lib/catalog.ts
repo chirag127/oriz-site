@@ -43,6 +43,27 @@ export const liveItems = (id: string): CatalogItem[] =>
 /** Folder names such as "files pdf" become a readable title. */
 export const titleOf = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);
 
+/** One-line card descriptions for live items, from each sub-site's package description. */
+const ITEM_BLURBS: Record<string, string> = {
+  '/tools/ai/': 'Rewrite, summarize, fix grammar, translate and write alt text.',
+  '/tools/audio/': 'Text to speech, convert, trim, record and transcribe audio.',
+  '/tools/calc/': 'Percentage, age, date, BMI, CGPA and fuel cost calculators.',
+  '/tools/convert/': 'Data formats, units, number bases, time zones and Markdown.',
+  '/tools/design/': 'Colour palettes, type scales, font pairs and brand kits.',
+  '/tools/dev/': 'Regex, diff, SQL, timestamps, UUIDs and URL encoding.',
+  '/tools/files/': 'PDF, invoice and resume tools.',
+  '/tools/images/': 'Compress, resize, crop, convert and make passport photos.',
+  '/tools/security/': 'Passwords, strength checks, hashes, AES and TOTP codes.',
+  '/tools/text/': 'Count, clean and change text.',
+  '/tools/video/': 'Compress, trim, convert, make GIFs and record your screen.',
+  '/tools/web/': 'Meta tags, Open Graph, robots.txt, sitemaps, UTM and JSON-LD.',
+  '/watch/order/': 'Legal watch orders, a watchlist and your progress.',
+};
+
+/** Card description for a live item. Unknown items get a plain line that says where they live. */
+export const blurbOf = (item: CatalogItem, group: string): string =>
+  ITEM_BLURBS[item.path] ?? `${titleOf(item.name)} in Oriz ${group}. Runs in your browser.`;
+
 export interface Category {
   id: string;
   name: string;

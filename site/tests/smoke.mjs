@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-const url = process.env.URL; const b = await chromium.launch({ channel: 'msedge' });
+const url = process.env.URL; const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 const ctx = await b.newContext(); const p = await ctx.newPage();
 let fail = 0;
 for (const w of [390, 1280]) { await p.setViewportSize({ width: w, height: 900 }); await p.goto(url, { waitUntil: 'networkidle' });

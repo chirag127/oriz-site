@@ -10,7 +10,7 @@ export const SITE = {
   get description(): string {
     return `Oriz is a free, open-source set of browser tools, plus ${HUBS.length} India-first guide hubs.`;
   },
-  licence: 'MIT',
+  licence: 'AGPL-3.0-or-later',
   locale: 'en_IN',
   repo: 'https://github.com/chirag127/oriz-root',
   owner: 'Chirag Singhal',

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 
 const base = (process.env.URL ?? 'http://127.0.0.1:4340').replace(/\/$/, '');
-const b = await chromium.launch({ channel: 'msedge' });
+const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 const ctx = await b.newContext({ acceptDownloads: true });
 const p = await ctx.newPage();
 let fail = 0;

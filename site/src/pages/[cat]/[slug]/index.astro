@@ -17,10 +17,12 @@ const crumbs = [
   { label: hub.name, href: `/${hub.id}/` },
   { label: guide.title, href: `/${hub.id}/${guide.slug}/` },
 ];
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const toc = [...guide.sections.map((s) => ({ id: slug(s.heading), label: s.heading })), { id: 'check', label: 'Checklist' }, { id: 'src', label: 'Official sources' }];
 ---
 
-<SiteLayout title={`${guide.title} | Oriz`} description={guide.description} breadcrumbs={crumbs} showSidebar>
-  <article class="w-full px-4 py-8 sm:px-6 lg:px-8">
+<SiteLayout title={`${guide.title} | Oriz`} description={guide.description} breadcrumbs={crumbs} toc={toc}>
+  <article>
     <div class="flex flex-wrap items-center gap-2">
       <Badge variant="secondary">{hub.name}</Badge>
       <Badge variant="outline">{readMinutes(guide)} min read</Badge>
@@ -31,7 +33,7 @@ const crumbs = [
 
     {guide.sections.map((s) => (
       <section class="mt-8">
-        <h2 class="max-w-prose text-2xl font-semibold">{s.heading}</h2>
+        <h2 id={slug(s.heading)} class="max-w-prose text-2xl font-semibold">{s.heading}</h2>
         {(s.body ?? []).map((p) => <p class="mt-3 max-w-prose text-lg leading-relaxed">{p}</p>)}
         {s.list && <ul class="mt-3 max-w-prose list-disc space-y-2 pl-6 text-lg leading-relaxed">{s.list.map((i) => <li>{i}</li>)}</ul>}
       </section>

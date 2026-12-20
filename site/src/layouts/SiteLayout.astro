@@ -1,62 +1,91 @@
 ---
+// Every oriz.in root page uses the kit PageFrame: kit header, full-height kit sidebar, kit footer (owner 2026-12-20).
 import '../styles/global.css';
-import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
-import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
-import type { NavItem } from '@chirag127/oriz-shell';
-import { SITE } from '../lib/site';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import type { FooterProps, HeaderProps, NavItem, PaletteItem, SidebarProps, TocItem } from '@chirag127/oriz-shell';
+import { SITE, HUBS, hubHref } from '../lib/site';
 import { TEXT_SIZES } from '../lib/prefs';
+import { CATEGORIES, liveItems, titleOf } from '../lib/catalog';
 const sizes = Object.fromEntries(TEXT_SIZES.map((t) => [t.id, t.percent]));
-import { CATEGORIES } from '../lib/catalog';
-const catNav: readonly NavItem[] = CATEGORIES.map((c) => ({ label: c.name, href: c.href ?? `/${c.id}/` }));
 
 export interface Props {
   title: string;
   description: string;
   breadcrumbs?: readonly NavItem[];
   noindex?: boolean;
-  showSidebar?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  /** Right-column "On this page" list for article pages. */
+  toc?: readonly TocItem[];
 }
 
-const { title, description, breadcrumbs = [], noindex = false, showSidebar = false } = Astro.props;
+const { title, description, breadcrumbs = [], noindex = false, jsonLd, toc } = Astro.props;
 
-const headerNav: readonly NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Tools', href: '/tools/' },
-  { label: 'Guides', href: '/blog/' },
-  { label: 'About', href: '/about/' },
-];
+const nav = (c: (typeof CATEGORIES)[number]): NavItem => ({ label: c.name, href: c.href ?? `/${c.id}/` });
+const live = CATEGORIES.filter((c) => c.count > 0).map(nav);
+const soon = CATEGORIES.filter((c) => c.count === 0).map(nav);
 
-const sidebarItems: readonly NavItem[] = [
-  { label: 'All categories', href: '/' },
-  ...catNav,
-];
-
-const footerLinks: readonly NavItem[] = [
-  ...catNav,
-  { label: 'Guide hubs', href: '/blog/' },
-];
-
-const footerMore: readonly NavItem[] = [
-  { label: 'About', href: '/about/' },
+const sitePages: readonly NavItem[] = [
   { label: 'Help', href: '/help/' },
   { label: 'Settings', href: '/settings/' },
   { label: 'Notes', href: '/notes/' },
   { label: 'Data', href: '/data/' },
+  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Legal', href: '/legal/' },
-  { label: 'GitHub', href: SITE.repo },
 ];
+
+// The home page sidebar of categories, now on every page through the kit Sidebar.
+const sidebar: SidebarProps = {
+  label: 'Oriz sections',
+  items: [{ label: 'All categories', href: '/' }],
+  groups: [
+    { label: 'Categories', items: live },
+    { label: 'Coming soon', items: soon, collapsible: true },
+    { label: 'Site', items: sitePages },
+  ],
+};
+
+const searchItems: PaletteItem[] = [
+  ...liveItems('tools').map((t) => ({ label: titleOf(t.name), href: t.path, group: 'Tools' })),
+  ...HUBS.map((h) => ({ label: h.name, href: hubHref(h.slug), group: 'Guides', hint: h.summary })),
+];
+
+const header: HeaderProps = {
+  name: SITE.name,
+  homeHref: '/',
+  nav: [
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Guides', href: '/blog/' },
+    { label: 'Data', href: '/data/' },
+    { label: 'Help', href: '/help/' },
+  ],
+  searchItems,
+};
+
+const footer: FooterProps = {
+  name: SITE.name,
+  blurb: SITE.tagline,
+  sectionTitle: 'Explore',
+  links: [...live, { label: 'Guide hubs', href: '/blog/' }],
+  toolsTitle: 'Site',
+  tools: sitePages,
+  more: [{ label: 'Source code', href: SITE.repo }],
+};
 ---
 
-<BaseLayout
+<PageFrame
   title={title}
   description={description}
   siteName={SITE.name}
   siteUrl={SITE.url}
   breadcrumbs={breadcrumbs}
   noindex={noindex}
+  jsonLd={jsonLd}
+  header={header}
+  sidebar={sidebar}
+  toc={toc}
+  footer={footer}
 >
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -71,33 +100,11 @@ const footerMore: readonly NavItem[] = [
     </script>
   </Fragment>
 
-  <Header
-    slot="header"
-    name={SITE.name}
-    homeHref="/"
-    badge="O" section="Home"
-    nav={headerNav}
-    navLabel="Primary"
-    allLabel="Home"
-  />
-
-  {showSidebar && <Sidebar slot="sidebar" items={sidebarItems} label="Tool categories" />}
-
   <slot />
-
-  <Footer
-    slot="footer"
-    name={SITE.name}
-    blurb={SITE.tagline}
-    sectionTitle="Explore"
-    links={footerLinks}
-    more={footerMore}
-    credit={`${SITE.licence} open source.`}
-  />
 
   <script slot="body-end" is:inline>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js', { scope: '/' });
     }
   </script>
-</BaseLayout>
+</PageFrame>
