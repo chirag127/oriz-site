@@ -1,13 +1,29 @@
 ---
-type: Procedure
-description: Opt-in web push alerts on oriz.in (Firebase Cloud Messaging, Spark plan), how they work, and the owner setup steps.
+type: Runbook
+title: Push alerts
+description: Opt-in push policy preserves the historical FCM design and identifies the missing sender in the current Astro tree.
 tags: [push, fcm, firebase, alerts]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+sources:
+  - id: original
+    resource: Original repository push-alerts note dated December 11 2026
+    title: Historical opt-in FCM implementation
+  - id: workflow
+    resource: https://github.com/chirag127/oriz-site/blob/main/.github/workflows/push-test.yml
+    title: Current manual push workflow
 ---
 
 # Push alerts
+
+## Current policy and source gap
+
+Permission must follow an explicit user action, never page load. Keep stop/unsubscribe controls and same-origin notification links.[^original]
+
+The current `push-test.yml` still calls `node scripts/push-send.ts`, accepts topics `all`, `new-guides` and `new-tools`, and sends failure notices to a GitHub issue and optionally Telegram. The referenced sender and the old push UI files are not present in this Astro checkout. Do not claim that the workflow or UI is operational, or run the old setup commands as a repair.[^workflow]
+
+## Historical December 11 implementation
+
+The remaining sections preserve the original Next.js-era design and setup record. Old repository names, `NEXT_PUBLIC_*` variables and source paths below are historical, not current commands. The current repo is `chirag127/oriz-site`; restore and review a sender and opt-in UI before treating these instructions as executable.[^original]
 
 Owner choice (2026-12-11): push alerts with an opt-in button only; error alerts go to a GitHub issue plus Telegram.
 
@@ -56,3 +72,6 @@ Owner choice (2026-12-11): push alerts with an opt-in button only; error alerts 
 
 - FCM, topic messaging and Firestore reads here are free on Spark. Each send run reads every push doc once.
 - iPhone and iPad get web push only for sites added to the Home Screen.
+
+[^original]: Existing push-alerts note from the retired root implementation.
+[^workflow]: Checked-out workflow definition; sender existence is not established by a workflow reference.

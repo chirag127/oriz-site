@@ -1,28 +1,59 @@
 ---
 type: Reference
-description: Commands for the oriz.in root site with healthy output.
-tags: [commands, ci]
-generated:
-  by: claude
-  at: 2026-12-11
+title: ORIZ umbrella commands
+description: Commands and prerequisites for the Astro home site, catalog, and scoped child operations.
+tags: [oriz, commands, astro, catalog]
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+sources:
+  - id: package
+    resource: https://github.com/chirag127/oriz-site/blob/main/site/package.json
+    title: Home site package scripts
+  - id: scripts
+    resource: https://github.com/chirag127/oriz-site/tree/main/scripts
+    title: Umbrella catalog and site scripts
+  - id: ci
+    resource: https://github.com/chirag127/oriz-site/blob/main/.github/workflows/ci.yml
+    title: Home site CI prerequisites
+  - id: deploy
+    resource: https://github.com/chirag127/oriz-site/blob/main/.github/workflows/deploy.yml
+    title: Artifact-only production deployment
 ---
 
-# Commands
+# ORIZ umbrella commands
 
-| Job | Command | Healthy output (tail) |
+Run repository-level commands from `oriz-site/`. The Node package is in `site/`, not the repository root. CI uses Node 24 and pnpm 12.28.0.[^package][^ci]
+
+## First build prerequisites
+
+1. Initialize `subs/oriz-misc`, then its `subs/oriz-kit` child. The home site links the kit's shell and design packages.
+2. In `subs/oriz-misc/subs/oriz-kit`, run `pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."`, then `pnpm --filter "@chirag127/oriz-shell" build`.
+3. Run `pnpm --dir site install --frozen-lockfile`.
+4. Guide feed inputs normally come from `subs/oriz-read/subs/oriz-read-guides/site`. CI instead checks out `chirag127/oriz-read-guides` into `.oriz-guides` and sets `ORIZ_GUIDES_DIR` to `.oriz-guides/site`.[^ci]
+
+## Home and catalog
+
+| Job | Command | Behavior |
 | --- | --- | --- |
-| Install | `pnpm install --frozen-lockfile` | `Done in ...` |
-| Typecheck | `pnpm typecheck` | no output, exit 0 |
-| Lint | `pnpm lint` | `Checked N files ... No fixes applied.` |
-| Unit tests | `pnpm test` | `Test Files  4 passed (4)` |
-| Build | `pnpm build` | `blog: copied oriz-guides site/out into out/blog/ ...` then `check-files OK: N/19000 files, 0 oversized, 0 .map files.` |
-| JS budget | `pnpm check:budget` | `Budget OK (limit 220 KB gzip per page, N pages)` |
-| Preview | `pnpm preview` | `Serving ... at http://127.0.0.1:4322/` |
-| Deploy | CI `deploy.yml` (or `pnpm deploy` with Cloudflare env) | workers.dev URL |
+| Validate committed catalog | `node scripts/build-catalog.mjs --check` | Prints `catalog ok:` with derived counts and date. |
+| Refresh from local children | `node scripts/build-catalog.mjs` | Writes `site/src/data/catalog.json`. |
+| Refresh from GitHub | `node scripts/build-catalog.mjs --remote` | Reads child manifests using `.gitmodules`. |
+| Refresh with live probes | `node scripts/build-catalog.mjs --remote --probe` | Checks live item URLs and sitemaps; makes network requests. |
+| Build | `pnpm --dir site build` | Astro emits `site/dist/`; lifecycle scripts validate catalog and run script/shell checks. |
+| Shell checks | `pnpm --dir site test:shell` | Runs `node --test tests/shell.test.mjs` in `site/`. |
+| Preview | `pnpm --dir site preview` | Astro preview on port 4340. |
+| Browser smoke | `URL=<preview-url> pnpm --dir site test` | Requires a running site and installed Playwright browser; checks mobile/desktop, axe, and offline behavior. |
 
-- `pnpm build` needs the oriz-guides checkout with its dependencies: the `guides/` submodule by default, or set
-  `ORIZ_GUIDES_DIR`. Run `git submodule update --init guides` and `pnpm install --frozen-lockfile --dir guides` once.
-- Guide counts and the `/blog/` feed come from `oriz-guides/data/blog-feed.json`. Refresh it in oriz-guides
-  with `pnpm feed` when hubs publish posts, commit it there, then rebuild this site.
-- CI order: checkout of this repo (no submodules) and of `chirag127/oriz-guides` (into `.oriz-guides`), install both,
-  typecheck, lint, test, build, budget; deploy runs after `ci` succeeds on `main`.
+The build's `prebuild` runs `clean-prerender.mjs`, catalog validation, and `node --test ../scripts/*.test.mjs`; `postbuild` runs the shell checks. There is no current root `pnpm typecheck`, `pnpm lint`, or `pnpm check:budget` command.[^package][^scripts]
+
+## Child builds and deployment
+
+- `node scripts/build-subs.mjs <worker-name>` builds only the selected eligible `scripts/sites.mjs` entry. Without names it rebuilds the full configured fleet; do not use that as a routine scoped check.
+- `node scripts/deploy.mjs --dry <worker-name>` stages selected existing build output without publishing. The script reads credentials from local environment configuration; do not print them. Do not omit `--dry` unless deployment is explicitly authorized.
+- Normal root production deployment is `.github/workflows/deploy.yml`, after successful non-PR `ci` on `main`; it uploads the `site/dist` artifact with `wrangler.prod.jsonc`. It does not rebuild or deploy all children.[^scripts][^deploy]
+
+Commit and push a child first, then update each parent pointer. See [architecture](architecture.md) for ownership and [decisions](decisions.md) for migration history.
+
+[^package]: Checked local `site/package.json` and `site/tests/smoke.mjs`.
+[^scripts]: Checked local `scripts/build-catalog.mjs`, `scripts/build-subs.mjs`, `scripts/deploy.mjs`, and `scripts/sites.mjs`.
+[^ci]: Checked local `.github/workflows/ci.yml`.
+[^deploy]: Checked local `.github/workflows/deploy.yml`.

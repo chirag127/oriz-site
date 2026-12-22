@@ -1,121 +1,88 @@
 ---
-type: Reference
-description: Decisions behind the oriz.in root site rebuild (Next.js export, root Worker, cross-Worker links, sitemap index, datasets).
-tags: [decisions, nextjs, cloudflare, sitemap]
-generated:
-  by: claude
-  at: 2026-12-11
+type: Policy
+title: ORIZ decisions
+description: Chronological ORIZ decisions distinguish the current Astro umbrella and portable services from retired Next.js and static-only policies.
+tags: [oriz, decisions, architecture, hosting]
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+sources:
+  - id: owner
+    resource: ORIZ owner decisions recorded in workspace notes on December 12 2026
+    title: Earlier owner decisions and reversals
+  - id: legacy
+    resource: Original oriz-site OKF decisions recorded on December 11 and updated December 20 2026
+    title: Root-site implementation decisions
+  - id: prd
+    resource: https://github.com/chirag127/oriz-site/blob/main/PRD.md
+    title: ORIZ product requirements
+  - id: package
+    resource: https://github.com/chirag127/oriz-site/blob/main/site/package.json
+    title: Current root Astro package
+  - id: books
+    resource: https://github.com/chirag127/oriz-books-app/blob/main/README.md
+    title: Current books architecture and owner sign-in
+  - id: astro
+    resource: https://github.com/chirag127/oriz-site/blob/main/site/astro.config.mjs
+    title: Root Astro configuration
 ---
 
-# Decisions
+# ORIZ decisions
 
-## Servers allowed, code stays portable (owner, 2026-12-20)
+The newest applicable owner decision wins. Dates below are decision dates, not assertions that old implementations still exist. Current layout and commands are in [architecture](architecture.md) and [commands](commands.md).[^owner][^prd]
 
-- The owner removed the static-only, no-servers, no-D1 and no-new-cron rules.
-- New rule: code must stay platform independent (Hono, plain SQL, config from env, Docker for server
-  parts), so it can move from Cloudflare to the Oracle VPS or another host, with fallback when one
-  host fails. Free plans only; keep the Worker count below 70.
-- First use: Worker `oriz-books` (repo `chirag127/oriz-books-app`) on route `oriz.in/books*`, with a
-  D1 database, a 6-hour Hardcover sync cron, and a private API behind Cloudflare Access.
-- The root Worker `oriz-in` stays assets only.
+## 2026-12-08 to 2026-12-10: origin, cost and design
 
-## Next.js 16 static export, rebuilt on a fresh tree (2026-12-11)
+- One public origin, `oriz.in`, with path-based sections; DNS on Cloudflare and the domain at Spaceship. Cloudflare Workers rather than Pages is the family deployment direction.[^owner]
+- Indian readers first; English at launch. Ads belong on owned pages, away from tool inputs, with switchable networks and clear disclosure.[^owner]
+- Default shadcn/ui light and dark themes, system fonts, header and sidebar; neither is sticky. Clear Paper, Folio and fixed 18px/20px text rules were canceled.[^owner]
+- Oriz is the business name. The recorded plan uses Udyam sole proprietorship and free D-U-N-S; it is not proof of registration completion.[^owner]
+- Free services only. No service may unexpectedly bill; no new payment card or store fee. The existing paid Google Play account is retained.[^owner]
 
-- Grill round 21: all public sites and the umbrella site are Next.js. The Astro tree was removed in one
-  commit; git history keeps it. Old Astro tools (`src/tools`) and card JSON (`data/cards`) are source
-  material for the app repos (`oriz-dev-tools`, `oriz-cards` and others), not this site.
-- Pattern copied from `oriz-documents`: vendored `@chirag127/*` tarballs as `file:` deps, Biome,
-  Vitest, budget script, RSC segment flattening in `scripts/postbuild.ts`.
+## 2026-12-11: historical Next.js root implementation
 
-## Root Worker, no basePath (2026-12-11)
+These decisions describe the retired `oriz-root` / local `oriz-in` tree, not the current build. The original note recorded Next.js 16 static export, vendored `@chirag127/*` tarballs, Biome, Vitest, and RSC-segment flattening. Astro replaced this stack in the following decision cycle.[^legacy][^owner]
 
-- Worker `oriz-in` serves `out/` with assets only: no `main`, `run_worker_first` off,
-  `not_found_handling: 404-page`. Finalize attaches the `oriz.in` Custom Domain; path routes for apps
-  and hubs take precedence over it on the same hostname.
-- No `assetPrefix`: this Worker owns `/_next/` at the root. App Workers use their own prefix or basePath.
+- Worker `oriz-in` served `out/` as assets only, without a Worker script or `basePath`, with `run_worker_first` off and 404-page handling. It owned `/_next/`; separate app Workers needed their own prefixes.[^legacy]
+- `SmartLink` used `next/link` only within that Worker. Cross-build navigation used plain anchors to avoid RSC requests to another app.[^legacy]
+- The sitemap index was generated from `lib/site.ts`, linking root, ten app and sixteen hub sitemaps. Settings were `noindex` without a robots block.[^legacy]
+- `/settings/` contained account, appearance, privacy, data export/reset and an AI link. `/settings/ai/` used `AiSettingsPanel`; old `#ai` and OAuth callback queries forwarded there. AI-feature IDs and privacy floors matched the app registries.[^legacy]
+- The consent bar appeared only when configured trackers needed it and initialized before paint. Appearance used the shared `oriz:sidebar-collapsed` key.[^legacy]
+- This implementation synced a plain settings document, including API keys, to a user's Firestore document with last-write-wins timestamps. It removed the old sync-keys opt-out flag; file export still required an explicit include-keys choice. Later family decisions moved settings sync to Google Drive.[^legacy][^owner]
+- Firebase sign-in was build-configured through `NEXT_PUBLIC_FIREBASE_*`; email-link UI also needed Turnstile and an email endpoint. The note recorded no deployed email-auth Worker. Historical kit upgrades fixed visible-label and hydration issues; clearing `.next` avoided one stale-CSS case.[^legacy]
+- `oriz-guides/site` owned `/blog/` and `/blog/rss.xml`; `scripts/blog.ts` copied its output into root `out/blog/`. Guide counts came from `data/blog-feed.json` rather than typed numbers. Five open datasets moved into `data/datasets/`, with static pages and downloads.[^legacy]
+- The top repo changed from `oriz-site-in` to `oriz-root`, with `apps/`, `guides/`, `kit/` as three submodules. Builds excluded child trees except the guides feed/build. This is migration history, not today's 23-child layout.[^legacy]
 
-## Links to other apps are plain anchors (2026-12-11)
+## 2026-12-11 to 2026-12-12: Astro and shared browser services
 
-- `components/shell/SmartLink.tsx` uses `next/link` only for routes this Worker owns. Every app and hub
-  is a different Next.js build, so client navigation or RSC prefetch into them would 404.
+- Astro with React islands, shadcn/ui, Tailwind v4 and Lucide became the common stack. Port the root and all sixteen original blog hubs, not just a pilot. Prefer maintained open-source tools while retaining their upstream licenses.[^owner]
+- All repos remain under `chirag127`, with `oriz-` names; npm packages use `@chirag127`, replacing `@oriz/*`. The proposed `oriz-co` organization was dropped.[^owner]
+- Firebase Spark popup sign-in allows Google, email/password and GitHub, not SMS. Settings, favorites, history and AI keys were directed to the user's Google Drive. Plain-text key sync was an owner choice, not a security guarantee.[^owner]
+- Web push was assigned to GitHub Actions and FCM. Permission is opt-in; see [push alerts](push-alerts.md) for the historical implementation and current source gap.[^owner][^legacy]
+- The AI package was intended for browser, Node, userscripts, extensions, Workers, Deno, Bun and VS Code. Keyless gateways precede visitor keys; the shared settings define key order. The recorded `/chat/` route is historical; current app routing includes `/apps/chat/`.[^owner][^prd]
+- Desktop direction became Tauri 2 with TypeScript/React, replacing Flutter, Expo and WinUI proposals. Android distribution includes GitHub Releases, Obtainium and free stores; publishing automation was a goal, not evidence that every store integration is complete.[^owner]
+- The former absolute ban on backends, Hono, D1 and `/api` applied in this period only. It was explicitly reversed on December 20.[^owner][^legacy]
+- The December 12 PRD v3 draft proposed monorepo, sync and hosting changes but was not approved in the source. Those proposals are not active decisions.[^owner]
 
-## Sitemap index (2026-12-11)
+## 2026-12-14: route migration history
 
-- `/sitemap.xml` is a sitemap index: `/sitemap-root.xml` (this site) plus `<app>/sitemap.xml` for the
-  10 apps and `/blog/<hub>/sitemap.xml` for the 16 hubs, built from `lib/site.ts`.
-- `/settings/` pages are `noindex`. `robots.txt` does not block them, so crawlers can see the `noindex` tag.
+Sixteen old routes for dev-tools, text, documents, design and images were removed from the zone without deleting those Workers. Root redirects moved users to `/tools/<sub>/<tool>/`; money redirects were kept in `scripts/legacy-redirects.txt`. Blog hubs kept their own routes. Recorded retirement candidates and old Worker names are historical inventory, not a current Cloudflare account audit.[^legacy]
 
-## Shared settings (2026-12-11, redesign r35)
+## 2026-12-16 to 2026-12-17: nested site/subs layout and license
 
-- `/settings/` holds the everyday settings: Account and sync, an AI link card, Appearance (Light, Dark or
-  System, sidebar switch, browser zoom note), Privacy and ads, and Your data (settings file and Reset all).
-  `/settings/ai/` is the real AI page with the `AiSettingsPanel` from `@chirag127/ai-settings` 0.3.0 (four
-  provider groups, one-line rows, closed details). The panel is in the static HTML with the default settings.
-- Old links still work: an inline script on `/settings/` forwards `#ai` and `?code=` to `/settings/ai/` and
-  keeps the query. The OpenRouter callback is `/settings/ai/`.
-- The consent bar (`ConsentBar` from `@chirag127/consent` 0.3.0) sits in the page flow at the top of the main
-  content. `consentInitScript` in `<head>` decides before paint whether it shows. It renders only when GA4,
-  Clarity or PostHog is configured.
-- `lib/ai-features.ts` copies every app's own AI feature list (app, app name, id, label, floor) into
-  `APP_AI_FEATURES`, grouped by app in `APPS` order. The ids are exactly the ids each app passes to
-  `privacyFor`, so a choice made here applies in the app. `AI_FEATURES` passes the plain label plus `app`, and
-  the kit panel groups the rows by app with a summary line each. `tests/unit/ai-features.test.ts` checks that every app is covered
-  and, when the sibling app repos are present, that ids and floors match each app's source file. Update a
-  row here when an app adds or changes an AI feature.
-- The Appearance card writes `oriz:sidebar-collapsed` (the layout kit key) so every app starts collapsed.
-- Signed-in users sync the store to their own Firestore doc via `@chirag127/sync/firestore`. Sign-in shows
-  only when the build has `NEXT_PUBLIC_FIREBASE_*` values. Local builds read them from untracked `.env.local`;
-  CI reads the GitHub secrets of the same names in the `pnpm build` step of `ci.yml` (deploy only uploads `out/`).
-- Sync is plain, with no opt-out (owner decision ops-key-sync, 2026-12-11: "sync plain no opt out"). API keys
-  sync with the other settings as one document, last write wins by `updatedAt`. The old "Also sync my API
-  keys" box is gone; `lib/settings-sync.ts` removes its stale `oriz:sync-ai-keys` flag once and gives the
-  plain-words sync status line. `tests/unit/settings-sync.test.ts` checks that keys sync both ways between two
-  browsers. The settings file export still leaves keys out unless "Include API keys in the file" is on.
-- The email link option is hidden until both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and
-  `NEXT_PUBLIC_AUTH_EMAIL_ENDPOINT` are set (no oriz-auth email Worker is deployed yet). Google sign-in is live.
-- Kit 4c246dd: ai-settings 0.2.1 (List button name starts with its visible text; no hydration mismatch) and
-  layout 0.2.1 (header search label on one line). This repo had no local CSS workaround for either.
-- Kit 83c9487: oz-ai 3.0.0, ai-settings 0.2.0, layout 0.2.0 (Base UI tooltips, collapsible sidebar). oz-ai is
-  not on npm, so `pnpm-workspace.yaml` overrides it to the vendored tarball. Delete `.next` before a build
-  after a kit upgrade: a stale cache kept old CSS once.
+- `chirag127/oriz-site` is the top repo. Each repo owns `site/` and child Git submodules under `subs/`; leaves reserve `subs/`. Folder names equal repo names, with the `oriz-home-living` exception.[^prd]
+- `oriz-misc` groups shared kit and status checkouts. The checked-out tree still includes older direct kit/status pointers during migration. Screen watch moved to `/apps/screen-watch/`, with the old subdomain redirecting there.[^prd]
+- ORIZ repos use AGPL-3.0-or-later. Third-party code retains its upstream license. Do not infer a different license from stale MIT text in old notes.[^prd][^package]
 
-## Combined blog feed at /blog/rss.xml (2026-12-11)
+## 2026-12-20: portable servers allowed
 
-- Worker routes on the zone are only `oriz.in/blog/<hub>` and `oriz.in/blog/<hub>/*`, so `/blog/rss.xml` and
-  `/blog/` fall through to the `oriz.in` Custom Domain, which is this Worker. `blog.oriz.in/rss.xml` 301s here.
-- Moved to `chirag127/oriz-guides` (2026-12-11, owner decision: everything blog-related lives in the blog
-  umbrella). oriz-guides `site/` builds `/blog/` and `/blog/rss.xml` with `basePath: '/blog'`;
-  `scripts/blog.ts` here copies its `site/out/` into `out/blog/`. This Worker still serves both URLs, so no
-  Worker or route was added. The post snapshot is `oriz-guides/data/blog-feed.json` (`pnpm feed` there).
-- The old `/blog/` count (525) was a hand-kept number; counts now come from the snapshot of posts in the live
-  hub sitemaps (843 on 2026-12-11).
+- Servers, Worker code, D1 and cron are allowed. Use Hono, plain SQL, environment configuration and Docker for server parts, so code can move between Cloudflare, Oracle or another host with fallback. The root `oriz-in` Worker remains assets only.[^legacy][^prd]
+- Free plans only. The December 20 root decision records a conservative target below 70 Workers. PRD NFR-3 separately says the owner raised that target and records 90/100 gates. This bundle retains the requested below-70 planning guardrail; neither number is a measurement of the live account.[^legacy][^prd]
+- `oriz-books-app` is the initial Hono/D1 case at `/books/`, with a six-hour sync cron. Its current README uses Firebase ID tokens and owner allowlisting for private APIs, not the Cloudflare Access description in the older root decision.[^books]
+- Standardize interfaces and ordered provider fallback through [adapters](adapters.md), rather than calling provider SDKs throughout application code.
+- The current root Astro config enables only the cookieless Cloudflare beacon and maps `NEXT_PUBLIC_CF_BEACON_TOKEN` to `PUBLIC_CF_BEACON`; it does not enable GA4 or a consent banner.[^astro]
 
-## Datasets moved to `data/datasets/` (2026-12-11)
-
-- The five open datasets keep their schema (`lib/data/schema.ts`) and are read with `node:fs` at build
-  time. Pages, JSON and CSV downloads are static routes under `/data/<slug>/`.
-
-## Top umbrella oriz-root (2026-12-11)
-
-- Owner asked for one repo that is the home site and the umbrella of all umbrellas. The repo
-  `chirag127/oriz-site-in` was renamed to `chirag127/oriz-root`; `oriz` is retired on GitHub (HTTP 422).
-- Submodules: `apps/` = oriz-apps, `guides/` = oriz-guides, `kit/` = oriz-kit. The home site build does not
-  read them, except `guides/` as the default `ORIZ_GUIDES_DIR`. TypeScript, Biome, Vitest and Tailwind
-  (`@source not`) exclude them, and CI checks out with `submodules: false`. No Worker, route or cron added.
-
-## Old Workers retired from oriz.in routes (2026-12-14)
-
-- Routes removed from zone oriz.in for: oriz-dev-tools (`/dev-tools`, `/dev-tools/*`), oriz-text (`/text`, `/text/*`),
-  oriz-documents (`/pdf`, `/pdf/*`, `/resume`, `/resume/*`, `/invoice`, `/invoice/*`, `/_documents`, `/_documents/*`),
-  oriz-design (`/design`, `/design/*`), oriz-images (`/images`, `/images/*`). 16 routes in all. No Worker was deleted.
-- The root Worker `oriz-in` now redirects the old paths (explicit rules in `site/public/_redirects`, no splats for
-  the old apps, because the 100 dynamic-rule cap applies). The 20 `/money/<x>/` rules moved to `scripts/legacy-redirects.txt`
-  and are served by `oriz-money`.
-- Guide sources (gov, home, learn, tech) now link to `/tools/<sub>/<tool>/`; hub Workers redeployed.
-- Workers not deployed by `scripts/sites.mjs` (owner may delete later): chirag-mcp, chirag127-com, envpact-mcp,
-  janaushadhi-astro, janaushadhi-ecommerce, janaushadhi-nextjs, journalos, knowledge-mcp, my-lenden-club-portfolio,
-  oriz-auth-webhook, oriz-blog, oriz-book-lore, oriz-design, oriz-dev-tools, oriz-documents, oriz-home, oriz-images,
-  oriz-mcp, oriz-ncert, oriz-pdf, oriz-preview-blog-hub, oriz-preview-guide-page, oriz-preview-site-home,
-  oriz-preview-tools-calculators, oriz-preview-tools-files-pdf, oriz-text, support.
-- Old Workers that still hold routes (not in sites.mjs): oriz-blog-* (14 hubs, deployed from the guide repos, keep),
-  oriz-cards (`/cards`), oriz-markets (`/markets`), oriz-learning (`/learning`). The last three are candidates to remove next.
+[^owner]: Workspace ORIZ owner decisions, based on December 8–12 session records.
+[^legacy]: Existing repository decisions before this migration.
+[^prd]: Checked-out ORIZ PRD, including dated owner amendments.
+[^package]: Checked-out site/package.json declares Astro 7.5.1 and AGPL-3.0-or-later.
+[^books]: Checked-out books README describes current API authorization and sync.
+[^astro]: Checked-out Astro configuration documents the December 20 analytics choice.

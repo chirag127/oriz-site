@@ -1,65 +1,35 @@
-# oriz-root agent instructions
-
-Repo `chirag127/oriz-root` (GitHub retired the name `oriz`). Two jobs:
-
-1. The home site of `oriz.in` at the repo root: the umbrella directory, shared settings, help and
-   legal pages. Next.js 16 static export (`out/`), served by one assets-only Cloudflare Worker named
-   `oriz-in` at the root of the domain (no `basePath`).
-2. The top umbrella. Three umbrella repos are Git submodules here:
-   - `apps/` = `chirag127/oriz-apps` (10 tool apps at `apps/apps/oriz-<name>/`)
-   - `guides/` = `chirag127/oriz-guides` (16 blog hubs at `guides/hubs/oriz-blog-<slug>/`, plus all shared blog code)
-   - `kit/` = `chirag127/oriz-kit` (shared `@chirag127/*` packages, tarballs in `kit/.tarballs/`)
-
-Workspace path: `C:/ws/repos/own/public/oriz-in` (the folder keeps its old name for now).
+# oriz-site
 
 ## Commands
 
-| Job | Command | Healthy output (tail) |
-| --- | --- | --- |
-| Install | `pnpm install --frozen-lockfile` | `Done in ...` |
-| Typecheck | `pnpm typecheck` | no output, exit 0 |
-| Lint | `pnpm lint` | `Checked N files ... No fixes applied.` |
-| Unit tests | `pnpm test` | `Test Files  4 passed (4)` |
-| Build | `pnpm build` (needs `guides/` installed, or `ORIZ_GUIDES_DIR`) | `check-files OK: N/19000 files, 0 oversized, 0 .map files.` |
-| JS budget | `pnpm check:budget` | `Budget OK (limit 220 KB gzip per page, N pages)` |
-| Preview | `pnpm preview` | serves `out/` on `http://127.0.0.1:4322/` |
-| Deploy | CI only (`deploy.yml` after `ci` passes on main) | workers.dev URL |
+Run from this repository unless a directory is shown. Use Node 24 and pnpm 12.28.0, as in CI.
 
-## Layout
+| Job | Command |
+| --- | --- |
+| Install site | `pnpm --dir site install --frozen-lockfile` |
+| Check committed catalog | `node scripts/build-catalog.mjs --check` |
+| Refresh local catalog | `node scripts/build-catalog.mjs` |
+| Build home site | `pnpm --dir site build` |
+| Shell checks | `pnpm --dir site test:shell` |
+| Preview home | `pnpm --dir site preview` (port 4340) |
 
-- `app/`: pages (home, `/tools/`, `/data/`, `/settings/`, `/settings/ai/`, `/help/`,
-  `/about/`, `/privacy/`, `/terms/`, `/legal/`, `/support/`, `/contact/`, 404) and metadata routes
-  (`sitemap.xml` index, `sitemap-root.xml`, `robots.txt`, `llms.txt`).
-- `/blog/` and `/blog/rss.xml` are not built here. They live in `chirag127/oriz-guides` (`site/`), and
-  `scripts/blog.ts` builds that site and copies it into `out/blog/` during `pnpm build`. Locally it uses
-  the `guides/` submodule. CI checks out oriz-guides (no submodules) into `.oriz-guides`. No extra Worker or route.
-- `lib/site.ts`: the single list of the 10 apps and 16 hubs. Edit it when an app or hub path changes.
-- `lib/posts.ts`: home page guide counts and featured posts, read at build time from
-  `guides/data/blog-feed.json` (refresh it in oriz-guides with `pnpm feed`).
-- `data/datasets/<slug>/dataset.json`: open datasets with official source and check date.
-- `components/shell/`: kit shell wrapper. `SmartLink` uses `next/link` only for routes this Worker
-  owns; links to other apps and hubs are plain `<a>` (they are different builds).
-- `vendor/*.tgz`: `@chirag127/*` kit packages copied from `kit/.tarballs/`, used as `file:` deps.
+Build the linked shell package in `subs/oriz-misc/subs/oriz-kit` first. Full prerequisites and opt-in checks are in [commands](./okf/commands.md). Do not invent root package scripts: the package is in `site/`.
 
-## Submodule rules
+## Ownership and layout
 
-- `apps/`, `guides/` and `kit/` are separate builds. This site's build, TypeScript, Biome, Vitest and
-  Tailwind (`@source not`) exclude them. CI checks out with `submodules: false`. Keep it that way.
-- Work inside the child repo, push it, then bump its pointer here (`git add apps guides kit`).
-- Clone everything with `git clone --recurse-submodules https://github.com/chirag127/oriz-root.git`.
+- Repository: `chirag127/oriz-site`. Home site: Astro in `site/`, output `site/dist/`.
+- `.gitmodules` records 23 direct `subs/oriz-*` checkouts. They include category umbrellas, supporting repositories, and migration-era duplicates; they are not 23 categories.
+- This umbrella owns family rules, catalog assembly, shared-package integration, deployment routing, and links to child bundles. Each child owns its code, commands, architecture, and review lessons in its own `okf/`.
+- Read [./okf/index.md](./okf/index.md), [PRD.md](./PRD.md), and workspace rules in [C:/ws/AGENTS.md](../../../../AGENTS.md). Current manifests outrank retired `oriz-in` and `oriz-root` layout descriptions.
+- `scripts/build-catalog.mjs` reads child `oriz.json` files into `site/src/data/catalog.json`. `scripts/sites.mjs` defines staged site routes. Shared shell/design packages come from `subs/oriz-misc/subs/oriz-kit/packages/`.
 
-## Rules
+## Working rules
 
-- shadcn/ui default look (Base UI), light and dark, system font. Header and sidebar from
-  `@chirag127/layout`; nothing sticky. Header gear links to `/settings/`.
-- This root site stays assets only: no Worker script, `run_worker_first` off, `not_found_handling: 404-page`.
-- Servers, Workers with code, D1 and cron jobs are allowed (owner, 2026-12-20). Code must stay portable:
-  Hono, plain SQL, config from env, Docker for server parts, so it can move between Cloudflare, the
-  Oracle VPS or another host, with fallback when one host fails. Example: `oriz-books` (`/books/`).
-- Free plan only, and no free-tier limit may run out. Keep the Worker count below 70.
-- AI is client side only (`@chirag127/oz-ai` + `@chirag127/ai-settings`). No site-owned AI keys.
-- Facts cite an official source; unknown values are `null`.
-- Third-party scripts load only from a `NEXT_PUBLIC_*` value; empty means not loaded.
-  GA4, Clarity and PostHog only after consent. Ads off unless `NEXT_PUBLIC_ADS_ENABLED=true`.
-- Push alerts are opt-in only: never ask for notification permission on page load (okf/push-alerts.md).
-- Internal links end with `/`. Secrets go in GitHub secrets or untracked `.env.local`.
+- Make changes in the owning child repository. Commit and push the child before updating its immediate parent's pointer; work upward to this umbrella. Never commit someone else's changes.
+- Keep Next.js migration history as history. Current family direction is Astro with React islands, default shadcn/ui, Tailwind v4, and Lucide. Existing Vite/native children retain their documented builds.
+- Use one origin with path-based sections and trailing slashes. Preserve redirect behavior when moving URLs.
+- Static assets are the default. Portable Hono, plain SQL, environment configuration, and Docker server parts are allowed with host fallback. The home Worker `oriz-in` remains assets only.
+- Free plans only. Keep the planning target below 70 Workers; see [decisions](./okf/decisions.md) for the conflicting recorded quota guidance. Never assume live account capacity from a repo count.
+- Cite official sources. Unknown facts stay unknown. Keep tool files on-device when claiming no upload; check analytics and error reporting too.
+- Keep credentials out of tracked files. Push permission is opt-in, never requested on load. Current root analytics uses only the cookieless Cloudflare beacon.
+- Keep `AGENTS.md` command-first and lean. Put durable details in the owning `okf/` bundle, not workspace notes. Do not create `CLAUDE.md` or `log.md`.
