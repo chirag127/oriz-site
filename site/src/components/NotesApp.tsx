@@ -78,9 +78,9 @@ export default function NotesApp() {
   const label = (n: Note) => n.title.trim() || n.body.trim().split('\n')[0]?.slice(0, 40) || 'Untitled';
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
-      <Card>
-        <CardContent className="flex flex-col gap-3">
+    <div className="grid min-w-0 gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <Card className="min-w-0">
+        <CardContent className="flex min-w-0 flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             <Button onClick={add}>New note</Button>
             {ready && syncAvailable() && readKey(SYNC_KEY) === 'on' && (
@@ -107,8 +107,8 @@ export default function NotesApp() {
                   aria-current={n.id === activeId ? 'true' : undefined}
                   onClick={() => setActiveId(n.id)}
                 >
-                  <span className="flex flex-col items-start">
-                    <span className="font-medium">{label(n)}</span>
+                  <span className="flex min-w-0 flex-col items-start">
+                    <span className="max-w-full wrap-anywhere font-medium">{label(n)}</span>
                     <span className="text-xs opacity-70">{n.updated.slice(0, 10)}</span>
                   </span>
                 </Button>
@@ -118,8 +118,8 @@ export default function NotesApp() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardContent className="flex flex-col gap-3">
+      <Card className="min-w-0">
+        <CardContent className="flex min-w-0 flex-col gap-3">
           {active ? (
             <>
               <div className="grid gap-1.5">
@@ -151,7 +151,7 @@ export default function NotesApp() {
         </CardContent>
       </Card>
 
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground lg:col-span-2">
+      <p role="status" aria-live="polite" className="min-w-0 wrap-anywhere text-sm text-muted-foreground lg:col-span-2">
         {status}
       </p>
     </div>

@@ -1,6 +1,6 @@
 // Build-output check for the kit shell (owner decisions 2026-12-20). Run after `pnpm build`:
 //   node --test tests/shell.test.mjs
-// Every page uses the kit header, sidebar and footer; no pills; AGPL, never MIT; one search; kit link cards.
+// Every page uses the kit header, sidebar and footer; no pills; MIT; one search; kit link cards.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -39,9 +39,8 @@ for (const [name, file] of Object.entries(PAGES)) {
     assert.match(html, /<nav aria-label="Oriz sections" class="hidden w-56 shrink-0 border-r/, 'has the kit sidebar');
     assert.match(html, /data-oriz-frame-content/, 'uses the kit page frame');
     const footer = footerOf(html);
-    assert.match(footer, /Open source under <a[^>]*>AGPL-3\.0-or-later<\/a>/, 'footer says AGPL-3.0-or-later');
+    assert.match(footer, /Open source under <a[^>]*>MIT<\/a>/, 'footer says MIT');
     assert.match(footer, /href="\/legal\/cookies\/">Cookies</, 'legal link is Cookies');
-    assert.doesNotMatch(html, /\bMIT\b/, 'no MIT wording on the page');
     assert.doesNotMatch(html, /Cookie policy/, 'no old "Cookie policy" label');
     assert.equal((html.match(/data-oriz-palette-open/g) ?? []).length >= 1, true, 'kit search button');
     assert.doesNotMatch(html, /cmdk-input/, 'no second search box in the page');

@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: ORIZ site umbrella knowledge
 description: Architecture, commands, decisions, and child knowledge bundles for the Astro home site and ORIZ repository family.
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # ORIZ site umbrella knowledge

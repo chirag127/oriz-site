@@ -3,7 +3,7 @@ type: Policy
 title: ORIZ decisions
 description: Chronological ORIZ decisions distinguish the current Astro umbrella and portable services from retired Next.js and static-only policies.
 tags: [oriz, decisions, architecture, hosting]
-generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-24T00:00:00Z" }
 sources:
   - id: owner
     resource: ORIZ owner decisions recorded in workspace notes on December 12 2026
@@ -14,6 +14,9 @@ sources:
   - id: prd
     resource: https://github.com/chirag127/oriz-site/blob/main/PRD.md
     title: ORIZ product requirements
+  - id: mit-owner
+    resource: Owner instruction on December 24 2026 to use MIT for all original repositories
+    title: Original-code MIT licensing decision
   - id: package
     resource: https://github.com/chirag127/oriz-site/blob/main/site/package.json
     title: Current root Astro package
@@ -70,7 +73,7 @@ Sixteen old routes for dev-tools, text, documents, design and images were remove
 
 - `chirag127/oriz-site` is the top repo. Each repo owns `site/` and child Git submodules under `subs/`; leaves reserve `subs/`. Folder names equal repo names, with the `oriz-home-living` exception.[^prd]
 - `oriz-misc` groups shared kit and status checkouts. The checked-out tree still includes older direct kit/status pointers during migration. Screen watch moved to `/apps/screen-watch/`, with the old subdomain redirecting there.[^prd]
-- ORIZ repos use AGPL-3.0-or-later. Third-party code retains its upstream license. Do not infer a different license from stale MIT text in old notes.[^prd][^package]
+- Historical license decision: ORIZ repos used AGPL-3.0-or-later in this period. The December 24 MIT decision below supersedes that policy for original code. Third-party code retains its upstream license.[^prd][^mit-owner]
 
 ## 2026-12-20: portable servers allowed
 
@@ -80,9 +83,15 @@ Sixteen old routes for dev-tools, text, documents, design and images were remove
 - Standardize interfaces and ordered provider fallback through [adapters](adapters.md), rather than calling provider SDKs throughout application code.
 - The current root Astro config enables only the cookieless Cloudflare beacon and maps `NEXT_PUBLIC_CF_BEACON_TOKEN` to `PUBLIC_CF_BEACON`; it does not enable GA4 or a consent banner.[^astro]
 
+## 2026-12-24: MIT for original code
+
+Original ORIZ code uses the MIT License. Existing third-party notices, historical records, and separately licensed prose or data remain unchanged.[^mit-owner][^package]
+
+[^mit-owner]: Owner instruction on December 24, 2026: use MIT for original repositories and remove current original-code AGPL declarations.
+
 [^owner]: Workspace ORIZ owner decisions, based on December 8–12 session records.
 [^legacy]: Existing repository decisions before this migration.
 [^prd]: Checked-out ORIZ PRD, including dated owner amendments.
-[^package]: Checked-out site/package.json declares Astro 7.5.1 and AGPL-3.0-or-later.
+[^package]: Checked-out site/package.json declares Astro 7.5.1 and MIT.
 [^books]: Checked-out books README describes current API authorization and sync.
 [^astro]: Checked-out Astro configuration documents the December 20 analytics choice.

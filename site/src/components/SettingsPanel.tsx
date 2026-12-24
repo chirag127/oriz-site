@@ -121,7 +121,7 @@ export default function SettingsPanel() {
   const choice = (active: boolean) => (active ? 'default' : 'outline');
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid min-w-0 gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle>Theme</CardTitle>
@@ -173,16 +173,16 @@ export default function SettingsPanel() {
             {!syncAvailable() && ' Google sign-in is not set up on this site yet.'}
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex items-center gap-3">
+        <CardContent className="flex flex-wrap items-center gap-3">
           <input
             id="sync-toggle"
             type="checkbox"
-            className="size-5 accent-primary"
+            className="size-5 shrink-0 accent-primary"
             checked={sync}
             disabled={!syncAvailable()}
             onChange={() => void toggleSync()}
           />
-          <Label htmlFor="sync-toggle">Sync my settings and notes (Google Drive)</Label>
+          <Label className="min-w-0 flex-1 leading-relaxed" htmlFor="sync-toggle">Sync my settings and notes (Google Drive)</Label>
           {sync && syncAvailable() && (
             <Button variant="outline" onClick={() => void runSync()}>
               Sync now
@@ -199,7 +199,7 @@ export default function SettingsPanel() {
         <CardContent className="flex flex-wrap gap-2">
           <Button onClick={exportAll}>Export settings and notes</Button>
           <Button variant="outline" asChild>
-            <label className="cursor-pointer">
+            <label className="cursor-pointer focus-within:ring-[3px] focus-within:ring-ring/50 focus-within:outline-1 focus-within:outline-ring">
               Import from file
               <input
                 type="file"
@@ -218,7 +218,7 @@ export default function SettingsPanel() {
         </CardContent>
       </Card>
 
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground lg:col-span-2">
+      <p role="status" aria-live="polite" className="min-w-0 wrap-anywhere text-sm text-muted-foreground lg:col-span-2">
         {status}
       </p>
     </div>

@@ -37,13 +37,8 @@ const trust = [
 ---
 <SiteLayout title={`${SITE.name}: free tools and guides`} description={SITE.description}>
   <section class="rounded-xl border bg-muted/40 px-4 py-10 text-center sm:py-14">
-    <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">Oriz: free tools and guides</h1>
-    <p class="mx-auto mt-3 max-w-2xl text-lg text-muted-foreground">Everything runs in your browser. No sign-up.</p>
-    <button type="button" data-oriz-palette-open class="mx-auto mt-8 inline-flex h-11 w-full max-w-md items-center gap-2 rounded-[0.5rem] border bg-background px-4 text-left text-muted-foreground shadow-xs transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 outline-none">
-      <Search className="size-4 shrink-0" aria-hidden="true" />
-      <span class="flex-1">Search tools and guides</span>
-      <kbd class="hidden rounded-[0.25rem] border px-1.5 font-mono text-xs sm:inline">Ctrl K</kbd>
-    </button>
+    <h1 class="text-balance text-3xl font-bold tracking-tight sm:text-5xl">Oriz: free tools and guides</h1>
+    <p class="mx-auto mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">Everything runs in your browser. No sign-up.</p>
   </section>
 
   <section aria-labelledby="cats" class="mt-10">
@@ -72,7 +67,7 @@ const trust = [
 
   <section aria-label="Why Oriz" class="mt-12">
     <ul class="grid gap-4 rounded-xl border p-4 sm:grid-cols-2 lg:grid-cols-4">
-      {trust.map((t) => <li class="flex items-center gap-3"><t.icon className="size-5 text-primary" aria-hidden="true" /><span class="text-sm font-medium">{t.text}</span></li>)}
+      {trust.map((t) => <li class="flex min-w-0 items-center gap-3"><t.icon className="size-5 shrink-0 text-primary" aria-hidden="true" /><span class="min-w-0 text-sm font-medium leading-relaxed">{t.text}</span></li>)}
     </ul>
   </section>
   <div class="mt-12"><ShareButtons title="Oriz: free tools and guides" /></div>

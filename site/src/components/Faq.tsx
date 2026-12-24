@@ -7,11 +7,11 @@ export interface FaqItem {
 
 export default function Faq({ items }: { items: FaqItem[] }) {
   return (
-    <Accordion type="single" collapsible className="max-w-3xl">
+    <Accordion type="single" collapsible className="min-w-0 max-w-3xl">
       {items.map((f, i) => (
         <AccordionItem key={f.q} value={`q${i}`}>
-          <AccordionTrigger>{f.q}</AccordionTrigger>
-          <AccordionContent>{f.a}</AccordionContent>
+          <AccordionTrigger className="wrap-anywhere">{f.q}</AccordionTrigger>
+          <AccordionContent className="wrap-anywhere leading-relaxed">{f.a}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

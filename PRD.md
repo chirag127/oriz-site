@@ -3,7 +3,7 @@
 Version: 1.1, 2026-12-16. Owner: Chirag Singhal.
 Status: Approved
 Approved by: Chirag Singhal
-License: AGPL-3.0 for all ORIZ repos.
+License: MIT for original ORIZ code. Third-party code retains its upstream license.
 
 How to edit: the owner edits this file directly. Claude reads it on every loop.
 
@@ -56,7 +56,7 @@ Engineering:
 15. Works well with other tools and platforms (sitemaps, `llms.txt`, open data formats).
 
 Community:
-16. Open source under AGPL-3.0 (copyleft). Anyone may use, change and contribute.
+16. Original code is open source under MIT. Anyone may use, change and contribute under the license terms.
 17. Community help, feedback and contributions shape the site.
 18. Open decisions: changes and plans are published.
 
@@ -160,6 +160,7 @@ oriz-site/
 - FR-113 DONE (2026-12-17). `oriz-apps-screen-watch` (463e4d7) is live at `/apps/screen-watch/` (curl 200, data 200). `screen-watch.oriz.in/*` returns 301 to `https://oriz.in/apps/screen-watch/:splat` (curl checked) from a redirect-only Worker. Worker count unchanged. Old repo `oriz-screen-watch` is now unused (for FR-115).
 - FR-114 DONE (2026-12-17). JanAushadhi: `oriz-shop-janaushadhi` (324549e, Astro, catalog only) is live at `/shop/janaushadhi/` (curl 200), copied into the shop Worker by oriz-shop 9e2965c. Livestock guide hub `oriz-read-guides-livestock` (12ee65c) is live at `/blog/livestock/` (curl 200) on Worker `oriz-blog-livestock`. Pashu Sathi: owner chose no separate app; its parts are live (2026-12-17, curl 200): `/tools/calc/livestock-vaccination/`, `/feed-calculator/`, `/dairy-profit/`, `/find/vet-helplines/`, livestock schemes in `/civic/`. The livestock guide hub still has to be nested under `oriz-read-guides`.
 - FR-115 PARTIAL. Owner chose archive, not delete (2026-12-17). Archived: oriz-guides-ai, -business, -family, -food, -leisure, -style, -tax, oriz-tools-text-case, oriz-tools-generators-name (oriz-money-markets-tools was already archived). Also archived: oriz-muse, oriz-persona (their merged copies in oriz-apps-chat will be served at /apps/chat/muse/ and /apps/chat/persona/). Deleted with owner approval, git bundles kept in `%LOCALAPPDATA%/oriz-archive/2026-12-17`: oriz-tools-calculators-finance, oriz-tools-design-palette-ai (duplicate of /tools/design/brand-kit/). To nest under oriz-money (ws-e5, queued): oriz-networth, oriz-portfolio-lab.
+- FR-116 current requirement (owner, 2026-12-24): original code uses MIT; third-party code retains its upstream license. The following December 17 rollout record is historical and is superseded by this requirement.
 - FR-116 PARTIAL. AGPL-3.0-or-later on origin/main in 59 repos (ws-82, checked 2026-12-17) and the top repo. Apps, screen watch and shop trees done (ws-fe, 13 repos: oriz-apps 34d9dee, oriz-screen-watch c333aa0, oriz-shop a1451dc, checked 2026-12-17). Still owed: the money tree (ws-e5), and leftover "MIT" text in footers (SiteShell.tsx), READMEs, okf frontmatter and llms.txt. oriz-tools-media-tts relicensed by owner choice (9fa876d).
 
 ---
@@ -279,7 +280,7 @@ Each requirement has an ID. Status: DONE, PARTIAL, TODO.
 | NFR-14 | Look | Same kit design on every site | screenshots |
 | NFR-15 | Language | Plain US English; India focus | review |
 | NFR-16 | Stack | No Next.js in any repo | grep for `next` in package.json |
-| NFR-17 | License | AGPL-3.0-or-later `LICENSE` in every repo; third-party code keeps its upstream license (owner, 2026-12-17) | file check |
+| NFR-17 | License | MIT `LICENSE` for original code in every repo; third-party code keeps its upstream license (owner, 2026-12-24) | file check |
 | NFR-18 | Engagement | Related links and a next step on every page | crawl check |
 
 ---
@@ -444,7 +445,7 @@ Approved order (2026-12-16), traffic and revenue first:
 
 1. FR-3 / FR-52: fix `/guides/` style; check all hubs for the same fault.
 2. FR-12: remove typed counts on guide hubs.
-3. FR-116: AGPL-3.0 license in every repo.
+3. FR-116: MIT license for original code in every repo.
 4. FR-110 to FR-114: folder moves (misc, money children, screen watch, shop apps).
 5. FR-5 / FR-54: engagement links and website review pages.
 6. FR-85 to FR-89: analytics with consent, email list, feedback.
