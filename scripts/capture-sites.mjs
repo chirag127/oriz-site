@@ -157,6 +157,7 @@ export async function captureSite(page, site, directory, proxy) {
           active.finalUrl = safeUrl(page.url());
           if (new URL(page.url()).origin !== origin) throw new Error('Navigation left the explicitly supplied preview origin.');
           if (!response || !response.ok()) active.findings.push('Document did not return a successful HTTP response.');
+          await page.waitForLoadState('networkidle', { timeout: 8000 });
           await page.waitForFunction(() => document.fonts.status === 'loaded');
           active.title = await page.title();
           active.mainCount = await page.getByRole('main').count();
@@ -212,6 +213,8 @@ export async function captureSite(page, site, directory, proxy) {
         } catch (error) {
           active.findings.push(safeText(error.message));
         }
+        // Let local prefetches finish before navigation cancels them. A timeout remains a capture failure.
+        await page.waitForLoadState('networkidle', { timeout: 8000 });
         // Keep interception and attribution active through pagehide/beacons and route completion.
         await page.goto('about:blank');
         await page.waitForLoadState('networkidle', { timeout: 8000 });
