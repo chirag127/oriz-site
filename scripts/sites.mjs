@@ -38,7 +38,7 @@ import { join as j, resolve as rs } from 'node:path';
 const R = rs(import.meta.dirname, '..');
 const M = 'subs/oriz-money/subs/oriz-money-';
 SITES.push(
-  { name: 'oriz-site-money-tools', dir: `${M}tools/site`, prefix: 'money/tools', baseArg: '/money/tools' },
+  { name: 'oriz-site-money-tools', dir: `${M}calculators/site`, prefix: 'money/tools', baseArg: '/money/tools' },
   { name: 'oriz-site-money-broker-compare', dir: `${M}broker-compare/site`, prefix: 'money/broker-compare', baseArg: '/money/broker-compare' },
   { name: 'oriz-site-money-finance-compare', dir: `${M}finance-compare/site`, prefix: 'money/finance-compare', baseArg: '/money/finance-compare' },
   { name: 'oriz-site-money-markets', dir: `${M}markets/site`, prefix: 'money/markets' },

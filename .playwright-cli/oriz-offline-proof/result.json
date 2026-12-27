@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "name": "worker controls homepage",
+      "pass": true
+    },
+    {
+      "name": "online upgraded headline",
+      "pass": true
+    },
+    {
+      "name": "PWA uses canonical light colors",
+      "pass": true,
+      "evidence": {
+        "name": "Oriz",
+        "short_name": "Oriz",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#f7f9fc",
+        "theme_color": "#0f766e",
+        "icons": [
+          {
+            "src": "/pwa-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "/pwa-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "/pwa-512-maskable.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      }
+    },
+    {
+      "name": "offline updated document and styling",
+      "pass": true,
+      "evidence": {
+        "background": "linear-gradient(125deg, rgb(255, 255, 255) 25%, rgb(224, 242, 238))",
+        "heading": "Oriz: free tools and guides for everyday life."
+      }
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 18
+    }
+  ],
+  "sitePassed": true,
+  "cleanNetworkRun": false
+}

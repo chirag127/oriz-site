@@ -5,7 +5,7 @@ import AsOf from '@chirag127/oriz-shell/AsOf.astro';
 import type { LinkCardItem } from '@chirag127/oriz-shell';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { BookOpen, PlayCircle, Gamepad2, GraduationCap, Wrench, AppWindow, Search, ShoppingBag, Users, IndianRupee, HeartPulse, Briefcase, Landmark, HandHeart, Plane, House, Code, UserRound, ShieldCheck, WifiOff, BadgeCheck, Lock } from 'lucide-react';
-import { AS_OF, CATEGORIES, blurbOf, liveItems, titleOf } from '../lib/catalog';
+import { ALL_LIVE_ITEMS, AS_OF, CATEGORIES, blurbOf, liveItems, titleOf } from '../lib/catalog';
 import { HUBS, SITE, hubHref, postHref } from '../lib/site';
 import { FEATURED_POSTS, HUB_STATS } from '../lib/posts';
 
@@ -28,38 +28,64 @@ const paths: LinkCardItem[] = HUBS.map((h) => ({ h, count: HUB_STATS[h.slug]?.co
   .map(({ h, count }) => ({ title: h.name, href: hubHref(h.slug), description: h.summary, badge: `${n(count)} ${count === 1 ? 'guide' : 'guides'}`, arrow: true }));
 const notes: LinkCardItem[] = [...FEATURED_POSTS].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 6)
   .map((p) => ({ title: p.title, href: postHref(p.hub, p.slug), description: `Updated ${p.updated}`, badge: p.hub }));
+const starts: LinkCardItem[] = [
+  { title: 'Make something useful', href: '/tools/', description: 'Convert, calculate, write and create.', icon: Wrench, arrow: true },
+  { title: 'Find a clearer answer', href: '/blog/', description: 'Practical guides, organized by topic.', icon: BookOpen, arrow: true },
+  { title: 'Explore your money', href: '/money/', description: 'Compare options and work through the numbers.', icon: IndianRupee, arrow: true },
+];
+const liveCount = new Set(ALL_LIVE_ITEMS.map((item) => item.path)).size;
 const trust = [
-  { icon: Lock, text: 'Files stay on your device' },
-  { icon: BadgeCheck, text: 'Free, no sign-up' },
-  { icon: ShieldCheck, text: 'Facts cite official sources' },
-  { icon: WifiOff, text: 'Works offline' },
+  { icon: BadgeCheck, text: 'Public tools need no account' },
+  { icon: Lock, text: 'Personal sync is optional' },
+  { icon: ShieldCheck, text: 'Guides link to their sources' },
+  { icon: WifiOff, text: 'Save pages for offline reading' },
 ];
 ---
 <SiteLayout title={`${SITE.name}: free tools and guides`} description={SITE.description}>
-  <section class="rounded-xl border bg-muted/40 px-4 py-10 text-center sm:py-14">
-    <h1 class="text-balance text-3xl font-bold tracking-tight sm:text-5xl">Oriz: free tools and guides</h1>
-    <p class="mx-auto mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">Everything runs in your browser. No sign-up.</p>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero-copy">
+      <p class="home-eyebrow">A little more clarity. A lot more possibility.</p>
+      <h1 id="home-title">Oriz: free tools and guides <span>for everyday life.</span></h1>
+      <p class="home-intro">Make something, learn something, or find your next step. Useful tools and practical guides, with no account required to explore.</p>
+      <div class="home-actions">
+        <a class="home-action home-action-primary" href="/tools/">Explore tools <span aria-hidden="true">↗</span></a>
+        <a class="home-action home-action-secondary" href="/blog/">Browse guides <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <aside class="home-directory" aria-label="Explore the collection">
+      <p class="home-eyebrow">Your everyday starting point</p>
+      <dl class="home-numbers">
+        <div><dt>Live tools &amp; sections</dt><dd>{n(liveCount)}</dd></div>
+        <div><dt>Categories to explore</dt><dd>{n(liveCats.length)}</dd></div>
+      </dl>
+      <p>From a quick conversion to a deeper read. Choose a direction and get started.</p>
+      <a class="home-directory-link" href="#cats">Find your category <span aria-hidden="true">↓</span></a>
+    </aside>
   </section>
 
-  <section aria-labelledby="cats" class="mt-10">
-    <h2 id="cats" class="mb-4 text-2xl font-semibold">Categories</h2>
+  <section aria-labelledby="start" class="home-section">
+    <div class="home-section-heading"><div><p class="home-eyebrow">Start with a purpose</p><h2 id="start">What brings you here?</h2></div></div>
+    <CardGrid items={starts} cols={3} label="Ways to get started" />
+  </section>
+
+  <section aria-labelledby="cats" class="home-section">
+    <div class="home-section-heading"><div><p class="home-eyebrow">The Oriz collection</p><h2 id="cats">Find your corner</h2></div><p>Tools, ideas and resources for the things you care about.</p></div>
     <CardGrid items={liveCats} cols={4} label="Live categories" />
-    <h3 class="mb-3 mt-8 text-sm font-medium text-muted-foreground">Coming soon</h3>
-    <CardGrid items={soonCats} cols={4} label="Coming soon categories" />
+    {soonCats.length > 0 && <details class="home-coming-soon"><summary>More on the way · {soonCats.length} categories</summary><div class="mt-4"><CardGrid items={soonCats} cols={4} label="Coming soon categories" /></div></details>}
   </section>
 
-  <section aria-labelledby="popular" class="mt-12">
-    <h2 id="popular" class="mb-4 text-2xl font-semibold">Popular tools</h2>
-    <CardGrid items={popular} cols={4} label="Popular tools" />
+  <section aria-labelledby="popular" class="home-section home-tool-section">
+    <div class="home-section-heading"><div><p class="home-eyebrow">Less friction. More doing.</p><h2 id="popular">Everyday tools</h2></div><a href="/tools/" class="home-text-link">See all tools <span aria-hidden="true">→</span></a></div>
+    <CardGrid items={popular} cols={4} label="Everyday tools" />
   </section>
 
-  <section aria-labelledby="paths" class="mt-12">
-    <h2 id="paths" class="mb-4 text-2xl font-semibold">Guide paths</h2>
+  <section aria-labelledby="paths" class="home-section">
+    <div class="home-section-heading"><div><p class="home-eyebrow">Follow your curiosity</p><h2 id="paths">Go a little deeper</h2></div><a href="/blog/" class="home-text-link">All guide paths <span aria-hidden="true">→</span></a></div>
     <CardGrid items={paths} cols={3} label="Guide paths" />
   </section>
 
-  <section aria-labelledby="notes" class="mt-12">
-    <h2 id="notes" class="mb-4 text-2xl font-semibold">Latest notes</h2>
+  <section aria-labelledby="notes" class="home-section">
+    <div class="home-section-heading"><div><p class="home-eyebrow">Fresh perspectives</p><h2 id="notes">Recently updated guides</h2></div></div>
     <CardGrid items={notes} cols={3} label="Latest notes" />
   </section>
 

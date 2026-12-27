@@ -1,65 +1,133 @@
+import { applyTheme, readTheme } from '@chirag127/oriz-shell/client';
 import { Button } from '@chirag127/oriz-shell/ui/button';
 import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import { Input } from '@chirag127/oriz-shell/ui/input';
 import { Label } from '@chirag127/oriz-shell/ui/label';
 import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
 import { useEffect, useRef, useState } from 'react';
-import { syncAvailable, syncNow } from '../lib/drive-sync';
-import { downloadFile, readKey, SYNC_KEY, type Note, NOTES_KEY, readNotes, writeKey } from '../lib/prefs';
+import { signOut, syncAvailable, syncNow } from '../lib/drive-sync';
+import { applyTextSize, createNotesEditor, downloadFile, type Note, type NotesEditor, NOTES_KEY, readTextSize } from '../lib/prefs';
 
-const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const newId = () => crypto.randomUUID();
 
 export default function NotesApp() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('');
-  const first = useRef(true);
+  const [busy, setBusy] = useState(false);
+  const working = useRef(false);
+  const action = useRef(0);
+  const editor = useRef<NotesEditor | null>(null);
+  const draft = useRef<Note[]>([]);
+  const [conflict, setConflict] = useState(false);
+
+  const loadLatest = () => {
+    try {
+      if (!editor.current) editor.current = createNotesEditor();
+      const loaded = editor.current.reload();
+      draft.current = loaded;
+      setNotes(loaded);
+      setActiveId(loaded.find(note => !note.deleted)?.id ?? null);
+      setConflict(false);
+      setReady(true);
+    } catch (error) {
+      setConflict(true);
+      setStatus(error instanceof Error ? error.message : 'Could not load saved notes.');
+    }
+  };
 
   useEffect(() => {
-    const loaded = readNotes();
-    setNotes(loaded);
-    setActiveId(loaded[0]?.id ?? null);
-    setReady(true);
+    loadLatest();
+    const changed = (event: StorageEvent) => {
+      if (event.key !== NOTES_KEY && event.key !== null) return;
+      try { editor.current?.check(); }
+      catch (error) {
+        action.current++;
+        if (working.current) void signOut();
+        working.current = false;
+        setBusy(false);
+        setConflict(true);
+        setStatus(error instanceof Error ? error.message : 'Saved notes changed. Load the latest saved notes.');
+      }
+    };
+    window.addEventListener('storage', changed);
+    return () => { action.current++; window.removeEventListener('storage', changed); };
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    if (first.current) {
-      first.current = false;
+  const visible = notes.filter(note => !note.deleted);
+  const active = visible.find(n => n.id === activeId) ?? null;
+
+  const persist = (next: Note[]) => {
+    if (!editor.current || conflict || working.current) return;
+    try { editor.current.check(); }
+    catch (error) {
+      setConflict(true);
+      setStatus(error instanceof Error ? error.message : 'Saved notes changed.');
       return;
     }
-    if (!writeKey(NOTES_KEY, JSON.stringify(notes))) setStatus('This browser blocked storage, so notes are not saved.');
-  }, [notes, ready]);
-
-  const active = notes.find(n => n.id === activeId) ?? null;
+    draft.current = next;
+    setNotes(next);
+    void editor.current.save(next).catch(error => {
+      setConflict(true);
+      setStatus(error instanceof Error ? error.message : 'Could not save notes. Export your draft.');
+    });
+  };
 
   const add = () => {
     const n: Note = { id: newId(), title: '', body: '', updated: new Date().toISOString() };
-    setNotes(all => [n, ...all]);
+    persist([n, ...draft.current]);
     setActiveId(n.id);
   };
 
   const patch = (id: string, change: Partial<Pick<Note, 'title' | 'body'>>) =>
-    setNotes(all => all.map(n => (n.id === id ? { ...n, ...change, updated: new Date().toISOString() } : n)));
+    persist(draft.current.map(n => n.id === id && !n.deleted
+      ? { ...n, ...change, updated: new Date(Math.max(Date.now(), Date.parse(n.updated) + 1)).toISOString() } : n));
 
   const remove = (id: string) => {
-    if (!window.confirm('Delete this note? This cannot be undone.')) return;
-    const rest = notes.filter(n => n.id !== id);
-    setNotes(rest);
-    setActiveId(rest[0]?.id ?? null);
+    if (!window.confirm('Delete this note? Its deletion will reach other devices on your next manual sync. Retained Drive snapshots can still contain older content.')) return;
+    persist(draft.current.map(n => n.id === id
+      ? { id, title: '', body: '', deleted: true, updated: new Date(Math.max(Date.now(), Date.parse(n.updated) + 1)).toISOString() } : n));
+    setActiveId(draft.current.find(n => !n.deleted)?.id ?? null);
   };
 
   const sync = async () => {
+    if (working.current || conflict || !editor.current) return;
     try {
-      setStatus(await syncNow());
-      const merged = readNotes();
-      first.current = true;
-      setNotes(merged);
-      setActiveId(id => id ?? merged[0]?.id ?? null);
-    } catch (e) {
-      setStatus(e instanceof Error ? e.message : 'Sync failed.');
+      editor.current.check();
+      if (editor.current.pending) { setStatus('Wait for your notes to finish saving, then choose sync again.'); return; }
+    } catch (error) {
+      setConflict(true);
+      setStatus(error instanceof Error ? error.message : 'Saved notes changed.');
+      return;
     }
+    working.current = true;
+    setBusy(true);
+    const current = ++action.current;
+    try {
+      setStatus('Preparing your manual Google Drive sync...');
+      const message = await syncNow({ consent: true });
+      if (action.current !== current) return;
+      setStatus(message);
+      loadLatest();
+      applyTextSize(readTextSize());
+      applyTheme(document.documentElement, readTheme(), window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) {
+      if (action.current === current) setStatus(e instanceof Error ? e.message : 'Sync failed. Your local notes were kept.');
+    } finally {
+      if (action.current === current) { working.current = false; setBusy(false); }
+    }
+  };
+
+  const cancelSync = async () => {
+    const current = ++action.current;
+    const stopped = signOut();
+    setStatus('Sync stopped. Your local notes were kept. Checking Google access revocation...');
+    const message = await stopped;
+    if (action.current !== current) return;
+    working.current = false;
+    setBusy(false);
+    setStatus(message);
   };
 
   const exportJson = () => {
@@ -68,7 +136,7 @@ export default function NotesApp() {
   };
 
   const exportText = () => {
-    const text = notes
+    const text = visible
       .map(n => `# ${n.title || 'Untitled'}\n(${n.updated.slice(0, 10)})\n\n${n.body}\n`)
       .join('\n---\n\n');
     downloadFile('oriz-notes.md', text, 'text/markdown');
@@ -82,12 +150,14 @@ export default function NotesApp() {
       <Card className="min-w-0">
         <CardContent className="flex min-w-0 flex-col gap-3">
           <div className="flex flex-wrap gap-2">
-            <Button onClick={add}>New note</Button>
-            {ready && syncAvailable() && readKey(SYNC_KEY) === 'on' && (
-              <Button variant="outline" onClick={() => void sync()}>
-                Sync with Drive
+            <Button onClick={add} disabled={busy || conflict || !ready}>New note</Button>
+            {conflict && <Button variant="outline" disabled={busy} onClick={loadLatest}>Load latest saved notes</Button>}
+            {ready && syncAvailable() && (
+              <Button variant="outline" disabled={busy || conflict} onClick={() => void sync()}>
+                Authorize / sync with Drive
               </Button>
             )}
+            {busy && <Button variant="outline" onClick={() => void cancelSync()}>Cancel sync / disconnect</Button>}
             <Button variant="outline" onClick={exportJson} disabled={notes.length === 0}>
               Export JSON
             </Button>
@@ -95,11 +165,12 @@ export default function NotesApp() {
               Export Markdown
             </Button>
           </div>
-          {ready && notes.length === 0 && (
+          {syncAvailable() && <p className="text-sm text-muted-foreground">Optional: sync sends settings and notes to your Google Drive. The first click loads Google sign-in; choose sync again when ready. Local notes work without Google. Retained history may contain deleted notes. Sync stops at 32 retained files, 1 MiB per document, or 4 MiB total received. There is no supported history compaction or automatic pruning; export your notes before managing retained Drive data.</p>}
+          {ready && visible.length === 0 && (
             <p className="text-sm text-muted-foreground">No notes yet. Press New note.</p>
           )}
           <ul className="flex flex-col gap-1" aria-label="Your notes">
-            {notes.map(n => (
+            {visible.map(n => (
               <li key={n.id}>
                 <Button
                   variant={n.id === activeId ? 'default' : 'ghost'}
@@ -126,6 +197,7 @@ export default function NotesApp() {
                 <Label htmlFor="note-title">Title</Label>
                 <Input
                   id="note-title"
+                  disabled={busy || conflict}
                   value={active.title}
                   onChange={e => patch(active.id, { title: e.target.value })}
                 />
@@ -134,13 +206,14 @@ export default function NotesApp() {
                 <Label htmlFor="note-body">Note</Label>
                 <Textarea
                   id="note-body"
+                  disabled={busy || conflict}
                   className="min-h-64"
                   value={active.body}
                   onChange={e => patch(active.id, { body: e.target.value })}
                 />
               </div>
               <div>
-                <Button variant="destructive" onClick={() => remove(active.id)}>
+                <Button variant="destructive" disabled={busy || conflict} onClick={() => remove(active.id)}>
                   Delete note
                 </Button>
               </div>
@@ -151,7 +224,7 @@ export default function NotesApp() {
         </CardContent>
       </Card>
 
-      <p role="status" aria-live="polite" className="min-w-0 wrap-anywhere text-sm text-muted-foreground lg:col-span-2">
+      <p role="status" aria-live="polite" aria-busy={busy} className="min-w-0 wrap-anywhere text-sm text-muted-foreground lg:col-span-2">
         {status}
       </p>
     </div>

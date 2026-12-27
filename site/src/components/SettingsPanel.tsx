@@ -1,22 +1,22 @@
-import { applyTheme, readTheme, type ThemeChoice, writeTheme } from '@chirag127/oriz-shell/client';
+import { applyTheme, readTheme, type ThemeChoice } from '@chirag127/oriz-shell/client';
 import { Button } from '@chirag127/oriz-shell/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
 import { Label } from '@chirag127/oriz-shell/ui/label';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   applyTextSize,
+  clearPreferences,
+  MAX_DATA_BYTES,
   downloadFile,
-  NOTES_KEY,
-  readKey,
+  importPreferences,
   readNotes,
   readTextSize,
-  SYNC_KEY,
   TEXT_SIZE_KEY,
   TEXT_SIZES,
   type TextSizeId,
-  writeKey,
+  savePreference,
 } from '../lib/prefs';
-import { signOut, syncAvailable, syncNow } from '../lib/drive-sync';
+import { signOut, syncAuthorized, syncAvailable, syncNow } from '../lib/drive-sync';
 
 const THEMES: { id: ThemeChoice; label: string }[] = [
   { id: 'light', label: 'Light' },
@@ -29,93 +29,159 @@ export default function SettingsPanel() {
   const [size, setSize] = useState<TextSizeId>('normal');
   const [sync, setSync] = useState(false);
   const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  const working = useRef(false);
+  const action = useRef(0);
 
   useEffect(() => {
     setTheme(readTheme());
     setSize(readTextSize());
-    setSync(readKey(SYNC_KEY) === 'on');
+    setSync(syncAuthorized());
+    return () => { action.current++; };
   }, []);
 
-  const pickTheme = (id: ThemeChoice) => {
-    writeTheme(id);
-    applyTheme(document.documentElement, id, window.matchMedia('(prefers-color-scheme: dark)').matches);
-    setTheme(id);
-    setStatus(`Theme set to ${id}.`);
-  };
+  useEffect(() => {
+    if (!sync) return;
+    const timer = window.setInterval(() => setSync(syncAuthorized()), 1000);
+    return () => window.clearInterval(timer);
+  }, [sync]);
 
-  const pickSize = (id: TextSizeId) => {
-    writeKey(TEXT_SIZE_KEY, id === 'normal' ? null : id);
-    applyTextSize(id);
-    setSize(id);
-    setStatus(`Text size set to ${TEXT_SIZES.find(s => s.id === id)?.label.toLowerCase()}.`);
-  };
-
-  const toggleSync = async () => {
-    if (sync) {
-      signOut();
-      writeKey(SYNC_KEY, null);
-      setSync(false);
-      setStatus('Sync is off. Your Drive copy stays until you remove the app in your Google account.');
-      return;
-    }
+  const pickTheme = async (id: ThemeChoice) => {
+    if (working.current) return;
+    working.current = true;
+    setBusy(true);
+    const current = ++action.current;
     try {
-      setStatus('Opening Google sign-in...');
-      setStatus(await syncNow());
-      setSync(true);
-    } catch (e) {
-      setStatus(e instanceof Error ? e.message : 'Sync failed.');
+      await savePreference('theme', id);
+      if (action.current !== current) return;
+      applyTheme(document.documentElement, id, window.matchMedia('(prefers-color-scheme: dark)').matches);
+      setTheme(id);
+      setStatus(`Theme set to ${id}.`);
+    } catch (error) {
+      if (action.current === current) setStatus(error instanceof Error ? error.message : 'Could not save the theme.');
+    } finally {
+      if (action.current === current) { working.current = false; setBusy(false); }
     }
+  };
+
+  const pickSize = async (id: TextSizeId) => {
+    if (working.current) return;
+    working.current = true;
+    setBusy(true);
+    const current = ++action.current;
+    try {
+      await savePreference(TEXT_SIZE_KEY, id);
+      if (action.current !== current) return;
+      applyTextSize(id);
+      setSize(id);
+      setStatus(`Text size set to ${TEXT_SIZES.find(s => s.id === id)?.label.toLowerCase()}.`);
+    } catch (error) {
+      if (action.current === current) setStatus(error instanceof Error ? error.message : 'Could not save text size.');
+    } finally {
+      if (action.current === current) { working.current = false; setBusy(false); }
+    }
+  };
+
+  const stopSync = async () => {
+    const current = ++action.current;
+    const result = signOut(); // Cancels pending work before waiting for revocation.
+    working.current = true;
+    setBusy(true);
+    setSync(false);
+    setStatus('Sync stopped. Checking Google access revocation...');
+    const message = await result;
+    if (action.current !== current) return;
+    working.current = false;
+    setBusy(false);
+    setStatus(message);
   };
 
   const runSync = async () => {
+    if (working.current) return;
+    working.current = true;
+    setBusy(true);
+    const current = ++action.current;
     try {
-      setStatus(await syncNow());
+      setStatus('Preparing your manual Google Drive sync...');
+      const message = await syncNow({ consent: true });
+      if (action.current === current) {
+        setStatus(message);
+        setTheme(readTheme());
+        setSize(readTextSize());
+        applyTextSize(readTextSize());
+        applyTheme(document.documentElement, readTheme(), window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : 'Sync failed.');
+      if (action.current === current) setStatus(e instanceof Error ? e.message : 'Sync failed. Your local notes were kept.');
+    } finally {
+      if (action.current === current) {
+        working.current = false;
+        setBusy(false);
+        setSync(syncAuthorized());
+      }
     }
   };
 
   const exportAll = () => {
-    const data = {
-      app: 'oriz',
-      exported: new Date().toISOString(),
-      settings: { theme: readTheme(), textSize: readTextSize(), sync: readKey(SYNC_KEY) === 'on' },
-      notes: readNotes(),
-    };
-    downloadFile('oriz-settings.json', JSON.stringify(data, null, 2), 'application/json');
-    setStatus('Exported oriz-settings.json to your downloads.');
-  };
-
-  const importAll = async (file: File | undefined) => {
-    if (!file) return;
     try {
-      const data = JSON.parse(await file.text()) as {
-        settings?: { theme?: ThemeChoice; textSize?: TextSizeId; sync?: boolean };
-        notes?: unknown;
+      const data = {
+        app: 'oriz',
+        exported: new Date().toISOString(),
+        settings: { theme: readTheme(), textSize: readTextSize() },
+        notes: readNotes(),
       };
-      const s = data.settings ?? {};
-      if (s.theme === 'light' || s.theme === 'dark' || s.theme === 'system') pickTheme(s.theme);
-      if (TEXT_SIZES.some(t => t.id === s.textSize)) pickSize(s.textSize as TextSizeId);
-      if (typeof s.sync === 'boolean') {
-        writeKey(SYNC_KEY, s.sync ? 'on' : null);
-        setSync(s.sync);
-      }
-      if (Array.isArray(data.notes)) writeKey(NOTES_KEY, JSON.stringify(data.notes));
-      setStatus('Imported settings and notes from the file.');
-    } catch {
-      setStatus('That file is not a valid Oriz export.');
+      downloadFile('oriz-settings.json', JSON.stringify(data, null, 2), 'application/json');
+      setStatus('Exported oriz-settings.json to your downloads.');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Could not read local data for export.');
     }
   };
 
-  const clearAll = () => {
+  const importAll = async (file: File | undefined) => {
+    if (!file || working.current) return;
+    const current = ++action.current;
+    working.current = true;
+    setBusy(true);
+    try {
+      if (file.size > MAX_DATA_BYTES) throw new Error('Import exceeds the 1 MiB limit.');
+      const text = await file.text();
+      if (action.current !== current) return;
+      await importPreferences(text);
+      if (action.current !== current) return;
+      const importedTheme = readTheme();
+      const importedSize = readTextSize();
+      applyTheme(document.documentElement, importedTheme, window.matchMedia('(prefers-color-scheme: dark)').matches);
+      applyTextSize(importedSize);
+      setTheme(importedTheme);
+      setSize(importedSize);
+      setStatus('Imported local settings and notes. Imported sync preferences are ignored; Google access requires your consent.');
+    } catch (e) {
+      if (action.current === current) setStatus(e instanceof Error ? e.message : 'Could not import that file.');
+    } finally {
+      if (action.current === current) { working.current = false; setBusy(false); }
+    }
+  };
+
+  const clearAll = async () => {
     if (!window.confirm('Clear all Oriz settings and notes stored in this browser?')) return;
-    for (const k of ['theme', TEXT_SIZE_KEY, SYNC_KEY, NOTES_KEY]) writeKey(k, null);
+    const current = ++action.current;
+    const stopped = signOut();
+    working.current = true;
+    setBusy(true);
+    let cleared = false;
+    try { cleared = await clearPreferences(); }
+    catch (error) { setStatus(error instanceof Error ? error.message : 'Could not clear local data.'); }
     applyTextSize('normal');
     applyTheme(document.documentElement, 'system', window.matchMedia('(prefers-color-scheme: dark)').matches);
     setTheme('system');
     setSize('normal');
     setSync(false);
-    setStatus('Cleared. This browser is back to the defaults.');
+    setStatus(cleared ? 'Local data cleared. Checking Google access revocation...' : 'Sync stopped, but this browser blocked clearing some local data.');
+    const message = await stopped;
+    if (action.current !== current) return;
+    working.current = false;
+    setBusy(false);
+    setStatus(`${cleared ? 'Local data cleared.' : 'Some local data could not be cleared.'} ${message}`);
   };
 
   const choice = (active: boolean) => (active ? 'default' : 'outline');
@@ -134,7 +200,8 @@ export default function SettingsPanel() {
                 key={t.id}
                 variant={choice(theme === t.id)}
                 aria-pressed={theme === t.id}
-                onClick={() => pickTheme(t.id)}
+                disabled={busy}
+                onClick={() => void pickTheme(t.id)}
               >
                 {t.label}
               </Button>
@@ -155,7 +222,8 @@ export default function SettingsPanel() {
                 key={s.id}
                 variant={choice(size === s.id)}
                 aria-pressed={size === s.id}
-                onClick={() => pickSize(s.id)}
+                disabled={busy}
+                onClick={() => void pickSize(s.id)}
               >
                 {s.label}
               </Button>
@@ -168,8 +236,11 @@ export default function SettingsPanel() {
         <CardHeader>
           <CardTitle>Sync</CardTitle>
           <CardDescription>
-            Off by default. When on, you choose to back up settings and notes to your own Google Drive. Nothing is sent
-            until you sign in. The copy is a hidden app file in your own Drive; we have no server.
+            Optional and manual. Choosing sync sends your settings and notes to hidden snapshots in your own Google Drive;
+            every public tool still works without it. Google access is held only on this page and expires.
+            The first click loads Google sign-in; choose sync again when it is ready. Nothing loads on page open.
+            {' '}Retained history may contain deleted notes. Sync stops at 32 retained files, 1 MiB per document, or 4 MiB total received.
+            There is no supported history compaction or automatic pruning; export your notes before managing retained Drive data.
             {!syncAvailable() && ' Google sign-in is not set up on this site yet.'}
           </CardDescription>
         </CardHeader>
@@ -179,15 +250,16 @@ export default function SettingsPanel() {
             type="checkbox"
             className="size-5 shrink-0 accent-primary"
             checked={sync}
-            disabled={!syncAvailable()}
-            onChange={() => void toggleSync()}
+            disabled={!syncAvailable() || busy}
+            onChange={() => void (sync ? stopSync() : runSync())}
           />
-          <Label className="min-w-0 flex-1 leading-relaxed" htmlFor="sync-toggle">Sync my settings and notes (Google Drive)</Label>
+          <Label className="min-w-0 flex-1 leading-relaxed" htmlFor="sync-toggle">Allow manual sync of settings and notes (Google Drive)</Label>
           {sync && syncAvailable() && (
-            <Button variant="outline" onClick={() => void runSync()}>
+            <Button variant="outline" disabled={busy} onClick={() => void runSync()}>
               Sync now
             </Button>
           )}
+          {busy && <Button variant="outline" onClick={() => void stopSync()}>Cancel sync / disconnect</Button>}
         </CardContent>
       </Card>
 
@@ -203,6 +275,7 @@ export default function SettingsPanel() {
               Import from file
               <input
                 type="file"
+                disabled={busy}
                 accept="application/json,.json"
                 className="sr-only"
                 onChange={e => {
@@ -212,13 +285,13 @@ export default function SettingsPanel() {
               />
             </label>
           </Button>
-          <Button variant="destructive" onClick={clearAll}>
+          <Button variant="destructive" onClick={() => void clearAll()}>
             Clear everything
           </Button>
         </CardContent>
       </Card>
 
-      <p role="status" aria-live="polite" className="min-w-0 wrap-anywhere text-sm text-muted-foreground lg:col-span-2">
+      <p role="status" aria-live="polite" aria-busy={busy} className="min-w-0 wrap-anywhere text-sm text-muted-foreground lg:col-span-2">
         {status}
       </p>
     </div>

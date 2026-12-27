@@ -1,0 +1,956 @@
+{
+  "checks": [
+    {
+      "name": "1280-light / heading",
+      "pass": true
+    },
+    {
+      "name": "1280-light / reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "1280-light / axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-light heading word separation",
+      "pass": true
+    },
+    {
+      "name": "1280-light distinct live count",
+      "pass": true
+    },
+    {
+      "name": "1280-light skip focus",
+      "pass": true
+    },
+    {
+      "name": "1280-light skip destination",
+      "pass": true
+    },
+    {
+      "name": "1280-light search opens",
+      "pass": true
+    },
+    {
+      "name": "1280-light search returns focus",
+      "pass": true
+    },
+    {
+      "name": "1280-light reduced-motion card",
+      "pass": true
+    },
+    {
+      "name": "1280-light /settings/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-light /settings/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "1280-light /settings/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-light /notes/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-light /notes/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "1280-light /notes/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-light /help/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-light /help/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "1280-light /help/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-light /data/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-light /data/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "1280-light /data/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-light text size persists",
+      "pass": true
+    },
+    {
+      "name": "1280-light settings export",
+      "pass": true
+    },
+    {
+      "name": "1280-light notes persist",
+      "pass": true
+    },
+    {
+      "name": "1280-light notes export",
+      "pass": true
+    },
+    {
+      "name": "1280-light stale tab blocks edits",
+      "pass": true
+    },
+    {
+      "name": "1280-light stale tab loads newer data",
+      "pass": true
+    },
+    {
+      "name": "1280-light cleared tab blocks resurrection",
+      "pass": true
+    },
+    {
+      "name": "1280-light clear recovery loads empty notes",
+      "pass": true
+    },
+    {
+      "name": "1280-light deleted note stays hidden",
+      "pass": true
+    },
+    {
+      "name": "1280-light malformed import preserves notes",
+      "pass": true
+    },
+    {
+      "name": "1280-light header preserves theme under held lock",
+      "pass": true
+    },
+    {
+      "name": "1280-light header persists after lock release",
+      "pass": true
+    },
+    {
+      "name": "1280-light guest FAQ",
+      "pass": true
+    },
+    {
+      "name": "1280-light forced-color keyboard focus",
+      "pass": true
+    },
+    {
+      "name": "1280-light forced-color footer focus",
+      "pass": true
+    },
+    {
+      "name": "1280-light forced-color breadcrumb focus",
+      "pass": true
+    },
+    {
+      "name": "1280-light enlarged text is active",
+      "pass": true
+    },
+    {
+      "name": "1280-light 320px enlarged-text reflow",
+      "pass": true
+    },
+    {
+      "name": "1280-light runtime errors",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-dark / heading",
+      "pass": true
+    },
+    {
+      "name": "1280-dark / reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "1280-dark / axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-dark heading word separation",
+      "pass": true
+    },
+    {
+      "name": "1280-dark distinct live count",
+      "pass": true
+    },
+    {
+      "name": "1280-dark skip focus",
+      "pass": true
+    },
+    {
+      "name": "1280-dark skip destination",
+      "pass": true
+    },
+    {
+      "name": "1280-dark search opens",
+      "pass": true
+    },
+    {
+      "name": "1280-dark search returns focus",
+      "pass": true
+    },
+    {
+      "name": "1280-dark reduced-motion card",
+      "pass": true
+    },
+    {
+      "name": "1280-dark /settings/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-dark /settings/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "1280-dark /settings/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-dark /notes/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-dark /notes/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "1280-dark /notes/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-dark /help/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-dark /help/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "1280-dark /help/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-dark /data/ heading",
+      "pass": true
+    },
+    {
+      "name": "1280-dark /data/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 1280,
+        "scroll": 1280,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "1280-dark /data/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "1280-dark text size persists",
+      "pass": true
+    },
+    {
+      "name": "1280-dark settings export",
+      "pass": true
+    },
+    {
+      "name": "1280-dark notes persist",
+      "pass": true
+    },
+    {
+      "name": "1280-dark notes export",
+      "pass": true
+    },
+    {
+      "name": "1280-dark stale tab blocks edits",
+      "pass": true
+    },
+    {
+      "name": "1280-dark stale tab loads newer data",
+      "pass": true
+    },
+    {
+      "name": "1280-dark cleared tab blocks resurrection",
+      "pass": true
+    },
+    {
+      "name": "1280-dark clear recovery loads empty notes",
+      "pass": true
+    },
+    {
+      "name": "1280-dark deleted note stays hidden",
+      "pass": true
+    },
+    {
+      "name": "1280-dark malformed import preserves notes",
+      "pass": true
+    },
+    {
+      "name": "1280-dark header preserves theme under held lock",
+      "pass": true
+    },
+    {
+      "name": "1280-dark header persists after lock release",
+      "pass": true
+    },
+    {
+      "name": "1280-dark guest FAQ",
+      "pass": true
+    },
+    {
+      "name": "1280-dark forced-color keyboard focus",
+      "pass": true
+    },
+    {
+      "name": "1280-dark forced-color footer focus",
+      "pass": true
+    },
+    {
+      "name": "1280-dark forced-color breadcrumb focus",
+      "pass": true
+    },
+    {
+      "name": "1280-dark enlarged text is active",
+      "pass": true
+    },
+    {
+      "name": "1280-dark 320px enlarged-text reflow",
+      "pass": true
+    },
+    {
+      "name": "1280-dark runtime errors",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-light / heading",
+      "pass": true
+    },
+    {
+      "name": "390-light / reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "390-light / axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-light heading word separation",
+      "pass": true
+    },
+    {
+      "name": "390-light distinct live count",
+      "pass": true
+    },
+    {
+      "name": "390-light skip focus",
+      "pass": true
+    },
+    {
+      "name": "390-light skip destination",
+      "pass": true
+    },
+    {
+      "name": "390-light search opens",
+      "pass": true
+    },
+    {
+      "name": "390-light search returns focus",
+      "pass": true
+    },
+    {
+      "name": "390-light keyboard menu opens",
+      "pass": true
+    },
+    {
+      "name": "390-light keyboard menu closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "390-light reduced-motion card",
+      "pass": true
+    },
+    {
+      "name": "390-light /settings/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-light /settings/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "390-light /settings/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-light /notes/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-light /notes/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "390-light /notes/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-light /help/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-light /help/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "390-light /help/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-light /data/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-light /data/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "light"
+      }
+    },
+    {
+      "name": "390-light /data/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-light text size persists",
+      "pass": true
+    },
+    {
+      "name": "390-light settings export",
+      "pass": true
+    },
+    {
+      "name": "390-light notes persist",
+      "pass": true
+    },
+    {
+      "name": "390-light notes export",
+      "pass": true
+    },
+    {
+      "name": "390-light stale tab blocks edits",
+      "pass": true
+    },
+    {
+      "name": "390-light stale tab loads newer data",
+      "pass": true
+    },
+    {
+      "name": "390-light cleared tab blocks resurrection",
+      "pass": true
+    },
+    {
+      "name": "390-light clear recovery loads empty notes",
+      "pass": true
+    },
+    {
+      "name": "390-light deleted note stays hidden",
+      "pass": true
+    },
+    {
+      "name": "390-light malformed import preserves notes",
+      "pass": true
+    },
+    {
+      "name": "390-light header preserves theme under held lock",
+      "pass": true
+    },
+    {
+      "name": "390-light header persists after lock release",
+      "pass": true
+    },
+    {
+      "name": "390-light guest FAQ",
+      "pass": true
+    },
+    {
+      "name": "390-light forced-color keyboard focus",
+      "pass": true
+    },
+    {
+      "name": "390-light forced-color footer focus",
+      "pass": true
+    },
+    {
+      "name": "390-light forced-color breadcrumb focus",
+      "pass": true
+    },
+    {
+      "name": "390-light enlarged text is active",
+      "pass": true
+    },
+    {
+      "name": "390-light 320px enlarged-text reflow",
+      "pass": true
+    },
+    {
+      "name": "390-light runtime errors",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-dark / heading",
+      "pass": true
+    },
+    {
+      "name": "390-dark / reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "390-dark / axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-dark heading word separation",
+      "pass": true
+    },
+    {
+      "name": "390-dark distinct live count",
+      "pass": true
+    },
+    {
+      "name": "390-dark skip focus",
+      "pass": true
+    },
+    {
+      "name": "390-dark skip destination",
+      "pass": true
+    },
+    {
+      "name": "390-dark search opens",
+      "pass": true
+    },
+    {
+      "name": "390-dark search returns focus",
+      "pass": true
+    },
+    {
+      "name": "390-dark keyboard menu opens",
+      "pass": true
+    },
+    {
+      "name": "390-dark keyboard menu closes and returns focus",
+      "pass": true
+    },
+    {
+      "name": "390-dark reduced-motion card",
+      "pass": true
+    },
+    {
+      "name": "390-dark /settings/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-dark /settings/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "390-dark /settings/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-dark /notes/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-dark /notes/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "390-dark /notes/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-dark /help/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-dark /help/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "390-dark /help/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-dark /data/ heading",
+      "pass": true
+    },
+    {
+      "name": "390-dark /data/ reflow/theme",
+      "pass": true,
+      "evidence": {
+        "width": 390,
+        "scroll": 390,
+        "scheme": "dark"
+      }
+    },
+    {
+      "name": "390-dark /data/ axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "name": "390-dark text size persists",
+      "pass": true
+    },
+    {
+      "name": "390-dark settings export",
+      "pass": true
+    },
+    {
+      "name": "390-dark notes persist",
+      "pass": true
+    },
+    {
+      "name": "390-dark notes export",
+      "pass": true
+    },
+    {
+      "name": "390-dark stale tab blocks edits",
+      "pass": true
+    },
+    {
+      "name": "390-dark stale tab loads newer data",
+      "pass": true
+    },
+    {
+      "name": "390-dark cleared tab blocks resurrection",
+      "pass": true
+    },
+    {
+      "name": "390-dark clear recovery loads empty notes",
+      "pass": true
+    },
+    {
+      "name": "390-dark deleted note stays hidden",
+      "pass": true
+    },
+    {
+      "name": "390-dark malformed import preserves notes",
+      "pass": true
+    },
+    {
+      "name": "390-dark header preserves theme under held lock",
+      "pass": true
+    },
+    {
+      "name": "390-dark header persists after lock release",
+      "pass": true
+    },
+    {
+      "name": "390-dark guest FAQ",
+      "pass": true
+    },
+    {
+      "name": "390-dark forced-color keyboard focus",
+      "pass": true
+    },
+    {
+      "name": "390-dark forced-color footer focus",
+      "pass": true
+    },
+    {
+      "name": "390-dark forced-color breadcrumb focus",
+      "pass": true
+    },
+    {
+      "name": "390-dark enlarged text is active",
+      "pass": true
+    },
+    {
+      "name": "390-dark 320px enlarged-text reflow",
+      "pass": true
+    },
+    {
+      "name": "390-dark runtime errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "screenshots": [
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\home-1280-light.png",
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\forced-1280-light.png",
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\home-1280-dark.png",
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\forced-1280-dark.png",
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\home-390-light.png",
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\forced-390-light.png",
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\home-390-dark.png",
+    "C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\oriz-upgrade-proof\\forced-390-dark.png"
+  ],
+  "variants": [
+    {
+      "tag": "1280-light",
+      "axe": [
+        {
+          "path": "/",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "path": "/settings/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/notes/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/help/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/data/",
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "tag": "1280-dark",
+      "axe": [
+        {
+          "path": "/",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "path": "/settings/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/notes/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/help/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/data/",
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "tag": "390-light",
+      "axe": [
+        {
+          "path": "/",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "path": "/settings/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/notes/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/help/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/data/",
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "tag": "390-dark",
+      "axe": [
+        {
+          "path": "/",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "path": "/settings/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/notes/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/help/",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "path": "/data/",
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 183
+    }
+  ],
+  "sitePassed": true,
+  "cleanNetworkRun": false
+}
