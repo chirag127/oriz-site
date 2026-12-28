@@ -1,0 +1,56 @@
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { startCaptureProxy } from '../scripts/capture-proxy.mjs';
+const root='C:/ws/repos/own/public/oriz-site';
+const require=createRequire(root+'/site/package.json');
+const {chromium}=require('playwright');
+const dist=root+'/subs/oriz-apps/site/dist';
+const server=createServer(async(req,res)=>{try{let p=decodeURIComponent(new URL(req.url,'http://localhost').pathname); if(!p.startsWith('/apps/')){res.writeHead(404).end();return;} p=p.slice(6); if(!p||p.endsWith('/'))p+='index.html';const file=path.resolve(dist,p);if(!file.startsWith(path.resolve(dist)+path.sep)){res.writeHead(403).end();return;}const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json'};res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.end(await readFile(file));}catch{res.writeHead(404).end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port;
+const proxy=await startCaptureProxy();
+let browser;const results=[];
+try{
+browser=await chromium.launch({channel:'msedge',proxy:{server:proxy.url,bypass:'127.0.0.1'},args:['--disable-background-networking']});
+for(const width of [1280,390])for(const colorScheme of ['light','dark']){
+const context=await browser.newContext({viewport:{width,height:900},colorScheme,serviceWorkers:'block'});
+const blocked=[];await context.route('**/*',route=>{const u=new URL(route.request().url());return u.origin===origin?route.continue():(blocked.push({type:route.request().resourceType(),host:u.hostname}),route.abort());});
+const page=await context.newPage();page.setDefaultTimeout(3000);console.log('START',width,colorScheme);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const response=await page.goto(origin+'/apps/',{waitUntil:'networkidle'});
+const data={width,colorScheme,status:response.status(),headings:await page.locator('h1,h2,h3').allTextContents(),sections:await page.locator('main section[id]').count(),buttons:await page.getByRole('button').evaluateAll(es=>es.map(e=>({name:e.getAttribute('aria-label')||e.textContent,expanded:e.getAttribute('aria-expanded')}))),layout:await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,theme:document.documentElement.className,background:getComputedStyle(document.body).backgroundColor})),errors,blocked};
+const tabs=[];for(let i=0;i<12;i++){await page.keyboard.press('Tab');tabs.push(await page.evaluate(()=>({tag:document.activeElement.tagName,text:document.activeElement.getAttribute('aria-label')||document.activeElement.textContent?.trim().slice(0,100)})));}data.tabOrder=tabs;
+const menu=width===390 ? page.locator('summary[aria-label="Open menu"]') : page.locator('summary').filter({hasText:'More tools'}).first();
+await menu.focus();await page.keyboard.press('Enter');
+data.menu={opened:await menu.evaluate(e=>e.parentElement.open)};
+await page.keyboard.press('Tab');data.menu.nextFocus=await page.evaluate(()=>document.activeElement.textContent?.trim());
+await menu.focus();await page.keyboard.press('Enter');data.menu.closed=await menu.evaluate(e=>!e.parentElement.open);
+await page.getByRole('button',{name:/Search/}).focus();await page.keyboard.press('Enter');
+data.search={dialogVisible:await page.getByRole('dialog').isVisible(),focus:await page.evaluate(()=>({tag:document.activeElement.tagName,placeholder:document.activeElement.getAttribute('placeholder')}))};
+const dialog=page.getByRole('dialog');
+const input=dialog.locator('input');
+console.log('SEARCH',await dialog.innerText());await input.waitFor({state:'visible'});
+await input.focus();await page.keyboard.type('chat');console.log('TYPED',await input.inputValue());
+await input.evaluate(e=>{if(e.value!=='chat')throw new Error('Query input differs: '+e.value)});
+await page.waitForFunction(()=>Array.from(document.querySelectorAll('[role="option"]')).some(e=>e.textContent.includes('Oriz Chat')),null,{timeout:3000});
+data.search.options=await dialog.locator('[role="option"]').evaluateAll(es=>es.map(e=>({text:e.textContent,html:e.outerHTML})));
+await input.fill('orizzznomatch');
+await page.waitForFunction(()=>!Array.from(document.querySelectorAll('[role="option"]')).some(e=>e.getBoundingClientRect().height),null,{timeout:3000});
+data.search.emptyText=await dialog.innerText();
+await input.fill('Screen watch');
+await dialog.getByRole('option',{name:/Screen watch/i}).waitFor({state:'visible'});
+data.search.discriminatingOptions=await dialog.getByRole('option').allTextContents();
+data.search.inputValue=await input.inputValue();
+data.search.text=await dialog.innerText();
+data.search.links=await dialog.getByRole('link').allTextContents();
+await page.screenshot({path:root+'/.playwright-cli/apps-search-'+width+'-'+colorScheme+'.png',fullPage:true});
+await page.keyboard.press('Escape');
+await dialog.waitFor({state:'hidden',timeout:3000}).catch(e=>{data.search.closeWait=e.message;});
+await page.waitForFunction(()=>document.activeElement?.tagName==='BUTTON' && document.activeElement.textContent.includes('Search'),null,{timeout:3000}).catch(e=>{data.search.focusWait=e.message;});
+data.search.closed=!(await dialog.isVisible());
+data.search.openerFocused=await page.getByRole('button',{name:/Search/}).evaluate(e=>e===document.activeElement);
+results.push(data);await context.close();
+}
+}finally{console.log('CLOSING');if(browser)await browser.close();await proxy.close();server.closeAllConnections();await new Promise(r=>server.close(r));console.log('CLOSED');}
+await writeFile(root+'/.playwright-cli/apps-keyboard-results.json',JSON.stringify({results,proxyDenials:proxy.denials},null,2));console.log(JSON.stringify({results,proxyDenials:proxy.denials},null,2));

@@ -1,0 +1,12 @@
+{
+  "fixes": 1,
+  "reverts": 0,
+  "stopped": null,
+  "items": {
+    "diagram-invoice": {
+      "attempts": 1,
+      "failures": 0,
+      "status": "open"
+    }
+  }
+}

@@ -1,0 +1,575 @@
+{
+  "builds": [
+    {
+      "name": "oriz-tools-web-dev-json",
+      "cwd": "C:/ws/repos/own/public/oriz-site/subs/oriz-tools/subs/oriz-tools-web-dev-json/site",
+      "command": "node node_modules/astro/bin/astro.mjs build",
+      "exit": 0,
+      "log": "oriz-tools-web-dev-json-build.log"
+    },
+    {
+      "name": "oriz-tools-text-md",
+      "cwd": "C:/ws/repos/own/public/oriz-site/subs/oriz-tools/subs/oriz-tools-text-md/site",
+      "command": "node node_modules/astro/bin/astro.mjs build",
+      "exit": 0,
+      "log": "oriz-tools-text-md-build.log"
+    },
+    {
+      "name": "oriz-tools-security-hash",
+      "cwd": "C:/ws/repos/own/public/oriz-site/subs/oriz-tools/subs/oriz-tools-security-hash/site",
+      "command": "node node_modules/astro/bin/astro.mjs build",
+      "exit": 0,
+      "log": "oriz-tools-security-hash-build.log"
+    },
+    {
+      "name": "oriz-tools-generators-qr",
+      "cwd": "C:/ws/repos/own/public/oriz-site/subs/oriz-tools/subs/oriz-tools-generators-qr/site",
+      "command": "node node_modules/astro/bin/astro.mjs build",
+      "exit": 0,
+      "log": "oriz-tools-generators-qr-build.log"
+    }
+  ],
+  "priorAttempt": {
+    "note": "An overlapping earlier run recorded JSON exit 1; its log was overwritten by the successful run, so cause is unavailable. Other consumers exited 0 in both runs."
+  },
+  "uiCommand": "node C:/ws/repos/own/public/oriz-site/.playwright-cli/editor-final/proof.mjs",
+  "uiExit": 0,
+  "shellTests": "No consumer shell tests found; unrelated functional suites not run.",
+  "consumers": [
+    {
+      "name": "oriz-tools-web-dev-json",
+      "variants": [
+        {
+          "width": 1280,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "JSON formatter, validator and converter"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 0
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 1280,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "JSON formatter, validator and converter"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 0
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "JSON formatter, validator and converter"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "JSON formatter, validator and converter"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        }
+      ],
+      "defaultState": "On this page\n\nJSON studio\nEverything runs in your tab\n\nStudio tools\n\nFormat and validate\nTree viewer\nJSONPath\nJSON to CSV\nDiff\n\njson.oriz.in · client-side\n\nJSON formatter, validator and converter\n\nFormat, validate, explore, query, diff, and convert JSON. Every byte stays in your browser. No upload. No signup.\n\nBeautify\nMinify\nValidate\nTree viewer\nJSONPath\nJSON ↔ CSV\nDiff\nSort keys\nFormat / Validate\nTree\nJSONPath\nJSON ↔ CSV\nDiff\nAI\nINPUT JSON\nSample\nOpen file\nClear\nWaiting for input\nFormat, minify, sort\nINDENT\n2 spaces\n4 spaces\nTab\nBeautify\nMinify\nSort keys A→Z\nSort Z→A\nPaste or drop JSON to begin.\nEverything runs in your tab\nPrivate by design\n\nParsing, diffing, and conversion use the browser's native engine. Nothing is transmitted.\n\nFast first paint\n\nStatic HTML + tiny React island. Heavy bits (JSONPath) load only when you use them.\n\nDeep tree view\n\nOrganic branch connectors, collapse-all, and a per-node expand for large payloads.\n\nOptional AI\n\nExplain a structure, infer a schema, or generate sample JSON. Falls back gracefully."
+    },
+    {
+      "name": "oriz-tools-text-md",
+      "variants": [
+        {
+          "width": 1280,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "Markdown editor",
+            "#Welcome to the Markdown Studio"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 2
+            },
+            {
+              "id": "label",
+              "impact": "critical",
+              "nodes": 3
+            }
+          ],
+          "menu": {
+            "count": 0
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 1280,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "Markdown editor",
+            "#Welcome to the Markdown Studio"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 2
+            },
+            {
+              "id": "label",
+              "impact": "critical",
+              "nodes": 3
+            }
+          ],
+          "menu": {
+            "count": 0
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "Markdown editor",
+            "#Welcome to the Markdown Studio"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 1
+            }
+          ],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "Markdown editor",
+            "#Welcome to the Markdown Studio"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 1
+            }
+          ],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        }
+      ],
+      "defaultState": "Markdown editor\n\nA free split-screen editor for GitHub-Flavored Markdown with live preview, syntax highlighting, auto table of contents, HTML export and print-to-PDF. No upload, no signup, autosaves locally.\n\nsplit\neditor\npreview\nfocus\ntoc\nai\n141 words · 794 chars · ~1 min\nsaved\n.md\n.html\nprint → pdf\nclear\nWRITE\nREAD\n#\nWelcome to the Markdown Studio\n\nA calm, split-screen place to write. Everything runs in your browser — nothing is uploaded.\n\n#\nFeatures\nLive GitHub-Flavored Markdown preview\nSyntax-highlighted code blocks\nAuto table of contents from your headings\nExport to standalone HTML or print to PDF\nFocus mode dims everything but the current line\nAutosaves to localStorage\n#\nA code block\nfunction greet(name) {\n  return `Hello, ${name}!`\n}\nconsole.log(greet('world'))\n#\nA table\nTool\tRuns where\tUploads?\nMarkdown Studio\tYour browser\tNever\n#\nTask list\n Write in markdown\n Preview instantly\n Ship it\n\n\"The palest ink is better than the best memory.\"\n\nStart typing on the left. Your words appear on the right."
+    },
+    {
+      "name": "oriz-tools-security-hash",
+      "variants": [
+        {
+          "width": 1280,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "Free hash generator"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Hash",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 1280,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "Free hash generator"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Hash",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "Free hash generator"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "Free hash generator"
+          ],
+          "overflow": 0,
+          "axe": [],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        }
+      ],
+      "defaultState": "Free hash generator\n\nSHA-1/256/384/512, HMAC, base64 & hex, random bytes, a password generator, and UUIDs, computed locally with the Web Crypto API. No upload, no server, no signup.\n\nHASH\nHMAC\nBASE64/HEX\nRANDOM\nHash · SHA-1 / 256 / 384 / 512\nMessage\nDrop a file or click to hash bytes (never uploaded)\nhex\nbase64\nexplain choice (AI)"
+    },
+    {
+      "name": "oriz-tools-generators-qr",
+      "variants": [
+        {
+          "width": 1280,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "Free QR Code Generator & Scanner"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "aria-valid-attr-value",
+              "impact": "critical",
+              "nodes": 2
+            },
+            {
+              "id": "heading-order",
+              "impact": "moderate",
+              "nodes": 1
+            }
+          ],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "URL QR Code",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 1280,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "Free QR Code Generator & Scanner"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "aria-valid-attr-value",
+              "impact": "critical",
+              "nodes": 2
+            },
+            {
+              "id": "heading-order",
+              "impact": "moderate",
+              "nodes": 1
+            }
+          ],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "URL QR Code",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "status": 200,
+          "h1": [
+            "Free QR Code Generator & Scanner"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "aria-valid-attr-value",
+              "impact": "critical",
+              "nodes": 2
+            },
+            {
+              "id": "heading-order",
+              "impact": "moderate",
+              "nodes": 1
+            }
+          ],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "status": 200,
+          "h1": [
+            "Free QR Code Generator & Scanner"
+          ],
+          "overflow": 0,
+          "axe": [
+            {
+              "id": "aria-valid-attr-value",
+              "impact": "critical",
+              "nodes": 2
+            },
+            {
+              "id": "heading-order",
+              "impact": "moderate",
+              "nodes": 1
+            }
+          ],
+          "menu": {
+            "count": 1,
+            "open": true,
+            "focus": "Home",
+            "closed": true
+          },
+          "search": {
+            "count": 1,
+            "focus": {
+              "tag": "INPUT",
+              "placeholder": "Type to search pages and tools"
+            },
+            "closed": true,
+            "restored": true
+          },
+          "errors": [],
+          "blocked": []
+        }
+      ],
+      "defaultState": "On this page\n\nQR studio\nSupported QR types\nFeatures\nHow it works\nFAQs\n\nQR generators\n\nText QR code\nURL QR code\nWi-Fi QR code\nContact QR code\nUPI QR code\nEmail QR code\nSMS QR code\n\nScanner\n\nCamera & image scanner\nFree QR Code Generator & Scanner\n\nMake QR codes for links, Wi-Fi, contacts, UPI, email & SMS, then scan any code with your camera. Manual generation and scanning stay on-device, with no signup. Optional AI auto-fill sends your prompt to external AI providers.\n\nGenerate\nScan\n\nLive preview updates as you type.\n\nDescribe it with AI (optional)\nAuto-fill\n\nAuto-fill sends only this prompt to external AI providers. Do not enter passwords or personal information. Manual generation and scanning stay on-device.\n\nQR content type\n\nText\nURL\nWi-Fi\nContact\nUPI\nEmail\nSMS\nURL\nStyle & robustness\nInk color\nPaper color\nRobustness\nLow (7%)\nMedium (15%)\nHigh (25%)\nMax (30%, logo-safe)\nAdd center logo\n\n15 of 2331 bytes used at robustness M\n\nDownload PNG\nDownload SVG\nEncoded payload\nSupported QR types\nWeb\nURL QR Code\nLink straight to websites, menus, docs, or landing pages with automatic https normalization.\nNetwork\nWi-Fi QR Code\nShare WPA/WPA2, WEP, or open guest networks with SSID, password, and hidden flag.\nPeople\nContact (vCard) QR\nBuild a vCard 3.0 contact card with name, company, title, phone, email, website, and address.\nPayments\nUPI Payment QR\nGenerate BharatQR / UPI payment links with VPA, payee name, optional INR amount, and note.\nMessaging\nEmail QR Code\nPre-fill recipient, subject line, and message body in any mail client using mailto links.\nMessaging\nSMS QR Code\nOpen the default messaging app with phone number and pre-filled SMS text via SMSTO.\nGeneral\nPlain Text QR Code\nEncode arbitrary text, notes, serial numbers, or short instructions directly into a QR code.\nBuilt for speed and privacy\nDesign\nCustom colors & logo\nPick any ink and paper colors, choose error-correction level up to Max, and overlay a center logo.\nScanner\nScan on-device\nUse your live camera or drag and drop an image file. Decoding runs locally in your browser with jsQR.\nExport\nPNG & crisp SVG\nDownload high-resolution 512px PNG images or infinite-scale vector SVG files ready for print.\nPrivacy\nPrivate & free\nManual generation and scanning stay on-device, with no accounts or watermarks. Optional AI auto-fill sends your prompt to external AI providers.\nHow it works\nStep 1\nPick a QR type or describe it\nChoose URL, Wi-Fi, Contact, UPI, Email, SMS, or Text, or type a plain sentence for AI auto-fill.\nStep 2\nStyle ink, paper, and logo\nAdjust foreground and background colors, pick error correction, and optionally add a center logo.\nStep 3\nDownload or scan anytime\nSave as PNG or SVG, or switch to the Scan tab to decode codes from your camera or any image.\nFrequently asked questions\nDoes Oriz QR upload my Wi-Fi password, UPI ID, or contact details?\nDo these QR codes expire or have scan limits?\nWhat robustness level should I use with a logo?\nWhich format should I download for printing?"
+    }
+  ],
+  "runLevelProxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 131
+    }
+  ],
+  "cleanup": true
+}

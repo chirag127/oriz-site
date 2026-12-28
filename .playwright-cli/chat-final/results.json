@@ -1,0 +1,563 @@
+{
+  "results": [
+    {
+      "app": "chat",
+      "width": 1280,
+      "colorScheme": "light",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI chat, in your browser"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "emptyState": "Free AI chat, in your browser\n\nStreaming replies, no signup. Each message shows which provider answered. No ads while you chat.\n\nNew chat\n\nNo saved chats yet.\n\nBackup to your own Google Drive (optional)\n\nBack up\nRestore\n\nDrive sync is off until a Google client ID is set.\n\nProvider\nAuto (in-browser first, then Pollinations)\nIn-browser model only\nPollinations only\nMy own API key\nPreset\nGeneral assistant\nCode helper\nBrainstorm\nExplain simply\nRewrite / polish\nTranslate\nReady\n.md\n.json\nStart a conversation\n\nFree AI chat, right in your browser. Pick a model, choose a preset, ask anything. Your history stays on this device.\n\nExplain quantum entanglement simply\nWrite a haiku about the aurora\nDebug this Python error\nIdeas for a weekend project\nSend\nFeatures\nIn-browser first\nA small model runs on your device with WebGPU. If it cannot, Pollinations answers. Or use your own API key.\nMarkdown + code\nResponses render as sanitized markdown with fenced code, tables and lists.\nPrivate history\nConversations save on your device. Back them up to your own Google Drive if you choose.\nPresets + export\nJump-start with system-prompt presets. Export any chat as Markdown or JSON.\n\n100% client-side. No upload. No signup. Your chats stay on this device.\n\nChat apps\nChat\nFree multi-turn AI chat with presets, history and export.\nMuse\nAI writing studio for stories, poems, lyrics and essays.\nPersona\nBuild AI characters, roleplay and share them by link.",
+      "fields": [
+        {
+          "label": "Message",
+          "placeholder": "Message…  (Enter to send · Shift+Enter for newline · drop a .txt/.md file)",
+          "value": ""
+        }
+      ],
+      "menu": {},
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    },
+    {
+      "app": "chat",
+      "width": 1280,
+      "colorScheme": "dark",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI chat, in your browser"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "emptyState": "Free AI chat, in your browser\n\nStreaming replies, no signup. Each message shows which provider answered. No ads while you chat.\n\nNew chat\n\nNo saved chats yet.\n\nBackup to your own Google Drive (optional)\n\nBack up\nRestore\n\nDrive sync is off until a Google client ID is set.\n\nProvider\nAuto (in-browser first, then Pollinations)\nIn-browser model only\nPollinations only\nMy own API key\nPreset\nGeneral assistant\nCode helper\nBrainstorm\nExplain simply\nRewrite / polish\nTranslate\nReady\n.md\n.json\nStart a conversation\n\nFree AI chat, right in your browser. Pick a model, choose a preset, ask anything. Your history stays on this device.\n\nExplain quantum entanglement simply\nWrite a haiku about the aurora\nDebug this Python error\nIdeas for a weekend project\nSend\nFeatures\nIn-browser first\nA small model runs on your device with WebGPU. If it cannot, Pollinations answers. Or use your own API key.\nMarkdown + code\nResponses render as sanitized markdown with fenced code, tables and lists.\nPrivate history\nConversations save on your device. Back them up to your own Google Drive if you choose.\nPresets + export\nJump-start with system-prompt presets. Export any chat as Markdown or JSON.\n\n100% client-side. No upload. No signup. Your chats stay on this device.\n\nChat apps\nChat\nFree multi-turn AI chat with presets, history and export.\nMuse\nAI writing studio for stories, poems, lyrics and essays.\nPersona\nBuild AI characters, roleplay and share them by link.",
+      "fields": [
+        {
+          "label": "Message",
+          "placeholder": "Message…  (Enter to send · Shift+Enter for newline · drop a .txt/.md file)",
+          "value": ""
+        }
+      ],
+      "menu": {},
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    },
+    {
+      "app": "chat",
+      "width": 390,
+      "colorScheme": "light",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI chat, in your browser"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "emptyState": "Free AI chat, in your browser\n\nStreaming replies, no signup. Each message shows which provider answered. No ads while you chat.\n\nProvider\nAuto (in-browser first, then Pollinations)\nIn-browser model only\nPollinations only\nMy own API key\nPreset\nGeneral assistant\nCode helper\nBrainstorm\nExplain simply\nRewrite / polish\nTranslate\nReady\n.md\n.json\nStart a conversation\n\nFree AI chat, right in your browser. Pick a model, choose a preset, ask anything. Your history stays on this device.\n\nExplain quantum entanglement simply\nWrite a haiku about the aurora\nDebug this Python error\nIdeas for a weekend project\nSend\nFeatures\nIn-browser first\nA small model runs on your device with WebGPU. If it cannot, Pollinations answers. Or use your own API key.\nMarkdown + code\nResponses render as sanitized markdown with fenced code, tables and lists.\nPrivate history\nConversations save on your device. Back them up to your own Google Drive if you choose.\nPresets + export\nJump-start with system-prompt presets. Export any chat as Markdown or JSON.\n\n100% client-side. No upload. No signup. Your chats stay on this device.\n\nChat apps\nChat\nFree multi-turn AI chat with presets, history and export.\nMuse\nAI writing studio for stories, poems, lyrics and essays.\nPersona\nBuild AI characters, roleplay and share them by link.",
+      "fields": [
+        {
+          "label": "Message",
+          "placeholder": "Message…  (Enter to send · Shift+Enter for newline · drop a .txt/.md file)",
+          "value": ""
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": {
+          "tag": "A",
+          "text": "Home"
+        },
+        "closed": true
+      },
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    },
+    {
+      "app": "chat",
+      "width": 390,
+      "colorScheme": "dark",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI chat, in your browser"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "emptyState": "Free AI chat, in your browser\n\nStreaming replies, no signup. Each message shows which provider answered. No ads while you chat.\n\nProvider\nAuto (in-browser first, then Pollinations)\nIn-browser model only\nPollinations only\nMy own API key\nPreset\nGeneral assistant\nCode helper\nBrainstorm\nExplain simply\nRewrite / polish\nTranslate\nReady\n.md\n.json\nStart a conversation\n\nFree AI chat, right in your browser. Pick a model, choose a preset, ask anything. Your history stays on this device.\n\nExplain quantum entanglement simply\nWrite a haiku about the aurora\nDebug this Python error\nIdeas for a weekend project\nSend\nFeatures\nIn-browser first\nA small model runs on your device with WebGPU. If it cannot, Pollinations answers. Or use your own API key.\nMarkdown + code\nResponses render as sanitized markdown with fenced code, tables and lists.\nPrivate history\nConversations save on your device. Back them up to your own Google Drive if you choose.\nPresets + export\nJump-start with system-prompt presets. Export any chat as Markdown or JSON.\n\n100% client-side. No upload. No signup. Your chats stay on this device.\n\nChat apps\nChat\nFree multi-turn AI chat with presets, history and export.\nMuse\nAI writing studio for stories, poems, lyrics and essays.\nPersona\nBuild AI characters, roleplay and share them by link.",
+      "fields": [
+        {
+          "label": "Message",
+          "placeholder": "Message…  (Enter to send · Shift+Enter for newline · drop a .txt/.md file)",
+          "value": ""
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": {
+          "tag": "A",
+          "text": "Home"
+        },
+        "closed": true
+      },
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    },
+    {
+      "app": "muse",
+      "width": 1280,
+      "colorScheme": "light",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI writing studio: stories, poems & lyrics"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "emptyState": "Free AI writing studio: stories, poems & lyrics\n\nGenerate, continue, or rewrite prose in any voice. Runs entirely in your browser: no upload, no signup, no cost.\n\nGenre\nStory\nPoem\nLyrics\nBlog\nEssay\nScreenplay\nTopic / seed\nStyle\n— auto —\nPoetic\nMinimalist\nNoir\nWhimsical\nGothic\nAcademic\nConversational\nShakespearean\nHemingway\nRomantic\nTone\n— auto —\njoyful\nmelancholic\nsuspenseful\nhopeful\nironic\ntender\nurgent\nserene\nLength\nShort\nMedium\nLong\nGenerate\nContinue\nRewrite\nPrompt library (4)\nModel (optional)\n0 words\nPreview\nSave\nExport .md\nNew\nDrafts\n\nNo saved drafts yet. Write something, then Save — it stays in this browser only.\n\nGenres\nStory\nShort fiction & scenes\nPoem\nVerse in any form\nLyrics\nSongs with structure\nBlog\nPosts & articles\nEssay\nArgument & reflection\nScreenplay\nScenes in script form\nAbout Muse\n\nMuse is a free, private AI writing tool for drafting short stories, poetry, song lyrics, blog posts, and essays. Seed a topic and it drafts a passage, hands you the pen to continue, or recasts your text in a chosen style, tuned by genre, tone, and length. A prompt library and saved drafts live only on this device.\n\nOn this page\n\nWriting studio\nGenres\nAbout Muse",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": "a lighthouse keeper, the last night of summer…",
+          "value": ""
+        },
+        {
+          "label": "Writing canvas",
+          "placeholder": "Your page begins here. Pick a genre, seed a topic, and Generate — or just start writing and let the muse Continue.",
+          "value": ""
+        }
+      ],
+      "menu": {},
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodes": [
+            {
+              "target": [
+                ".last\\:border-b-0.border-b[data-slot=\"accordion-item\"]:nth-child(1) > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "app": "muse",
+      "width": 1280,
+      "colorScheme": "dark",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI writing studio: stories, poems & lyrics"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "emptyState": "Free AI writing studio: stories, poems & lyrics\n\nGenerate, continue, or rewrite prose in any voice. Runs entirely in your browser: no upload, no signup, no cost.\n\nGenre\nStory\nPoem\nLyrics\nBlog\nEssay\nScreenplay\nTopic / seed\nStyle\n— auto —\nPoetic\nMinimalist\nNoir\nWhimsical\nGothic\nAcademic\nConversational\nShakespearean\nHemingway\nRomantic\nTone\n— auto —\njoyful\nmelancholic\nsuspenseful\nhopeful\nironic\ntender\nurgent\nserene\nLength\nShort\nMedium\nLong\nGenerate\nContinue\nRewrite\nPrompt library (4)\nModel (optional)\n0 words\nPreview\nSave\nExport .md\nNew\nDrafts\n\nNo saved drafts yet. Write something, then Save — it stays in this browser only.\n\nGenres\nStory\nShort fiction & scenes\nPoem\nVerse in any form\nLyrics\nSongs with structure\nBlog\nPosts & articles\nEssay\nArgument & reflection\nScreenplay\nScenes in script form\nAbout Muse\n\nMuse is a free, private AI writing tool for drafting short stories, poetry, song lyrics, blog posts, and essays. Seed a topic and it drafts a passage, hands you the pen to continue, or recasts your text in a chosen style, tuned by genre, tone, and length. A prompt library and saved drafts live only on this device.\n\nOn this page\n\nWriting studio\nGenres\nAbout Muse",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": "a lighthouse keeper, the last night of summer…",
+          "value": ""
+        },
+        {
+          "label": "Writing canvas",
+          "placeholder": "Your page begins here. Pick a genre, seed a topic, and Generate — or just start writing and let the muse Continue.",
+          "value": ""
+        }
+      ],
+      "menu": {},
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodes": [
+            {
+              "target": [
+                ".last\\:border-b-0.border-b[data-slot=\"accordion-item\"]:nth-child(1) > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "app": "muse",
+      "width": 390,
+      "colorScheme": "light",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI writing studio: stories, poems & lyrics"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "emptyState": "Free AI writing studio: stories, poems & lyrics\n\nGenerate, continue, or rewrite prose in any voice. Runs entirely in your browser: no upload, no signup, no cost.\n\nGenre\nStory\nPoem\nLyrics\nBlog\nEssay\nScreenplay\nTopic / seed\nStyle\n— auto —\nPoetic\nMinimalist\nNoir\nWhimsical\nGothic\nAcademic\nConversational\nShakespearean\nHemingway\nRomantic\nTone\n— auto —\njoyful\nmelancholic\nsuspenseful\nhopeful\nironic\ntender\nurgent\nserene\nLength\nShort\nMedium\nLong\nGenerate\nContinue\nRewrite\nPrompt library (4)\nModel (optional)\n0 words\nPreview\nSave\nExport .md\nNew\nDrafts\n\nNo saved drafts yet. Write something, then Save — it stays in this browser only.\n\nGenres\nStory\nShort fiction & scenes\nPoem\nVerse in any form\nLyrics\nSongs with structure\nBlog\nPosts & articles\nEssay\nArgument & reflection\nScreenplay\nScenes in script form\nAbout Muse\n\nMuse is a free, private AI writing tool for drafting short stories, poetry, song lyrics, blog posts, and essays. Seed a topic and it drafts a passage, hands you the pen to continue, or recasts your text in a chosen style, tuned by genre, tone, and length. A prompt library and saved drafts live only on this device.",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": "a lighthouse keeper, the last night of summer…",
+          "value": ""
+        },
+        {
+          "label": "Writing canvas",
+          "placeholder": "Your page begins here. Pick a genre, seed a topic, and Generate — or just start writing and let the muse Continue.",
+          "value": ""
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": {
+          "tag": "A",
+          "text": "Home"
+        },
+        "closed": true
+      },
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodes": [
+            {
+              "target": [
+                ".last\\:border-b-0.border-b[data-slot=\"accordion-item\"]:nth-child(1) > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "app": "muse",
+      "width": 390,
+      "colorScheme": "dark",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "Free AI writing studio: stories, poems & lyrics"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "emptyState": "Free AI writing studio: stories, poems & lyrics\n\nGenerate, continue, or rewrite prose in any voice. Runs entirely in your browser: no upload, no signup, no cost.\n\nGenre\nStory\nPoem\nLyrics\nBlog\nEssay\nScreenplay\nTopic / seed\nStyle\n— auto —\nPoetic\nMinimalist\nNoir\nWhimsical\nGothic\nAcademic\nConversational\nShakespearean\nHemingway\nRomantic\nTone\n— auto —\njoyful\nmelancholic\nsuspenseful\nhopeful\nironic\ntender\nurgent\nserene\nLength\nShort\nMedium\nLong\nGenerate\nContinue\nRewrite\nPrompt library (4)\nModel (optional)\n0 words\nPreview\nSave\nExport .md\nNew\nDrafts\n\nNo saved drafts yet. Write something, then Save — it stays in this browser only.\n\nGenres\nStory\nShort fiction & scenes\nPoem\nVerse in any form\nLyrics\nSongs with structure\nBlog\nPosts & articles\nEssay\nArgument & reflection\nScreenplay\nScenes in script form\nAbout Muse\n\nMuse is a free, private AI writing tool for drafting short stories, poetry, song lyrics, blog posts, and essays. Seed a topic and it drafts a passage, hands you the pen to continue, or recasts your text in a chosen style, tuned by genre, tone, and length. A prompt library and saved drafts live only on this device.",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": "a lighthouse keeper, the last night of summer…",
+          "value": ""
+        },
+        {
+          "label": "Writing canvas",
+          "placeholder": "Your page begins here. Pick a genre, seed a topic, and Generate — or just start writing and let the muse Continue.",
+          "value": ""
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": {
+          "tag": "A",
+          "text": "Home"
+        },
+        "closed": true
+      },
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "description": "Ensure the order of headings is semantically correct",
+          "nodes": [
+            {
+              "target": [
+                ".last\\:border-b-0.border-b[data-slot=\"accordion-item\"]:nth-child(1) > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "app": "persona",
+      "width": 1280,
+      "colorScheme": "light",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "AI character chat for roleplay"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "emptyState": "AI character chat for roleplay\n\nBuild an AI character with a name, personality, voice and opening scene, then roleplay in a streaming speech-bubble chat. Save your cast locally and share a character by link. Free, no signup, no upload. Everything runs in your browser.\n\nPersona builder\nStreaming roleplay\nShare by link\nTry a starter character\nNew character\nImport\n\nThese are examples. Chat with one, or hit New character to build your own. Everything stays in your browser.\n\n🐋\nOrin the Sky-Whale\n\nancient cloud-dwelling whale who speaks in gentle riddles\n\nwise\nserene\ncurious\nkind\nChat\n🕵️\nVera Sable\n\nrazor-sharp noir detective who misses nothing\n\nobservant\nsardonic\nrelentless\nguarded\nChat\n🤖\nPIP-3000\n\nover-enthusiastic little repair robot who LOVES helping\n\ncheerful\nliteral\nloyal\nanxious\nChat\nHow it works\nCreate a character with traits, a voice, an opening line and a scene.\nChat: the character replies in role via @chirag127/oz-ai (g4f, multi-provider failover, no key).\nSave to your browser (IndexedDB). Export or import as JSON anytime.\nShare: the whole character is packed into the link with LZ-string. Nothing leaves your device otherwise.\n\nOn this page\n\nCharacters\nHow it works",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "menu": {},
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    },
+    {
+      "app": "persona",
+      "width": 1280,
+      "colorScheme": "dark",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "AI character chat for roleplay"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "emptyState": "AI character chat for roleplay\n\nBuild an AI character with a name, personality, voice and opening scene, then roleplay in a streaming speech-bubble chat. Save your cast locally and share a character by link. Free, no signup, no upload. Everything runs in your browser.\n\nPersona builder\nStreaming roleplay\nShare by link\nTry a starter character\nNew character\nImport\n\nThese are examples. Chat with one, or hit New character to build your own. Everything stays in your browser.\n\n🐋\nOrin the Sky-Whale\n\nancient cloud-dwelling whale who speaks in gentle riddles\n\nwise\nserene\ncurious\nkind\nChat\n🕵️\nVera Sable\n\nrazor-sharp noir detective who misses nothing\n\nobservant\nsardonic\nrelentless\nguarded\nChat\n🤖\nPIP-3000\n\nover-enthusiastic little repair robot who LOVES helping\n\ncheerful\nliteral\nloyal\nanxious\nChat\nHow it works\nCreate a character with traits, a voice, an opening line and a scene.\nChat: the character replies in role via @chirag127/oz-ai (g4f, multi-provider failover, no key).\nSave to your browser (IndexedDB). Export or import as JSON anytime.\nShare: the whole character is packed into the link with LZ-string. Nothing leaves your device otherwise.\n\nOn this page\n\nCharacters\nHow it works",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "menu": {},
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    },
+    {
+      "app": "persona",
+      "width": 390,
+      "colorScheme": "light",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "AI character chat for roleplay"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "emptyState": "AI character chat for roleplay\n\nBuild an AI character with a name, personality, voice and opening scene, then roleplay in a streaming speech-bubble chat. Save your cast locally and share a character by link. Free, no signup, no upload. Everything runs in your browser.\n\nPersona builder\nStreaming roleplay\nShare by link\nTry a starter character\nNew character\nImport\n\nThese are examples. Chat with one, or hit New character to build your own. Everything stays in your browser.\n\n🐋\nOrin the Sky-Whale\n\nancient cloud-dwelling whale who speaks in gentle riddles\n\nwise\nserene\ncurious\nkind\nChat\n🕵️\nVera Sable\n\nrazor-sharp noir detective who misses nothing\n\nobservant\nsardonic\nrelentless\nguarded\nChat\n🤖\nPIP-3000\n\nover-enthusiastic little repair robot who LOVES helping\n\ncheerful\nliteral\nloyal\nanxious\nChat\nHow it works\nCreate a character with traits, a voice, an opening line and a scene.\nChat: the character replies in role via @chirag127/oz-ai (g4f, multi-provider failover, no key).\nSave to your browser (IndexedDB). Export or import as JSON anytime.\nShare: the whole character is packed into the link with LZ-string. Nothing leaves your device otherwise.",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": {
+          "tag": "A",
+          "text": "Home"
+        },
+        "closed": true
+      },
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    },
+    {
+      "app": "persona",
+      "width": 390,
+      "colorScheme": "dark",
+      "status": 200,
+      "errors": [],
+      "blocked": [],
+      "headings": [
+        "AI character chat for roleplay"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "emptyState": "AI character chat for roleplay\n\nBuild an AI character with a name, personality, voice and opening scene, then roleplay in a streaming speech-bubble chat. Save your cast locally and share a character by link. Free, no signup, no upload. Everything runs in your browser.\n\nPersona builder\nStreaming roleplay\nShare by link\nTry a starter character\nNew character\nImport\n\nThese are examples. Chat with one, or hit New character to build your own. Everything stays in your browser.\n\n🐋\nOrin the Sky-Whale\n\nancient cloud-dwelling whale who speaks in gentle riddles\n\nwise\nserene\ncurious\nkind\nChat\n🕵️\nVera Sable\n\nrazor-sharp noir detective who misses nothing\n\nobservant\nsardonic\nrelentless\nguarded\nChat\n🤖\nPIP-3000\n\nover-enthusiastic little repair robot who LOVES helping\n\ncheerful\nliteral\nloyal\nanxious\nChat\nHow it works\nCreate a character with traits, a voice, an opening line and a scene.\nChat: the character replies in role via @chirag127/oz-ai (g4f, multi-provider failover, no key).\nSave to your browser (IndexedDB). Export or import as JSON anytime.\nShare: the whole character is packed into the link with LZ-string. Nothing leaves your device otherwise.",
+      "fields": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": {
+          "tag": "A",
+          "text": "Home"
+        },
+        "closed": true
+      },
+      "search": {
+        "available": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "empty": "No results.\nClose",
+        "restored": true
+      },
+      "axe": []
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 89
+    }
+  ],
+  "cleanup": true
+}

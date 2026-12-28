@@ -1,0 +1,1653 @@
+{
+  "results": [
+    {
+      "name": "oriz-tools-web-dev-json",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "JSON formatter, validator and converter"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "On this page\n\nJSON studio\nEverything runs in your tab\n\nStudio tools\n\nFormat and validate\nTree viewer\nJSONPath\nJSON to CSV\nDiff\n\njson.oriz.in · client-side\n\nJSON formatter, validator and converter\n\nFormat, validate, explore, query, diff, and convert JSON. Every byte stays in your browser. No upload. No signup.\n\nBeautify\nMinify\nValidate\nTree viewer\nJSONPath\nJSON ↔ CSV\nDiff\nSort keys\nFormat / Validate\nTree\nJSONPath\nJSON ↔ CSV\nDiff\nAI\nINPUT JSON\nSample\nOpen file\nClear\nWaiting for input\nFormat, minify, sort\nINDENT\n2 spaces\n4 spaces\nTab\nBeautify\nMinify\nSort keys A→Z\nSort Z→A\nPaste or drop JSON to begin.\nEverything runs in your tab\nPrivate by design\n\nParsing, diffing, and conversion use the browser's native engine. Nothing is transmitted.\n\nFast first paint\n\nStatic HTML + tiny React island. Heavy bits (JSONPath) load only when you use them.\n\nDeep tree view\n\nOrganic branch connectors, collapse-all, and a per-node expand for large payloads.\n\nOptional AI\n\nExplain a structure, infer a schema, or generate sample JSON. Falls back gracefully.",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "Paste JSON, drop a file, or click Sample…",
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizJSON"
+        },
+        {
+          "tag": "A",
+          "label": "Studio"
+        },
+        {
+          "tag": "A",
+          "label": "GitHub"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "A",
+          "label": "JSON studio"
+        },
+        {
+          "tag": "A",
+          "label": "Everything runs in your tab"
+        }
+      ],
+      "menu": {
+        "count": 0
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-web-dev-json",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "JSON formatter, validator and converter"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "On this page\n\nJSON studio\nEverything runs in your tab\n\nStudio tools\n\nFormat and validate\nTree viewer\nJSONPath\nJSON to CSV\nDiff\n\njson.oriz.in · client-side\n\nJSON formatter, validator and converter\n\nFormat, validate, explore, query, diff, and convert JSON. Every byte stays in your browser. No upload. No signup.\n\nBeautify\nMinify\nValidate\nTree viewer\nJSONPath\nJSON ↔ CSV\nDiff\nSort keys\nFormat / Validate\nTree\nJSONPath\nJSON ↔ CSV\nDiff\nAI\nINPUT JSON\nSample\nOpen file\nClear\nWaiting for input\nFormat, minify, sort\nINDENT\n2 spaces\n4 spaces\nTab\nBeautify\nMinify\nSort keys A→Z\nSort Z→A\nPaste or drop JSON to begin.\nEverything runs in your tab\nPrivate by design\n\nParsing, diffing, and conversion use the browser's native engine. Nothing is transmitted.\n\nFast first paint\n\nStatic HTML + tiny React island. Heavy bits (JSONPath) load only when you use them.\n\nDeep tree view\n\nOrganic branch connectors, collapse-all, and a per-node expand for large payloads.\n\nOptional AI\n\nExplain a structure, infer a schema, or generate sample JSON. Falls back gracefully.",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "Paste JSON, drop a file, or click Sample…",
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizJSON"
+        },
+        {
+          "tag": "A",
+          "label": "Studio"
+        },
+        {
+          "tag": "A",
+          "label": "GitHub"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "A",
+          "label": "JSON studio"
+        },
+        {
+          "tag": "A",
+          "label": "Everything runs in your tab"
+        }
+      ],
+      "menu": {
+        "count": 0
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-web-dev-json",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "JSON formatter, validator and converter"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "Tools and contents\n\njson.oriz.in · client-side\n\nJSON formatter, validator and converter\n\nFormat, validate, explore, query, diff, and convert JSON. Every byte stays in your browser. No upload. No signup.\n\nBeautify\nMinify\nValidate\nTree viewer\nJSONPath\nJSON ↔ CSV\nDiff\nSort keys\nFormat / Validate\nTree\nJSONPath\nJSON ↔ CSV\nDiff\nAI\nINPUT JSON\nSample\nOpen file\nClear\nWaiting for input\nFormat, minify, sort\nINDENT\n2 spaces\n4 spaces\nTab\nBeautify\nMinify\nSort keys A→Z\nSort Z→A\nPaste or drop JSON to begin.\nEverything runs in your tab\nPrivate by design\n\nParsing, diffing, and conversion use the browser's native engine. Nothing is transmitted.\n\nFast first paint\n\nStatic HTML + tiny React island. Heavy bits (JSONPath) load only when you use them.\n\nDeep tree view\n\nOrganic branch connectors, collapse-all, and a per-node expand for large payloads.\n\nOptional AI\n\nExplain a structure, infer a schema, or generate sample JSON. Falls back gracefully.",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "Paste JSON, drop a file, or click Sample…",
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizJSON"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Tools and contents"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Format / Validate"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Sample"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-web-dev-json",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "JSON formatter, validator and converter"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "Tools and contents\n\njson.oriz.in · client-side\n\nJSON formatter, validator and converter\n\nFormat, validate, explore, query, diff, and convert JSON. Every byte stays in your browser. No upload. No signup.\n\nBeautify\nMinify\nValidate\nTree viewer\nJSONPath\nJSON ↔ CSV\nDiff\nSort keys\nFormat / Validate\nTree\nJSONPath\nJSON ↔ CSV\nDiff\nAI\nINPUT JSON\nSample\nOpen file\nClear\nWaiting for input\nFormat, minify, sort\nINDENT\n2 spaces\n4 spaces\nTab\nBeautify\nMinify\nSort keys A→Z\nSort Z→A\nPaste or drop JSON to begin.\nEverything runs in your tab\nPrivate by design\n\nParsing, diffing, and conversion use the browser's native engine. Nothing is transmitted.\n\nFast first paint\n\nStatic HTML + tiny React island. Heavy bits (JSONPath) load only when you use them.\n\nDeep tree view\n\nOrganic branch connectors, collapse-all, and a per-node expand for large payloads.\n\nOptional AI\n\nExplain a structure, infer a schema, or generate sample JSON. Falls back gracefully.",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "Paste JSON, drop a file, or click Sample…",
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizJSON"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Tools and contents"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Format / Validate"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Sample"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-text-md",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Markdown editor",
+        "#Welcome to the Markdown Studio"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "Markdown editor\n\nA free split-screen editor for GitHub-Flavored Markdown with live preview, syntax highlighting, auto table of contents, HTML export and print-to-PDF. No upload, no signup, autosaves locally.\n\nsplit\neditor\npreview\nfocus\ntoc\nai\n141 words · 794 chars · ~1 min\nsaved\n.md\n.html\nprint → pdf\nclear\nWRITE\nREAD\n#\nWelcome to the Markdown Studio\n\nA calm, split-screen place to write. Everything runs in your browser — nothing is uploaded.\n\n#\nFeatures\nLive GitHub-Flavored Markdown preview\nSyntax-highlighted code blocks\nAuto table of contents from your headings\nExport to standalone HTML or print to PDF\nFocus mode dims everything but the current line\nAutosaves to localStorage\n#\nA code block\nfunction greet(name) {\n  return `Hello, ${name}!`\n}\nconsole.log(greet('world'))\n#\nA table\nTool\tRuns where\tUploads?\nMarkdown Studio\tYour browser\tNever\n#\nTask list\n Write in markdown\n Preview instantly\n Ship it\n\n\"The palest ink is better than the best memory.\"\n\nStart typing on the left. Your words appear on the right.",
+      "inputs": [
+        {
+          "label": "Markdown source",
+          "placeholder": "# Start writing…\n\nDrop a .md file here, or just type. GitHub-Flavored Markdown supported.",
+          "value": "# Welcome to the Markdown Studio\n\nA calm, **split-screen** place to write. Everything runs in your browser — nothing is uploaded.\n\n## Features\n\n- Live GitHub-Flavored Markdown preview\n- Syntax-highlighted code blocks\n- Auto **table of contents** from your headings\n- Export to standalone HTML or print to PDF\n- Focus mode dims everything but the current line\n- Autosaves to `localStorage`\n\n## A code block\n\n```js\nfunction greet(name) {\n  return `Hello, ${name}!`\n}\nconsole.log(greet('world'))\n```\n\n## A table\n\n| Tool | Runs where | Uploads? |\n| --- | --- | --- |\n| Markdown Studio | Your browser | Never |\n\n## Task list\n\n- [x] Write in markdown\n- [x] Preview instantly\n- [ ] Ship it\n\n> \"The palest ink is better than the best memory.\"\n\nStart typing on the left. Your words appear on the right.\n"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".md-pane--editor > .md-pane__label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.51 (foreground color: #94a0b0, background color: #f7f9fc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".md-pane--preview > .md-pane__label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.58 (foreground color: #97a2b1, background color: #ffffff, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "li:nth-child(1) > input"
+              ],
+              "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                "li:nth-child(2) > input"
+              ],
+              "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                "li:nth-child(3) > input"
+              ],
+              "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizMarkdown"
+        },
+        {
+          "tag": "A",
+          "label": "Studio"
+        },
+        {
+          "tag": "A",
+          "label": "Source"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "split"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "editor"
+        }
+      ],
+      "menu": {
+        "count": 0
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-text-md",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Markdown editor",
+        "#Welcome to the Markdown Studio"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "Markdown editor\n\nA free split-screen editor for GitHub-Flavored Markdown with live preview, syntax highlighting, auto table of contents, HTML export and print-to-PDF. No upload, no signup, autosaves locally.\n\nsplit\neditor\npreview\nfocus\ntoc\nai\n141 words · 794 chars · ~1 min\nsaved\n.md\n.html\nprint → pdf\nclear\nWRITE\nREAD\n#\nWelcome to the Markdown Studio\n\nA calm, split-screen place to write. Everything runs in your browser — nothing is uploaded.\n\n#\nFeatures\nLive GitHub-Flavored Markdown preview\nSyntax-highlighted code blocks\nAuto table of contents from your headings\nExport to standalone HTML or print to PDF\nFocus mode dims everything but the current line\nAutosaves to localStorage\n#\nA code block\nfunction greet(name) {\n  return `Hello, ${name}!`\n}\nconsole.log(greet('world'))\n#\nA table\nTool\tRuns where\tUploads?\nMarkdown Studio\tYour browser\tNever\n#\nTask list\n Write in markdown\n Preview instantly\n Ship it\n\n\"The palest ink is better than the best memory.\"\n\nStart typing on the left. Your words appear on the right.",
+      "inputs": [
+        {
+          "label": "Markdown source",
+          "placeholder": "# Start writing…\n\nDrop a .md file here, or just type. GitHub-Flavored Markdown supported.",
+          "value": "# Welcome to the Markdown Studio\n\nA calm, **split-screen** place to write. Everything runs in your browser — nothing is uploaded.\n\n## Features\n\n- Live GitHub-Flavored Markdown preview\n- Syntax-highlighted code blocks\n- Auto **table of contents** from your headings\n- Export to standalone HTML or print to PDF\n- Focus mode dims everything but the current line\n- Autosaves to `localStorage`\n\n## A code block\n\n```js\nfunction greet(name) {\n  return `Hello, ${name}!`\n}\nconsole.log(greet('world'))\n```\n\n## A table\n\n| Tool | Runs where | Uploads? |\n| --- | --- | --- |\n| Markdown Studio | Your browser | Never |\n\n## Task list\n\n- [x] Write in markdown\n- [x] Preview instantly\n- [ ] Ship it\n\n> \"The palest ink is better than the best memory.\"\n\nStart typing on the left. Your words appear on the right.\n"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".md-pane--editor > .md-pane__label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.49 (foreground color: #748194, background color: #101827, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".md-pane--preview > .md-pane__label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #77869b, background color: #182438, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "li:nth-child(1) > input"
+              ],
+              "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                "li:nth-child(2) > input"
+              ],
+              "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            },
+            {
+              "target": [
+                "li:nth-child(3) > input"
+              ],
+              "summary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizMarkdown"
+        },
+        {
+          "tag": "A",
+          "label": "Studio"
+        },
+        {
+          "tag": "A",
+          "label": "Source"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "split"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "editor"
+        }
+      ],
+      "menu": {
+        "count": 0
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-text-md",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Markdown editor",
+        "#Welcome to the Markdown Studio"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "Markdown editor\n\nA free split-screen editor for GitHub-Flavored Markdown with live preview, syntax highlighting, auto table of contents, HTML export and print-to-PDF. No upload, no signup, autosaves locally.\n\nsplit\neditor\npreview\nfocus\ntoc\nai\nsaved\n.md\n.html\nprint → pdf\nclear\nWRITE",
+      "inputs": [
+        {
+          "label": "Markdown source",
+          "placeholder": "# Start writing…\n\nDrop a .md file here, or just type. GitHub-Flavored Markdown supported.",
+          "value": "# Welcome to the Markdown Studio\n\nA calm, **split-screen** place to write. Everything runs in your browser — nothing is uploaded.\n\n## Features\n\n- Live GitHub-Flavored Markdown preview\n- Syntax-highlighted code blocks\n- Auto **table of contents** from your headings\n- Export to standalone HTML or print to PDF\n- Focus mode dims everything but the current line\n- Autosaves to `localStorage`\n\n## A code block\n\n```js\nfunction greet(name) {\n  return `Hello, ${name}!`\n}\nconsole.log(greet('world'))\n```\n\n## A table\n\n| Tool | Runs where | Uploads? |\n| --- | --- | --- |\n| Markdown Studio | Your browser | Never |\n\n## Task list\n\n- [x] Write in markdown\n- [x] Preview instantly\n- [ ] Ship it\n\n> \"The palest ink is better than the best memory.\"\n\nStart typing on the left. Your words appear on the right.\n"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".md-pane--editor > .md-pane__label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.51 (foreground color: #94a0b0, background color: #f7f9fc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizMarkdown"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "split"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "editor"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "preview"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-text-md",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Markdown editor",
+        "#Welcome to the Markdown Studio"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "Markdown editor\n\nA free split-screen editor for GitHub-Flavored Markdown with live preview, syntax highlighting, auto table of contents, HTML export and print-to-PDF. No upload, no signup, autosaves locally.\n\nsplit\neditor\npreview\nfocus\ntoc\nai\nsaved\n.md\n.html\nprint → pdf\nclear\nWRITE",
+      "inputs": [
+        {
+          "label": "Markdown source",
+          "placeholder": "# Start writing…\n\nDrop a .md file here, or just type. GitHub-Flavored Markdown supported.",
+          "value": "# Welcome to the Markdown Studio\n\nA calm, **split-screen** place to write. Everything runs in your browser — nothing is uploaded.\n\n## Features\n\n- Live GitHub-Flavored Markdown preview\n- Syntax-highlighted code blocks\n- Auto **table of contents** from your headings\n- Export to standalone HTML or print to PDF\n- Focus mode dims everything but the current line\n- Autosaves to `localStorage`\n\n## A code block\n\n```js\nfunction greet(name) {\n  return `Hello, ${name}!`\n}\nconsole.log(greet('world'))\n```\n\n## A table\n\n| Tool | Runs where | Uploads? |\n| --- | --- | --- |\n| Markdown Studio | Your browser | Never |\n\n## Task list\n\n- [x] Write in markdown\n- [x] Preview instantly\n- [ ] Ship it\n\n> \"The palest ink is better than the best memory.\"\n\nStart typing on the left. Your words appear on the right.\n"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "on"
+        }
+      ],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".md-pane--editor > .md-pane__label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.49 (foreground color: #748194, background color: #101827, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizMarkdown"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "split"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "editor"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "preview"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-security-hash",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free hash generator"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "Free hash generator\n\nSHA-1/256/384/512, HMAC, base64 & hex, random bytes, a password generator, and UUIDs, computed locally with the Web Crypto API. No upload, no server, no signup.\n\nHASH\nHMAC\nBASE64/HEX\nRANDOM\nHash · SHA-1 / 256 / 384 / 512\nMessage\nDrop a file or click to hash bytes (never uploaded)\nhex\nbase64\nexplain choice (AI)",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "Type text to hash, or drop a file below",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizHash"
+        },
+        {
+          "tag": "A",
+          "label": "Source"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "A",
+          "label": "Hash"
+        },
+        {
+          "tag": "A",
+          "label": "HMAC"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Hash",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-security-hash",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free hash generator"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "Free hash generator\n\nSHA-1/256/384/512, HMAC, base64 & hex, random bytes, a password generator, and UUIDs, computed locally with the Web Crypto API. No upload, no server, no signup.\n\nHASH\nHMAC\nBASE64/HEX\nRANDOM\nHash · SHA-1 / 256 / 384 / 512\nMessage\nDrop a file or click to hash bytes (never uploaded)\nhex\nbase64\nexplain choice (AI)",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "Type text to hash, or drop a file below",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizHash"
+        },
+        {
+          "tag": "A",
+          "label": "Source"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "A",
+          "label": "Hash"
+        },
+        {
+          "tag": "A",
+          "label": "HMAC"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Hash",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-security-hash",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free hash generator"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "Free hash generator\n\nSHA-1/256/384/512, HMAC, base64 & hex, random bytes, a password generator, and UUIDs, computed locally with the Web Crypto API. No upload, no server, no signup.\n\nHASH\nHMAC\nBASE64/HEX\nRANDOM\nHash · SHA-1 / 256 / 384 / 512\nMessage\nDrop a file or click to hash bytes (never uploaded)\nhex\nbase64\nexplain choice (AI)",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "Type text to hash, or drop a file below",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizHash"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "HASH"
+        },
+        {
+          "tag": "DIV",
+          "label": "Hash · SHA-1 / 256 / 384 / 512MessageDrop a file or click to hash bytes (never u"
+        },
+        {
+          "tag": "TEXTAREA",
+          "label": ""
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-security-hash",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free hash generator"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "Free hash generator\n\nSHA-1/256/384/512, HMAC, base64 & hex, random bytes, a password generator, and UUIDs, computed locally with the Web Crypto API. No upload, no server, no signup.\n\nHASH\nHMAC\nBASE64/HEX\nRANDOM\nHash · SHA-1 / 256 / 384 / 512\nMessage\nDrop a file or click to hash bytes (never uploaded)\nhex\nbase64\nexplain choice (AI)",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "Type text to hash, or drop a file below",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizHash"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "HASH"
+        },
+        {
+          "tag": "DIV",
+          "label": "Hash · SHA-1 / 256 / 384 / 512MessageDrop a file or click to hash bytes (never u"
+        },
+        {
+          "tag": "TEXTAREA",
+          "label": ""
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-generators-qr",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free QR Code Generator & Scanner"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "On this page\n\nQR studio\nSupported QR types\nFeatures\nHow it works\nFAQs\n\nQR generators\n\nText QR code\nURL QR code\nWi-Fi QR code\nContact QR code\nUPI QR code\nEmail QR code\nSMS QR code\n\nScanner\n\nCamera & image scanner\nFree QR Code Generator & Scanner\n\nMake QR codes for links, Wi-Fi, contacts, UPI, email & SMS, then scan any code with your camera. Manual generation and scanning stay on-device, with no signup. Optional AI auto-fill sends your prompt to external AI providers.\n\nGenerate\nScan\n\nLive preview updates as you type.\n\nDescribe it with AI (optional)\nAuto-fill\n\nAuto-fill sends only this prompt to external AI providers. Do not enter passwords or personal information. Manual generation and scanning stay on-device.\n\nQR content type\n\nText\nURL\nWi-Fi\nContact\nUPI\nEmail\nSMS\nURL\nStyle & robustness\nInk color\nPaper color\nRobustness\nLow (7%)\nMedium (15%)\nHigh (25%)\nMax (30%, logo-safe)\nAdd center logo\n\n15 of 2331 bytes used at robustness M\n\nDownload PNG\nDownload SVG\nEncoded payload\nSupported QR types\nWeb\nURL QR Code\nLink straight to websites, menus, docs, or landing pages with automatic https normalization.\nNetwork\nWi-Fi QR Code\nShare WPA/WPA2, WEP, or open guest networks with SSID, password, and hidden flag.\nPeople\nContact (vCard) QR\nBuild a vCard 3.0 contact card with name, company, title, phone, email, website, and address.\nPayments\nUPI Payment QR\nGenerate BharatQR / UPI payment links with VPA, payee name, optional INR amount, and note.\nMessaging\nEmail QR Code\nPre-fill recipient, subject line, and message body in any mail client using mailto links.\nMessaging\nSMS QR Code\nOpen the default messaging app with phone number and pre-filled SMS text via SMSTO.\nGeneral\nPlain Text QR Code\nEncode arbitrary text, notes, serial numbers, or short instructions directly into a QR code.\nBuilt for speed and privacy\nDesign\nCustom colors & logo\nPick any ink and paper colors, choose error-correction level up to Max, and overlay a center logo.\nScanner\nScan on-device\nUse your live camera or drag and drop an image file. Decoding runs locally in your browser with jsQR.\nExport\nPNG & crisp SVG\nDownload high-resolution 512px PNG images or infinite-scale vector SVG files ready for print.\nPrivacy\nPrivate & free\nManual generation and scanning stay on-device, with no accounts or watermarks. Optional AI auto-fill sends your prompt to external AI providers.\nHow it works\nStep 1\nPick a QR type or describe it\nChoose URL, Wi-Fi, Contact, UPI, Email, SMS, or Text, or type a plain sentence for AI auto-fill.\nStep 2\nStyle ink, paper, and logo\nAdjust foreground and background colors, pick error correction, and optionally add a center logo.\nStep 3\nDownload or scan anytime\nSave as PNG or SVG, or switch to the Scan tab to decode codes from your camera or any image.\nFrequently asked questions\nDoes Oriz QR upload my Wi-Fi password, UPI ID, or contact details?\nDo these QR codes expire or have scan limits?\nWhat robustness level should I use with a logo?\nWhich format should I download for printing?",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "e.g. \"a URL code for https://example.com\"",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "https://oriz.in",
+          "value": "https://oriz.in"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#0a0a0a"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#ffffff"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r53R_5_-trigger-generate"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_5_-content-generate\""
+            },
+            {
+              "target": [
+                "#radix-_r53R_96_-trigger-url"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_96_-content-url\""
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": [
+            {
+              "target": [
+                ".rounded-lg.bg-background[data-slot=\"accordion\"] > .last\\:border-b-0.border-b[data-slot=\"accordion-item\"] > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizQR"
+        },
+        {
+          "tag": "A",
+          "label": "Generator"
+        },
+        {
+          "tag": "A",
+          "label": "QR Types"
+        },
+        {
+          "tag": "A",
+          "label": "How it works"
+        },
+        {
+          "tag": "A",
+          "label": "FAQs"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "URL QR Code",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-generators-qr",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free QR Code Generator & Scanner"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "On this page\n\nQR studio\nSupported QR types\nFeatures\nHow it works\nFAQs\n\nQR generators\n\nText QR code\nURL QR code\nWi-Fi QR code\nContact QR code\nUPI QR code\nEmail QR code\nSMS QR code\n\nScanner\n\nCamera & image scanner\nFree QR Code Generator & Scanner\n\nMake QR codes for links, Wi-Fi, contacts, UPI, email & SMS, then scan any code with your camera. Manual generation and scanning stay on-device, with no signup. Optional AI auto-fill sends your prompt to external AI providers.\n\nGenerate\nScan\n\nLive preview updates as you type.\n\nDescribe it with AI (optional)\nAuto-fill\n\nAuto-fill sends only this prompt to external AI providers. Do not enter passwords or personal information. Manual generation and scanning stay on-device.\n\nQR content type\n\nText\nURL\nWi-Fi\nContact\nUPI\nEmail\nSMS\nURL\nStyle & robustness\nInk color\nPaper color\nRobustness\nLow (7%)\nMedium (15%)\nHigh (25%)\nMax (30%, logo-safe)\nAdd center logo\n\n15 of 2331 bytes used at robustness M\n\nDownload PNG\nDownload SVG\nEncoded payload\nSupported QR types\nWeb\nURL QR Code\nLink straight to websites, menus, docs, or landing pages with automatic https normalization.\nNetwork\nWi-Fi QR Code\nShare WPA/WPA2, WEP, or open guest networks with SSID, password, and hidden flag.\nPeople\nContact (vCard) QR\nBuild a vCard 3.0 contact card with name, company, title, phone, email, website, and address.\nPayments\nUPI Payment QR\nGenerate BharatQR / UPI payment links with VPA, payee name, optional INR amount, and note.\nMessaging\nEmail QR Code\nPre-fill recipient, subject line, and message body in any mail client using mailto links.\nMessaging\nSMS QR Code\nOpen the default messaging app with phone number and pre-filled SMS text via SMSTO.\nGeneral\nPlain Text QR Code\nEncode arbitrary text, notes, serial numbers, or short instructions directly into a QR code.\nBuilt for speed and privacy\nDesign\nCustom colors & logo\nPick any ink and paper colors, choose error-correction level up to Max, and overlay a center logo.\nScanner\nScan on-device\nUse your live camera or drag and drop an image file. Decoding runs locally in your browser with jsQR.\nExport\nPNG & crisp SVG\nDownload high-resolution 512px PNG images or infinite-scale vector SVG files ready for print.\nPrivacy\nPrivate & free\nManual generation and scanning stay on-device, with no accounts or watermarks. Optional AI auto-fill sends your prompt to external AI providers.\nHow it works\nStep 1\nPick a QR type or describe it\nChoose URL, Wi-Fi, Contact, UPI, Email, SMS, or Text, or type a plain sentence for AI auto-fill.\nStep 2\nStyle ink, paper, and logo\nAdjust foreground and background colors, pick error correction, and optionally add a center logo.\nStep 3\nDownload or scan anytime\nSave as PNG or SVG, or switch to the Scan tab to decode codes from your camera or any image.\nFrequently asked questions\nDoes Oriz QR upload my Wi-Fi password, UPI ID, or contact details?\nDo these QR codes expire or have scan limits?\nWhat robustness level should I use with a logo?\nWhich format should I download for printing?",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "e.g. \"a URL code for https://example.com\"",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "https://oriz.in",
+          "value": "https://oriz.in"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#0a0a0a"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#ffffff"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r53R_5_-trigger-generate"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_5_-content-generate\""
+            },
+            {
+              "target": [
+                "#radix-_r53R_96_-trigger-url"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_96_-content-url\""
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": [
+            {
+              "target": [
+                ".rounded-lg.bg-background[data-slot=\"accordion\"] > .last\\:border-b-0.border-b[data-slot=\"accordion-item\"] > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizQR"
+        },
+        {
+          "tag": "A",
+          "label": "Generator"
+        },
+        {
+          "tag": "A",
+          "label": "QR Types"
+        },
+        {
+          "tag": "A",
+          "label": "How it works"
+        },
+        {
+          "tag": "A",
+          "label": "FAQs"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "URL QR Code",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-generators-qr",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free QR Code Generator & Scanner"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "defaults": "Contents and QR types\nFree QR Code Generator & Scanner\n\nMake QR codes for links, Wi-Fi, contacts, UPI, email & SMS, then scan any code with your camera. Manual generation and scanning stay on-device, with no signup. Optional AI auto-fill sends your prompt to external AI providers.\n\nGenerate\nScan\n\nLive preview updates as you type.\n\nDescribe it with AI (optional)\nAuto-fill\n\nAuto-fill sends only this prompt to external AI providers. Do not enter passwords or personal information. Manual generation and scanning stay on-device.\n\nQR content type\n\nText\nURL\nWi-Fi\nContact\nUPI\nEmail\nSMS\nURL\nStyle & robustness\nInk color\nPaper color\nRobustness\nLow (7%)\nMedium (15%)\nHigh (25%)\nMax (30%, logo-safe)\nAdd center logo\n\n15 of 2331 bytes used at robustness M\n\nDownload PNG\nDownload SVG\nEncoded payload\nSupported QR types\nWeb\nURL QR Code\nLink straight to websites, menus, docs, or landing pages with automatic https normalization.\nNetwork\nWi-Fi QR Code\nShare WPA/WPA2, WEP, or open guest networks with SSID, password, and hidden flag.\nPeople\nContact (vCard) QR\nBuild a vCard 3.0 contact card with name, company, title, phone, email, website, and address.\nPayments\nUPI Payment QR\nGenerate BharatQR / UPI payment links with VPA, payee name, optional INR amount, and note.\nMessaging\nEmail QR Code\nPre-fill recipient, subject line, and message body in any mail client using mailto links.\nMessaging\nSMS QR Code\nOpen the default messaging app with phone number and pre-filled SMS text via SMSTO.\nGeneral\nPlain Text QR Code\nEncode arbitrary text, notes, serial numbers, or short instructions directly into a QR code.\nBuilt for speed and privacy\nDesign\nCustom colors & logo\nPick any ink and paper colors, choose error-correction level up to Max, and overlay a center logo.\nScanner\nScan on-device\nUse your live camera or drag and drop an image file. Decoding runs locally in your browser with jsQR.\nExport\nPNG & crisp SVG\nDownload high-resolution 512px PNG images or infinite-scale vector SVG files ready for print.\nPrivacy\nPrivate & free\nManual generation and scanning stay on-device, with no accounts or watermarks. Optional AI auto-fill sends your prompt to external AI providers.\nHow it works\nStep 1\nPick a QR type or describe it\nChoose URL, Wi-Fi, Contact, UPI, Email, SMS, or Text, or type a plain sentence for AI auto-fill.\nStep 2\nStyle ink, paper, and logo\nAdjust foreground and background colors, pick error correction, and optionally add a center logo.\nStep 3\nDownload or scan anytime\nSave as PNG or SVG, or switch to the Scan tab to decode codes from your camera or any image.\nFrequently asked questions\nDoes Oriz QR upload my Wi-Fi password, UPI ID, or contact details?\nDo these QR codes expire or have scan limits?\nWhat robustness level should I use with a logo?\nWhich format should I download for printing?",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "e.g. \"a URL code for https://example.com\"",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "https://oriz.in",
+          "value": "https://oriz.in"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#0a0a0a"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#ffffff"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r53R_5_-trigger-generate"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_5_-content-generate\""
+            },
+            {
+              "target": [
+                "#radix-_r53R_96_-trigger-url"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_96_-content-url\""
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": [
+            {
+              "target": [
+                ".rounded-lg.bg-background[data-slot=\"accordion\"] > .last\\:border-b-0.border-b[data-slot=\"accordion-item\"] > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizQR"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Contents and QR types"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Generate"
+        },
+        {
+          "tag": "INPUT",
+          "label": ""
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    },
+    {
+      "name": "oriz-tools-generators-qr",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free QR Code Generator & Scanner"
+      ],
+      "mainCount": 1,
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "defaults": "Contents and QR types\nFree QR Code Generator & Scanner\n\nMake QR codes for links, Wi-Fi, contacts, UPI, email & SMS, then scan any code with your camera. Manual generation and scanning stay on-device, with no signup. Optional AI auto-fill sends your prompt to external AI providers.\n\nGenerate\nScan\n\nLive preview updates as you type.\n\nDescribe it with AI (optional)\nAuto-fill\n\nAuto-fill sends only this prompt to external AI providers. Do not enter passwords or personal information. Manual generation and scanning stay on-device.\n\nQR content type\n\nText\nURL\nWi-Fi\nContact\nUPI\nEmail\nSMS\nURL\nStyle & robustness\nInk color\nPaper color\nRobustness\nLow (7%)\nMedium (15%)\nHigh (25%)\nMax (30%, logo-safe)\nAdd center logo\n\n15 of 2331 bytes used at robustness M\n\nDownload PNG\nDownload SVG\nEncoded payload\nSupported QR types\nWeb\nURL QR Code\nLink straight to websites, menus, docs, or landing pages with automatic https normalization.\nNetwork\nWi-Fi QR Code\nShare WPA/WPA2, WEP, or open guest networks with SSID, password, and hidden flag.\nPeople\nContact (vCard) QR\nBuild a vCard 3.0 contact card with name, company, title, phone, email, website, and address.\nPayments\nUPI Payment QR\nGenerate BharatQR / UPI payment links with VPA, payee name, optional INR amount, and note.\nMessaging\nEmail QR Code\nPre-fill recipient, subject line, and message body in any mail client using mailto links.\nMessaging\nSMS QR Code\nOpen the default messaging app with phone number and pre-filled SMS text via SMSTO.\nGeneral\nPlain Text QR Code\nEncode arbitrary text, notes, serial numbers, or short instructions directly into a QR code.\nBuilt for speed and privacy\nDesign\nCustom colors & logo\nPick any ink and paper colors, choose error-correction level up to Max, and overlay a center logo.\nScanner\nScan on-device\nUse your live camera or drag and drop an image file. Decoding runs locally in your browser with jsQR.\nExport\nPNG & crisp SVG\nDownload high-resolution 512px PNG images or infinite-scale vector SVG files ready for print.\nPrivacy\nPrivate & free\nManual generation and scanning stay on-device, with no accounts or watermarks. Optional AI auto-fill sends your prompt to external AI providers.\nHow it works\nStep 1\nPick a QR type or describe it\nChoose URL, Wi-Fi, Contact, UPI, Email, SMS, or Text, or type a plain sentence for AI auto-fill.\nStep 2\nStyle ink, paper, and logo\nAdjust foreground and background colors, pick error correction, and optionally add a center logo.\nStep 3\nDownload or scan anytime\nSave as PNG or SVG, or switch to the Scan tab to decode codes from your camera or any image.\nFrequently asked questions\nDoes Oriz QR upload my Wi-Fi password, UPI ID, or contact details?\nDo these QR codes expire or have scan limits?\nWhat robustness level should I use with a logo?\nWhich format should I download for printing?",
+      "inputs": [
+        {
+          "label": null,
+          "placeholder": "e.g. \"a URL code for https://example.com\"",
+          "value": ""
+        },
+        {
+          "label": null,
+          "placeholder": "https://oriz.in",
+          "value": "https://oriz.in"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#0a0a0a"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": "#ffffff"
+        },
+        {
+          "label": null,
+          "placeholder": null,
+          "value": ""
+        }
+      ],
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r53R_5_-trigger-generate"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_5_-content-generate\""
+            },
+            {
+              "target": [
+                "#radix-_r53R_96_-trigger-url"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r53R_96_-content-url\""
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": [
+            {
+              "target": [
+                ".rounded-lg.bg-background[data-slot=\"accordion\"] > .last\\:border-b-0.border-b[data-slot=\"accordion-item\"] > h3"
+              ],
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "A",
+          "label": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "label": "OOrizQR"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Open menu"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Contents and QR types"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Generate"
+        },
+        {
+          "tag": "INPUT",
+          "label": ""
+        }
+      ],
+      "menu": {
+        "count": 1,
+        "open": true,
+        "focus": "Home",
+        "closed": true
+      },
+      "search": {
+        "count": 1,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "closed": true,
+        "restored": true
+      },
+      "proxyDenials": []
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 131
+    }
+  ],
+  "cleanup": true
+}

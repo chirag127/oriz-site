@@ -41,7 +41,7 @@ export const liveItems = (id: string): CatalogItem[] =>
   (entryOf(id)?.items ?? []).filter((i) => i.status === 'live' && i.reachable !== false);
 
 /** Folder names such as "files pdf" become a readable title. */
-export const titleOf = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);
+export const titleOf = (name: string): string => name.toLowerCase() === 'ai' ? 'AI' : name.charAt(0).toUpperCase() + name.slice(1);
 
 /** One-line card descriptions for live items, from each sub-site's package description. */
 const ITEM_BLURBS: Record<string, string> = {
@@ -89,7 +89,7 @@ const META = [
   { id: 'civic', name: 'Civic', blurb: 'Government services' },
   { id: 'causes', name: 'Causes', blurb: 'Ways to help' },
   { id: 'travel', name: 'Travel', blurb: 'Trips and planning' },
-  { id: 'home', name: 'Home', blurb: 'House and family' },
+  { id: 'home', name: 'Home & living', blurb: 'House and family' },
   { id: 'tech', name: 'Tech', blurb: 'Developer tools' },
   { id: 'personal', name: 'Personal', blurb: 'Notes and your data' },
 ] as const;

@@ -1,0 +1,1877 @@
+{
+  "results": [
+    {
+      "site": "files",
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/",
+          "status": 200,
+          "headings": [
+            "Free file tools, right in your browser",
+            "All file tools",
+            "Organize (5)",
+            "Convert (4)",
+            "Edit (5)",
+            "Secure (3)",
+            "Builders (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-1280-light-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "A",
+              "name": "File tools"
+            },
+            {
+              "tag": "A",
+              "name": "GST invoice maker"
+            },
+            {
+              "tag": "A",
+              "name": "Resume builder"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/merge-pdf/",
+          "status": 200,
+          "headings": [
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-1280-light-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "A",
+              "name": "File tools"
+            },
+            {
+              "tag": "A",
+              "name": "GST invoice maker"
+            },
+            {
+              "tag": "A",
+              "name": "Resume builder"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "files",
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/",
+          "status": 200,
+          "headings": [
+            "Free file tools, right in your browser",
+            "All file tools",
+            "Organize (5)",
+            "Convert (4)",
+            "Edit (5)",
+            "Secure (3)",
+            "Builders (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-1280-dark-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "A",
+              "name": "File tools"
+            },
+            {
+              "tag": "A",
+              "name": "GST invoice maker"
+            },
+            {
+              "tag": "A",
+              "name": "Resume builder"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/merge-pdf/",
+          "status": 200,
+          "headings": [
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-1280-dark-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "A",
+              "name": "File tools"
+            },
+            {
+              "tag": "A",
+              "name": "GST invoice maker"
+            },
+            {
+              "tag": "A",
+              "name": "Resume builder"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "files",
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/",
+          "status": 200,
+          "headings": [
+            "Free file tools, right in your browser",
+            "All file tools",
+            "Organize (5)",
+            "Convert (4)",
+            "Edit (5)",
+            "Secure (3)",
+            "Builders (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-390-light-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/merge-pdf/",
+          "status": 200,
+          "headings": [
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-390-light-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "files",
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/",
+          "status": 200,
+          "headings": [
+            "Free file tools, right in your browser",
+            "All file tools",
+            "Organize (5)",
+            "Convert (4)",
+            "Edit (5)",
+            "Secure (3)",
+            "Builders (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-390-dark-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "Theme"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/merge-pdf/",
+          "status": 200,
+          "headings": [
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/files-390-dark-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizFiles"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 0,
+              "expanded": 0,
+              "inputs": 0
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "pdf",
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/pdf/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Free PDF tools, right in your browser",
+            "All PDF tools",
+            "Organize (6)",
+            "Optimize (1)",
+            "Convert (3)",
+            "Edit (4)",
+            "Secure (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-1280-light-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "A",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "A",
+              "name": "Merge"
+            },
+            {
+              "tag": "A",
+              "name": "Split"
+            },
+            {
+              "tag": "A",
+              "name": "Compress"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "More tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/pdf/merge/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related PDF tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-1280-light-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "A",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "A",
+              "name": "Merge"
+            },
+            {
+              "tag": "A",
+              "name": "Split"
+            },
+            {
+              "tag": "A",
+              "name": "Compress"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "More tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "pdf",
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/pdf/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Free PDF tools, right in your browser",
+            "All PDF tools",
+            "Organize (6)",
+            "Optimize (1)",
+            "Convert (3)",
+            "Edit (4)",
+            "Secure (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-1280-dark-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "A",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "A",
+              "name": "Merge"
+            },
+            {
+              "tag": "A",
+              "name": "Split"
+            },
+            {
+              "tag": "A",
+              "name": "Compress"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "More tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/pdf/merge/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related PDF tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 1280,
+            "scrollWidth": 1280,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-1280-dark-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "A",
+              "name": "PDF tools"
+            },
+            {
+              "tag": "A",
+              "name": "Merge"
+            },
+            {
+              "tag": "A",
+              "name": "Split"
+            },
+            {
+              "tag": "A",
+              "name": "Compress"
+            },
+            {
+              "tag": "SUMMARY",
+              "name": "More tools"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "pdf",
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/pdf/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Free PDF tools, right in your browser",
+            "All PDF tools",
+            "Organize (6)",
+            "Optimize (1)",
+            "Convert (3)",
+            "Edit (4)",
+            "Secure (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-390-light-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/pdf/merge/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related PDF tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "",
+            "background": "rgb(247, 249, 252)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-390-light-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "pdf",
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "blocked": [],
+      "pages": [
+        {
+          "path": "/tools/files/pdf/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Free PDF tools, right in your browser",
+            "All PDF tools",
+            "Organize (6)",
+            "Optimize (1)",
+            "Convert (3)",
+            "Edit (4)",
+            "Secure (2)",
+            "How it works",
+            "Pick a tool and add files",
+            "Process in your browser",
+            "Download the result",
+            "Frequently asked questions"
+          ],
+          "fileInputs": 0,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-390-dark-home.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        },
+        {
+          "path": "/tools/files/pdf/merge/",
+          "status": 200,
+          "headings": [
+            "Search",
+            "Merge PDF",
+            "How to merge PDF files in your browser",
+            "Add your PDF files",
+            "Arrange the file order",
+            "Set the file name and merge",
+            "Frequently asked questions",
+            "Related PDF tools"
+          ],
+          "fileInputs": 1,
+          "layout": {
+            "width": 390,
+            "scrollWidth": 390,
+            "theme": "dark",
+            "background": "rgb(16, 24, 39)"
+          },
+          "buttons": [
+            {
+              "name": "SearchCtrl K",
+              "expanded": null
+            },
+            {
+              "name": "",
+              "expanded": null
+            }
+          ],
+          "axe": [],
+          "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/files-final/pdf-390-dark-picker.png",
+          "keyboard": [
+            {
+              "tag": "A",
+              "name": "Skip to main content"
+            },
+            {
+              "tag": "A",
+              "name": "OOrizPDF"
+            },
+            {
+              "tag": "BUTTON",
+              "name": "SearchCtrl K"
+            },
+            {
+              "opened": 1,
+              "expanded": 1,
+              "inputs": 1
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            },
+            {
+              "tag": "INPUT",
+              "name": ""
+            },
+            {
+              "tag": "BUTTON",
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 54
+    }
+  ],
+  "cleanup": "Owned browser, contexts, proxy and static server closed"
+}

@@ -1,0 +1,58 @@
+{
+  "fixture": "Canonical compiled OrizLandingHero; canonical light/dark tokens and shell.css; no root build or runtime edits",
+  "rows": [
+    {
+      "theme": "light",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgb(109, 40, 217)",
+      "iconColor": "rgb(255, 255, 255)",
+      "stroke": "rgb(255, 255, 255)",
+      "width": 14,
+      "height": 14,
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "hidden": "true",
+      "notice": "(opens in a new tab)",
+      "focus": {
+        "href": "https://example.invalid/source",
+        "outline": "solid",
+        "width": "3px"
+      },
+      "blocked": []
+    },
+    {
+      "theme": "dark",
+      "color": "rgb(37, 16, 63)",
+      "background": "rgb(196, 161, 255)",
+      "iconColor": "rgb(37, 16, 63)",
+      "stroke": "rgb(37, 16, 63)",
+      "width": 14,
+      "height": 14,
+      "target": "_blank",
+      "rel": "noopener noreferrer",
+      "hidden": "true",
+      "notice": "(opens in a new tab)",
+      "focus": {
+        "href": "https://example.invalid/source",
+        "outline": "solid",
+        "width": "3px"
+      },
+      "blocked": []
+    }
+  ],
+  "proxyDenials": [],
+  "sources": {
+    "src/astro/LandingLink.astro": "5f4e0f3db698318c8fb0232c6e773707182aa8043645bb9bf64d8c3702c4608b",
+    "src/react/landing.tsx": "18920f8e6617c5f4d19f8d10b886465f480e732e6f9357d82838599f7665e721",
+    "src/shell/classes.ts": "bdf3b4b2e6926fc40569e6ddb6d101345ebd7888aa027f39562727431cdb2210",
+    "shell.css": "818a9d7eb1ee1d77a667426a51982acee2c0a95ca779eac69627fc40fbfd7078",
+    "test/parts.test.ts": "67116eeb0f8b842275efaf35bcc95164cf43e79d7cc9321ad180fe84c2776226",
+    "dist/react/landing.js": "924c78cf0dfd0b4c45739c762abdbf9055bac467d23ea061066dbc9ac3581ecc",
+    "dist/shell/classes.js": "32f13428ccf41a3a00c89fe734fead55b85bb3f4cdcc81117e86822ce8c9baa2"
+  },
+  "screenshots": {
+    "light.png": "ab0917f8ae74f4438b11b346f4e15b3541d8284b0d99796a43dc58106f9e1411",
+    "dark.png": "b6d57592bb39552aea25329b8c7391e59cefbe1293be6c32f9cace6a89b4d92f"
+  },
+  "cleanup": true
+}

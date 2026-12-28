@@ -1,11 +1,12 @@
 ---
-// Every oriz.in root page uses the kit PageFrame: kit header, full-height kit sidebar, kit footer (owner 2026-12-20).
+// Root pages use the kit PageFrame; the homepage opts out of the duplicate desktop sidebar.
 import '../styles/global.css';
+import PrivacyControls from '../components/PrivacyControls.astro';
 import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
-import type { FooterProps, HeaderProps, NavItem, PaletteItem, SidebarProps, TocItem } from '@chirag127/oriz-shell';
+import type { FooterProps, HeaderProps, NavItem, SidebarProps, TocItem } from '@chirag127/oriz-shell';
 import { SITE, HUBS, hubHref } from '../lib/site';
 import { TEXT_SIZES } from '../lib/prefs';
-import { CATEGORIES, liveItems, titleOf } from '../lib/catalog';
+import { CATEGORIES, blurbOf, liveItems, titleOf } from '../lib/catalog';
 const sizes = Object.fromEntries(TEXT_SIZES.map((t) => [t.id, t.percent]));
 
 export interface Props {
@@ -14,11 +15,13 @@ export interface Props {
   breadcrumbs?: readonly NavItem[];
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
+  /** Keep category navigation in the header without a duplicate desktop sidebar. */
+  showSidebar?: boolean;
   /** Right-column "On this page" list for article pages. */
   toc?: readonly TocItem[];
 }
 
-const { title, description, breadcrumbs = [], noindex = false, jsonLd, toc } = Astro.props;
+const { title, description, breadcrumbs = [], noindex = false, jsonLd, toc, showSidebar = true } = Astro.props;
 
 const nav = (c: (typeof CATEGORIES)[number]): NavItem => ({ label: c.name, href: c.href ?? `/${c.id}/` });
 const live = CATEGORIES.filter((c) => c.count > 0).map(nav);
@@ -27,6 +30,7 @@ const soon = CATEGORIES.filter((c) => c.count === 0).map(nav);
 const sitePages: readonly NavItem[] = [
   { label: 'Help', href: '/help/' },
   { label: 'Settings', href: '/settings/' },
+  { label: 'Account', href: '/account/' },
   { label: 'Notes', href: '/notes/' },
   { label: 'Data', href: '/data/' },
   { label: 'About', href: '/about/' },
@@ -34,7 +38,7 @@ const sitePages: readonly NavItem[] = [
   { label: 'Legal', href: '/legal/' },
 ];
 
-// The home page sidebar of categories, now on every page through the kit Sidebar.
+// Shared navigation remains available in the phone menu when the desktop sidebar is omitted.
 const sidebar: SidebarProps = {
   label: 'Oriz sections',
   items: [{ label: 'All categories', href: '/' }],
@@ -45,22 +49,29 @@ const sidebar: SidebarProps = {
   ],
 };
 
-const searchItems: PaletteItem[] = [
-  ...liveItems('tools').map((t) => ({ label: titleOf(t.name), href: t.path, group: 'Tools' })),
-  ...HUBS.map((h) => ({ label: h.name, href: hubHref(h.slug), group: 'Guides', hint: h.summary })),
-];
-
 const header: HeaderProps = {
   name: SITE.name,
   homeHref: '/',
+  sidebar,
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Tools', href: '/tools/' },
-    { label: 'Guides', href: '/blog/' },
-    { label: 'Data', href: '/data/' },
+    {
+      label: 'Tools',
+      items: [
+        { label: 'All tools', href: '/tools/' },
+        ...liveItems('tools').map((t) => ({ label: titleOf(t.name), href: t.path, description: blurbOf(t, 'Tools') })),
+      ],
+    },
+    {
+      label: 'Guides',
+      items: [
+        { label: 'All guides', href: '/blog/' },
+        ...HUBS.map((h) => ({ label: h.name, href: hubHref(h.slug), description: h.summary })),
+      ],
+    },
+    { label: 'Explore', items: live },
     { label: 'Help', href: '/help/' },
   ],
-  searchItems,
 };
 
 const footer: FooterProps = {
@@ -83,9 +94,10 @@ const footer: FooterProps = {
   noindex={noindex}
   jsonLd={jsonLd}
   header={header}
-  sidebar={sidebar}
+  sidebar={showSidebar ? sidebar : undefined}
   toc={toc}
   footer={footer}
+  analytics={false}
 >
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -102,9 +114,12 @@ const footer: FooterProps = {
 
   <slot />
 
-  <script slot="body-end" is:inline>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' });
-    }
-  </script>
+  <Fragment slot="body-end">
+    <PrivacyControls />
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      }
+    </script>
+  </Fragment>
 </PageFrame>

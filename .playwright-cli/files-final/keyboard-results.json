@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "site": "files",
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "h1": [
+        "Free file tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 1,
+      "escapeClosed": true
+    },
+    {
+      "site": "files",
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "h1": [
+        "Free file tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 1,
+      "escapeClosed": true
+    },
+    {
+      "site": "files",
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "h1": [
+        "Free file tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 1,
+      "escapeClosed": true
+    },
+    {
+      "site": "files",
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "h1": [
+        "Free file tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 1,
+      "escapeClosed": true
+    },
+    {
+      "site": "pdf",
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "h1": [
+        "Free PDF tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 0,
+      "escapeClosed": true
+    },
+    {
+      "site": "pdf",
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "h1": [
+        "Free PDF tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 0,
+      "escapeClosed": true
+    },
+    {
+      "site": "pdf",
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "h1": [
+        "Free PDF tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 0,
+      "escapeClosed": true
+    },
+    {
+      "site": "pdf",
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "h1": [
+        "Free PDF tools, right in your browser"
+      ],
+      "menuAvailable": 1,
+      "menuOpened": true,
+      "menuClosed": true,
+      "searchOpened": true,
+      "searchText": "merge",
+      "mergeVisible": 0,
+      "escapeClosed": true
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 39
+    }
+  ],
+  "cleanup": "Owned browser, contexts, server and proxy closed"
+}

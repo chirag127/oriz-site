@@ -3,8 +3,11 @@ type: Policy
 title: Portable adapters and fallback
 description: ORIZ services use common interfaces, environment-selected drivers and ordered fallback without splitting primary writes across stores.
 tags: [oriz, architecture, portability, adapters]
-generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-28T16:12:38.968Z" }
 sources:
+  - id: free-only
+    resource: /free-only-services.md
+    title: Current no-charge hosting and explicit-fallback boundary
   - id: standard
     resource: Workspace portable adapters and fallback policy from owner chat on December 20 2026
     title: Owner-approved common adapter pattern
@@ -37,7 +40,7 @@ Driver names above are approved directions from the source, not tested compatibi
 ## Ordered fallback
 
 - Configure an ordered list, such as `[d1, postgres]`, for an interface.
-- Move to the next driver on an eligible error or quota limit.
+- The current [free-only policy](free-only-services.md) overrides the older automatic quota-fallback direction: stop/degrade visibly at quota exhaustion and obtain an explicit decision before changing providers. Never replay an uncertain write through another driver or activate billable resources.[^free-only]
 - Write to one primary store only. Replicate backups on a schedule; do not silently dual-write divergent stores.
 - Give every driver the same contract-test suite.[^standard]
 
@@ -53,5 +56,6 @@ The source keeps D1 as primary SQL storage and excludes new ORIZ data/API work o
 
 Roll out one repository at a time. Confirm libraries and provider limits before adding a driver; the source explicitly marked some support as uncertain.[^standard]
 
+[^free-only]: Owner's December 28, 2026 free-only policy; provider choices remain directions rather than proof of deployed drivers.
 [^standard]: Original portable-adapter policy, dated December 20, preserved as family-owned knowledge.
 [^books]: Checked-out books README documents the current consumer, not a completed shared-package migration.

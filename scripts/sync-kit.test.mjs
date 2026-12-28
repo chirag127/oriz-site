@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, readdir, rm, stat, symlink, utimes, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rename, rm, stat, symlink, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { runCommand, syncKit } from './sync-kit.mjs';
@@ -47,10 +47,21 @@ async function fixture(t) {
   let failure;
   let refreshEffect = true;
   let afterRefresh;
+  let pnpmVersion = '12.28.0';
+  let members = [];
+  const cachedVersions = new Map();
+  const store = path.join(root, 'tool-store');
+  await mkdir(store);
   async function snapshot(directory) {
+    const manifest = JSON.parse(await readFile(path.join(directory, 'package.json'), 'utf8'));
     for (const name of names) {
       const installed = path.join(directory, 'node_modules/@chirag127', name);
       await rm(installed, { recursive: true, force: true });
+      if (manifest.dependencies?.[`@chirag127/${name}`]?.startsWith('link:')) {
+        await mkdir(path.dirname(installed), { recursive: true });
+        await symlink(pkg(name), installed, 'junction');
+        continue;
+      }
       const files = name === 'oriz-design'
         ? ['package.json', 'README.md', 'src/globals.css', 'src/static.css', 'dist/static.css']
         : ['package.json', 'README.md', 'src/astro/BaseLayout.astro', 'src/shell/client.ts', 'shell.css', 'dist/index.js', 'dist/client.js', 'dist/ui/button.js'];
@@ -61,17 +72,24 @@ async function fixture(t) {
   const runner = async (command, args, options) => {
     calls.push({ command, args, ...options });
     if (failure?.purpose === options.purpose) return { code: 1, stdout: '', stderr: failure.message };
-    if (options.purpose === 'pnpm-version') return { code: 0, stdout: '12.28.0\n', stderr: '' };
-    if (options.purpose === 'pnpm-help') return { code: 0, stdout: '--offline --frozen-lockfile --ignore-scripts', stderr: '' };
+    if (options.purpose === 'npm-version') return { code: 0, stdout: '11.21.3\n', stderr: '' };
+    if (options.purpose === 'npm-help') return { code: 0, stdout: '--ignore-scripts --no-audit --no-fund', stderr: '' };
+    if (options.purpose === 'pnpm-version') return { code: 0, stdout: `${cachedVersions.get(command) ?? cachedVersions.get(args[0]) ?? pnpmVersion}\n`, stderr: '' };
+    if (options.purpose === 'pnpm-store-path') return { code: 0, stdout: `${store}\n`, stderr: '' };
+    if (options.purpose === 'pnpm-workspace-member') return { code: 0, stdout: JSON.stringify(members.map((file) => ({ path: file }))), stderr: '' };
+    if (options.purpose === 'pnpm-help') return { code: 0, stdout: '--offline --[no-]frozen-lockfile --ignore-scripts', stderr: '' };
     if (options.purpose === 'build-design') await put(path.join(pkg('oriz-design'), 'dist/static.css'), `${MARKER}\n${await readFile(path.join(pkg('oriz-design'), 'src/globals.css'), 'utf8')}`);
-    if (options.purpose === 'clean-shell') await rm(path.join(pkg('oriz-shell'), 'dist'), { recursive: true, force: true });
     if (options.purpose === 'build-shell') {
-      await put(path.join(pkg('oriz-shell'), 'dist/index.js'), 'export const shell = true;\n');
-      await put(path.join(pkg('oriz-shell'), 'dist/client.js'), await readFile(path.join(pkg('oriz-shell'), 'src/shell/client.ts')));
-      await put(path.join(pkg('oriz-shell'), 'dist/ui/button.js'), await readFile(path.join(pkg('oriz-shell'), 'src/ui/button.tsx')));
+      const outDir = args.indexOf('--outDir');
+      const output = outDir < 0 ? path.join(pkg('oriz-shell'), 'dist') : args[outDir + 1];
+      await put(path.join(output, 'index.js'), 'export const shell = true;\n');
+      await put(path.join(output, 'client.js'), await readFile(path.join(pkg('oriz-shell'), 'src/shell/client.ts')));
+      await put(path.join(output, 'ui/button.js'), await readFile(path.join(pkg('oriz-shell'), 'src/ui/button.tsx')));
     }
-    if (options.purpose === 'refresh-snapshot') {
-      if (refreshEffect) await snapshot(options.cwd);
+    if (options.purpose === 'refresh-snapshot' || options.purpose === 'refresh-npm') {
+      const selected = args.indexOf('--filter');
+      const directory = selected < 0 ? options.cwd : path.resolve(options.cwd, args[selected + 1]);
+      if (refreshEffect) await snapshot(directory);
       await afterRefresh?.(options.cwd);
     }
     return { code: 0, stdout: '', stderr: '' };
@@ -90,6 +108,17 @@ async function fixture(t) {
   }
   const run = (options = {}) => syncKit({ root, runner, ...options });
   return { root, kit, pkg, calls, runner, run, consumer, snapshot,
+    pnpmVersion: (version) => { pnpmVersion = version; },
+    members: (paths) => { members = paths; },
+    cachedPnpm: async (version, packageName = 'pnpm', native = true) => {
+      const directory = path.join(store, 'links', packageName.startsWith('@') ? packageName : `@/${packageName}`, version, 'fixture-hash/node_modules', packageName);
+      await put(path.join(directory, 'package.json'), JSON.stringify({ name: packageName, version }));
+      const executable = path.join(directory, native ? (process.platform === 'win32' ? 'pnpm.exe' : 'pnpm') : 'bin/pnpm.cjs');
+      // These headers are inspected by sync; the injected runner never executes them.
+      await put(executable, native ? Buffer.from(process.platform === 'win32' ? [0x4d, 0x5a, 0, 0] : [0x7f, 0x45, 0x4c, 0x46]) : '// Bootstrap launcher: must never execute.\n');
+      cachedVersions.set(executable, version);
+      return executable;
+    },
     fail: (purpose, message) => { failure = { purpose, message }; },
     noRefresh: () => { refreshEffect = false; },
     afterRefresh: (fn) => { afterRefresh = fn; },
@@ -253,6 +282,95 @@ test('source and client/button changes rebuild once and propagate snapshot and s
   assert.equal((await f.run()).ok, true);
 });
 
+test('staged shell builds keep live output readable and publish before pruning obsolete files', async (t) => {
+  const f = await fixture(t);
+  const directory = await f.consumer('site', 'file');
+  assert.equal((await f.run({ mode: 'apply' })).ok, true);
+  const dist = path.join(f.pkg('oriz-shell'), 'dist');
+  const oldClient = await readFile(path.join(dist, 'client.js'));
+  await put(path.join(dist, 'obsolete/nested.js'), 'obsolete emitted module');
+  await utimes(path.join(dist, 'index.js'), new Date(2000), new Date(2000));
+  const unchanged = await stat(path.join(dist, 'index.js'));
+  const updated = 'export const theme = "staged";\n';
+  await put(path.join(f.pkg('oriz-shell'), 'src/shell/client.ts'), updated);
+  let compiling = false;
+  const runner = async (command, args, options) => {
+    if (options.purpose === 'build-shell') {
+      compiling = true;
+      assert.deepEqual(await readFile(path.join(dist, 'client.js')), oldClient);
+      const stage = args[args.indexOf('--outDir') + 1];
+      assert.notEqual(stage, dist);
+      await put(path.join(stage, 'client.js'), 'partial staged output');
+      assert.deepEqual(await readFile(path.join(dist, 'client.js')), oldClient);
+      assert.equal(await readFile(path.join(dist, 'obsolete/nested.js'), 'utf8'), 'obsolete emitted module');
+    }
+    return f.runner(command, args, options);
+  };
+  const result = await f.run({ mode: 'apply', runner });
+  assert.equal(compiling, true);
+  assert.equal(result.ok, true, result.build.detail);
+  assert.equal(await readFile(path.join(dist, 'client.js'), 'utf8'), updated);
+  assert.equal((await stat(path.join(dist, 'index.js'))).mtimeMs, unchanged.mtimeMs);
+  await assert.rejects(readFile(path.join(dist, 'obsolete/nested.js')), { code: 'ENOENT' });
+  assert.equal(await readFile(path.join(directory, 'node_modules/@chirag127/oriz-shell/dist/client.js'), 'utf8'), updated);
+  assert.deepEqual(await readdir(path.join(f.pkg('oriz-shell'), '.runtime')), []);
+  assert.equal((await f.run()).ok, true);
+});
+
+test('failed staged shell compile preserves every live output and the prior build receipt', async (t) => {
+  const f = await fixture(t);
+  await f.consumer('site');
+  assert.equal((await f.run({ mode: 'apply' })).ok, true);
+  const dist = path.join(f.pkg('oriz-shell'), 'dist');
+  await put(path.join(dist, 'obsolete.js'), 'retained until a successful compile');
+  const before = await tree(dist);
+  const state = path.join(f.root, 'node_modules/.cache/oriz-kit-sync/state.json');
+  const receipt = await readFile(state);
+  await put(path.join(f.pkg('oriz-shell'), 'src/shell/client.ts'), 'broken source');
+  const runner = async (command, args, options) => {
+    if (options.purpose === 'build-shell') {
+      const stage = args[args.indexOf('--outDir') + 1];
+      await put(path.join(stage, 'client.js'), 'partial failed emission');
+      assert.deepEqual(await tree(dist), before);
+      return { code: 1, stdout: '', stderr: 'synthetic compiler failure' };
+    }
+    return f.runner(command, args, options);
+  };
+  const result = await f.run({ mode: 'apply', runner });
+  assert.equal(result.ok, false);
+  assert.equal(result.build.status, 'failed');
+  assert.match(result.build.detail, /synthetic compiler failure/);
+  assert.deepEqual(await tree(dist), before);
+  assert.deepEqual(await readFile(state), receipt);
+  assert.deepEqual(await readdir(path.join(f.pkg('oriz-shell'), '.runtime')), []);
+});
+
+test('staged shell publication rejects symlink payloads without touching live or external files', async (t) => {
+  const f = await fixture(t);
+  await f.consumer('site');
+  assert.equal((await f.run({ mode: 'apply' })).ok, true);
+  const dist = path.join(f.pkg('oriz-shell'), 'dist');
+  const before = await tree(dist);
+  const outside = await mkdtemp(path.join(tmpdir(), 'oriz-stage-outside-'));
+  t.after(() => rm(outside, { recursive: true, force: true }));
+  await put(path.join(outside, 'sentinel'), 'untouched');
+  await put(path.join(f.pkg('oriz-shell'), 'src/shell/client.ts'), 'export const changed = true;\n');
+  const runner = async (command, args, options) => {
+    const result = await f.runner(command, args, options);
+    if (options.purpose === 'build-shell') {
+      const stage = args[args.indexOf('--outDir') + 1];
+      await symlink(outside, path.join(stage, 'escaped'), 'junction');
+    }
+    return result;
+  };
+  const result = await f.run({ mode: 'apply', runner });
+  assert.equal(result.ok, false);
+  assert.match(result.build.detail, /payload must not contain symlinks/);
+  assert.deepEqual(await tree(dist), before);
+  assert.equal(await readFile(path.join(outside, 'sentinel'), 'utf8'), 'untouched');
+  assert.deepEqual(await readdir(path.join(f.pkg('oriz-shell'), '.runtime')), []);
+});
+
 test('missing installed build tooling stops before running commands or recording success', async (t) => {
   const f = await fixture(t);
   await f.consumer('site');
@@ -277,17 +395,71 @@ test('standalone snapshots with no owned ancestor workspace refresh in isolation
   assert.equal((await f.run({ targets: ['subs/standalone/site'] })).ok, true);
 });
 
-test('possible governing ancestor workspace blocks rather than discarding its policy', async (t) => {
-  const f = await fixture(t);
-  const directory = await f.consumer('subs/member/site', 'file');
+async function workspaceConsumer(f) {
+  const directory = await f.consumer('subs/legacy/site', 'file');
   await rm(path.join(directory, 'pnpm-workspace.yaml'));
-  const ancestorYaml = 'packages:\n  - "subs/**"\nsharedWorkspaceLockfile: false\noverrides:\n  react: 0.0.0\n';
-  await put(path.join(f.root, 'pnpm-workspace.yaml'), ancestorYaml);
-  const result = await f.run({ mode: 'apply', targets: ['subs/member/site'] });
-  assert.equal(result.ok, false);
-  assert.match(result.consumers[0].detail, /Ancestor workspace.*may govern/);
-  assert.equal(refreshCalls(f).length, 0);
-  assert.equal(await readFile(path.join(f.root, 'pnpm-workspace.yaml'), 'utf8'), ancestorYaml);
+  await rm(path.join(directory, 'pnpm-lock.yaml'));
+  const owner = path.dirname(directory);
+  await put(path.join(owner, 'package.json'), '{"private":true,"packageManager":"pnpm@12.28.0"}');
+  await put(path.join(owner, 'pnpm-workspace.yaml'), 'packages:\n  - site\n  - other\noverrides:\n  react: 19.3.1\n');
+  await put(path.join(owner, 'pnpm-lock.yaml'), "lockfileVersion: '9.0'\nimporters:\n  .: {}\n  site: {}\n  other: {}\n");
+  await put(path.join(owner, 'other/package.json'), '{"name":"untouched"}');
+  await put(path.join(owner, 'other/node_modules/sentinel'), 'unchanged');
+  f.members([directory]);
+  return { directory, owner };
+}
+
+test('governing pnpm workspace selects exact member/importer and preserves sibling and locks', async (t) => {
+  const f = await fixture(t);
+  const { directory, owner } = await workspaceConsumer(f);
+  const sibling = await tree(path.join(owner, 'other'));
+  const yaml = await readFile(path.join(owner, 'pnpm-workspace.yaml'));
+  const lock = await readFile(path.join(owner, 'pnpm-lock.yaml'));
+  const result = await f.run({ mode: 'apply', targets: ['subs/legacy/site'] });
+  assert.equal(result.ok, true, result.consumers[0].detail);
+  assert.equal(refreshCalls(f)[0].cwd, owner);
+  assert.deepEqual(refreshCalls(f)[0].args.slice(-3), ['--filter', './site', '--fail-if-no-match']);
+  assert.equal(refreshCalls(f)[0].args.includes('--ignore-workspace'), false);
+  assert.deepEqual(await tree(path.join(owner, 'other')), sibling);
+  assert.deepEqual(await readFile(path.join(owner, 'pnpm-workspace.yaml')), yaml);
+  assert.deepEqual(await readFile(path.join(owner, 'pnpm-lock.yaml')), lock);
+  assert.equal((await f.run({ targets: ['subs/legacy/site'] })).ok, true);
+  assert.equal(await readFile(path.join(directory, 'node_modules/@chirag127/oriz-shell/dist/client.js'), 'utf8'), await readFile(path.join(f.pkg('oriz-shell'), 'dist/client.js'), 'utf8'));
+});
+
+test('workspace missing importer or nonexclusive membership fails before installation', async (t) => {
+  for (const problem of ['importer', 'selection']) {
+    const f = await fixture(t);
+    const { directory, owner } = await workspaceConsumer(f);
+    if (problem === 'importer') await put(path.join(owner, 'pnpm-lock.yaml'), 'importers:\n  elsewhere: {}\n');
+    else f.members([directory, path.join(owner, 'other')]);
+    const result = await f.run({ mode: 'apply', targets: ['subs/legacy/site'] });
+    assert.equal(result.ok, false);
+    assert.match(result.consumers[0].detail, /exact importer|exactly the requested consumer/);
+    assert.equal(refreshCalls(f).length, 0);
+  }
+});
+
+test('explicit pnpm manager wins over historical npm lock without changing either lock', async (t) => {
+  for (const declaration of ['packageManager', 'devEngines']) {
+    const f = await fixture(t);
+    const directory = await f.consumer('subs/status/site', 'file');
+    const file = path.join(directory, 'package.json');
+    const manifest = JSON.parse(await readFile(file, 'utf8'));
+    delete manifest.packageManager;
+    if (declaration === 'packageManager') manifest.packageManager = 'pnpm@10.34.3';
+    else manifest.devEngines = { packageManager: { name: 'pnpm', version: '10.34.3' } };
+    await put(file, JSON.stringify(manifest));
+    f.pnpmVersion('10.34.3');
+    await put(path.join(directory, 'package-lock.json'), '{"historical":"untouched"}');
+    const lock = await readFile(path.join(directory, 'pnpm-lock.yaml'));
+    const result = await f.run({ mode: 'apply' });
+    assert.equal(result.ok, true, result.consumers[0].detail);
+    assert.equal(refreshCalls(f).length, 1);
+    assert.equal(f.calls.some((call) => call.purpose.startsWith('npm') || call.purpose === 'refresh-npm'), false);
+    assert.equal(await readFile(path.join(directory, 'package-lock.json'), 'utf8'), '{"historical":"untouched"}');
+    assert.deepEqual(await readFile(path.join(directory, 'pnpm-lock.yaml')), lock);
+  }
 });
 
 test('Kit docs participates in targeted and default discovery without admitting its tooling', async (t) => {
@@ -357,6 +529,301 @@ test('real command runner retains bounded tails and terminates stuck children', 
   const stalled = await runCommand(process.execPath, ['-e', 'setInterval(()=>{}, 1000)'], { cwd: f.root, env: process.env, timeoutMs: 100 });
   assert.equal(stalled.code, 1);
   assert.match(stalled.stderr, /Timed out after 100ms/);
+});
+
+test('an already-installed exact pnpm is selected from its documented store without downloading', async (t) => {
+  const f = await fixture(t);
+  await f.consumer('subs/cached/site', 'file');
+  f.pnpmVersion('12.31.0');
+  const executable = await f.cachedPnpm('12.28.0');
+  const result = await f.run({ mode: 'apply' });
+  assert.equal(result.ok, true);
+  assert.equal(refreshCalls(f)[0].command, executable);
+  assert.equal(refreshCalls(f)[0].args[0], 'install');
+  assert.match(result.consumers[0].detail, /pnpm@12\.28\.0/);
+  assert.ok(!f.calls.some((call) => call.args.includes('with') || call.args.includes('self-update')));
+});
+
+test('exact pnpm 10 uses frozen offline flags and strict version policy', async (t) => {
+  const f = await fixture(t);
+  const directory = await f.consumer('subs/ten/site', 'file');
+  const file = path.join(directory, 'package.json');
+  const manifest = JSON.parse(await readFile(file, 'utf8'));
+  manifest.packageManager = 'pnpm@10.34.3';
+  await put(file, JSON.stringify(manifest));
+  f.pnpmVersion('12.31.0');
+  const executable = await f.cachedPnpm('10.34.3', '@pnpm/exe');
+  const result = await f.run({ mode: 'apply' });
+  assert.equal(result.ok, true);
+  assert.equal(refreshCalls(f)[0].command, executable);
+  assert.deepEqual(refreshCalls(f)[0].args, ['install', '--offline', '--frozen-lockfile', '--ignore-scripts', '--config.recursive-install=false', '--config.manage-package-manager-versions=false', '--config.package-manager-strict-version=true']);
+  assert.equal((await f.run()).ok, true);
+});
+
+test('cached pnpm JavaScript bootstrap is never executed even with a matching version manifest', async (t) => {
+  const f = await fixture(t);
+  await f.consumer('subs/bootstrap/site', 'file');
+  f.pnpmVersion('12.31.0');
+  const launcher = await f.cachedPnpm('12.28.0', 'pnpm', false);
+  const result = await f.run({ mode: 'apply' });
+  assert.equal(result.ok, false);
+  assert.match(result.consumers[0].detail, /Missing offline prerequisite pnpm@12\.28\.0/);
+  assert.equal(f.calls.some((call) => call.command === launcher || call.args.includes(launcher)), false);
+  assert.equal(refreshCalls(f).length, 0);
+});
+
+async function npmConsumer(f, lockName = 'package-lock.json') {
+  const directory = await f.consumer('subs/npm/site', 'file');
+  const manifestPath = path.join(directory, 'package.json');
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  delete manifest.packageManager;
+  await put(manifestPath, JSON.stringify(manifest));
+  await rm(path.join(directory, 'pnpm-lock.yaml'));
+  await rm(path.join(directory, 'pnpm-workspace.yaml'));
+  await put(path.join(directory, lockName), '{"lockfileVersion":3,"packages":{}}');
+  await put(path.join(directory, '.npmrc'), 'strict-peer-deps=true\ninstall-links=true\n');
+  await put(path.join(directory, 'node_modules/retained.txt'), 'previous installation');
+  return directory;
+}
+
+test('npm frozen refresh retains prior installation and preserves native locks and peer policy', async (t) => {
+  for (const lockName of ['package-lock.json', 'npm-shrinkwrap.json']) {
+    const f = await fixture(t);
+    const directory = await npmConsumer(f, lockName);
+    const before = await readFile(path.join(directory, lockName));
+    const config = await readFile(path.join(directory, '.npmrc'));
+    const result = await f.run({ mode: 'apply' });
+    assert.equal(result.ok, true, result.consumers[0].detail);
+    assert.equal(result.consumers[0].status, 'refreshed');
+    assert.deepEqual(await readFile(path.join(directory, lockName)), before);
+    assert.deepEqual(await readFile(path.join(directory, '.npmrc')), config);
+    assert.equal(f.calls.filter((call) => call.purpose.startsWith('pnpm')).length, 0);
+    const call = f.calls.find((entry) => entry.purpose === 'refresh-npm');
+    assert.deepEqual(call.args, ['ci', '--offline', '--ignore-scripts', '--no-audit', '--no-fund']);
+    const recovery = (await readdir(path.join(directory, '.runtime/oriz-kit-sync')))[0];
+    assert.equal(await readFile(path.join(directory, '.runtime/oriz-kit-sync', recovery, 'previous-node_modules/retained.txt'), 'utf8'), 'previous installation');
+    const count = f.calls.length;
+    assert.equal((await f.run({ mode: 'apply' })).ok, true);
+    assert.equal(f.calls.length, count);
+    assert.equal((await f.run()).ok, true);
+  }
+});
+
+test('npm cache and frozen-lock failures restore the prior installation without changing policy', async (t) => {
+  for (const message of ['ENOTCACHED exact dependency unavailable', 'EUSAGE lockfile does not satisfy manifest']) {
+    const f = await fixture(t);
+    const directory = await npmConsumer(f);
+    const lock = await readFile(path.join(directory, 'package-lock.json'));
+    f.fail('refresh-npm', message);
+    const result = await f.run({ mode: 'apply' });
+    assert.equal(result.ok, false);
+    assert.ok(result.consumers[0].detail.includes(message));
+    assert.match(result.consumers[0].detail, /Prior node_modules restored/);
+    assert.equal(await readFile(path.join(directory, 'node_modules/retained.txt'), 'utf8'), 'previous installation');
+    assert.deepEqual(await readFile(path.join(directory, 'package-lock.json')), lock);
+  }
+});
+
+test('npm parity failure preserves failed replacements and concurrent configuration edits', async (t) => {
+  const f = await fixture(t);
+  const directory = await npmConsumer(f);
+  f.afterRefresh(async () => {
+    await put(path.join(directory, 'node_modules/concurrent.txt'), 'keep competing work');
+    await put(path.join(directory, '.npmrc'), 'strict-peer-deps=true\n# concurrent edit\n');
+  });
+  const result = await f.run({ mode: 'apply' });
+  assert.equal(result.ok, false);
+  assert.match(result.consumers[0].detail, /changed manifest\/lock\/configuration/);
+  assert.equal(await readFile(path.join(directory, 'node_modules/retained.txt'), 'utf8'), 'previous installation');
+  assert.match(await readFile(path.join(directory, '.npmrc'), 'utf8'), /concurrent edit/);
+  const recovery = (await readdir(path.join(directory, '.runtime/oriz-kit-sync')))[0];
+  assert.equal(await readFile(path.join(directory, '.runtime/oriz-kit-sync', recovery, 'failed-node_modules/concurrent.txt'), 'utf8'), 'keep competing work');
+});
+
+test('npm policy changes during tooling checks stop before moving the prior installation', async (t) => {
+  const f = await fixture(t);
+  const directory = await npmConsumer(f);
+  const runner = async (command, args, options) => {
+    if (options.purpose === 'npm-version') {
+      assert.ok(await readFile(path.join(directory, '.runtime/oriz-kit-sync/active'), 'utf8'));
+      const file = path.join(directory, 'package.json');
+      const manifest = JSON.parse(await readFile(file, 'utf8'));
+      manifest.packageManager = 'npm@1.0.0';
+      await put(file, JSON.stringify(manifest));
+    }
+    return f.runner(command, args, options);
+  };
+  const result = await f.run({ mode: 'apply', runner });
+  assert.equal(result.ok, false);
+  assert.match(result.consumers[0].detail, /configuration changed before npm refresh/);
+  assert.match(result.consumers[0].detail, /backup=.*not moved/);
+  assert.equal(f.calls.some((call) => call.purpose === 'refresh-npm'), false);
+  assert.equal(await readFile(path.join(directory, 'node_modules/retained.txt'), 'utf8'), 'previous installation');
+});
+
+test('npm replacement recovery failure retains the original error and all recovery paths', async (t) => {
+  const f = await fixture(t);
+  const directory = await npmConsumer(f);
+  f.afterRefresh(async () => {
+    const runtime = path.join(directory, '.runtime/oriz-kit-sync');
+    const token = await readFile(path.join(runtime, 'active'), 'utf8');
+    await put(path.join(runtime, token, 'failed-node_modules/competing.txt'), 'preserve recovery destination');
+    throw new Error('EUSAGE original refresh failure');
+  });
+  const result = await f.run({ mode: 'apply' });
+  const detail = result.consumers[0].detail;
+  assert.equal(result.ok, false);
+  assert.match(detail, /EUSAGE original refresh failure/);
+  assert.match(detail, /Replacement recovery failed/);
+  assert.match(detail, /backup=.*previous-node_modules/);
+  assert.match(detail, /replacement=.*failed-node_modules/);
+  assert.match(detail, /competing node_modules left untouched/);
+  const runtime = path.join(directory, '.runtime/oriz-kit-sync');
+  const token = (await readdir(runtime))[0];
+  assert.equal(await readFile(path.join(runtime, token, 'previous-node_modules/retained.txt'), 'utf8'), 'previous installation');
+  assert.equal(await readFile(path.join(runtime, token, 'failed-node_modules/competing.txt'), 'utf8'), 'preserve recovery destination');
+});
+
+test('npm backup restoration and receipt cleanup failures cannot mask the install failure', async (t) => {
+  const f = await fixture(t);
+  const directory = await npmConsumer(f);
+  f.afterRefresh(async () => {
+    const runtime = path.join(directory, '.runtime/oriz-kit-sync');
+    const active = path.join(runtime, 'active');
+    const token = await readFile(active, 'utf8');
+    const backup = path.join(runtime, token, 'previous-node_modules');
+    const retained = path.join(runtime, token, 'retained-prior');
+    await rename(backup, retained);
+    await symlink(retained, backup, 'junction');
+    await rm(active);
+    await mkdir(active);
+    throw new Error('ENOTCACHED original offline failure');
+  });
+  const result = await f.run({ mode: 'apply' });
+  const detail = result.consumers[0].detail;
+  assert.equal(result.ok, false);
+  assert.match(detail, /ENOTCACHED original offline failure/);
+  assert.match(detail, /Prior installation recovery failed/);
+  assert.match(detail, /Transaction lock cleanup failed/);
+  assert.match(detail, /backup=.*previous-node_modules/);
+  assert.match(detail, /replacement=.*failed-node_modules/);
+  assert.match(detail, /active=.*cleanup failed/);
+  const runtime = path.join(directory, '.runtime/oriz-kit-sync');
+  const token = (await readdir(runtime)).find((name) => name !== 'active');
+  assert.equal(await readFile(path.join(runtime, token, 'retained-prior/retained.txt'), 'utf8'), 'previous installation');
+});
+
+test('npm ambiguous locks, workspaces and exact-version mismatches fail before moving installations', async (t) => {
+  for (const problem of ['lock', 'workspace', 'version']) {
+    const f = await fixture(t);
+    const directory = await npmConsumer(f);
+    if (problem === 'lock') await put(path.join(directory, 'pnpm-lock.yaml'), 'lockfileVersion: 9.0');
+    if (problem === 'workspace') await put(path.join(f.root, 'package.json'), '{"workspaces":["subs/**"]}');
+    if (problem === 'version') {
+      const file = path.join(directory, 'package.json');
+      const manifest = JSON.parse(await readFile(file, 'utf8'));
+      manifest.packageManager = 'npm@11.0.0';
+      await put(file, JSON.stringify(manifest));
+    }
+    const result = await f.run({ mode: 'apply' });
+    assert.equal(result.ok, false);
+    assert.equal(f.calls.filter((call) => call.purpose === 'refresh-npm').length, 0);
+    assert.equal(await readFile(path.join(directory, 'node_modules/retained.txt'), 'utf8'), 'previous installation');
+  }
+});
+
+test('npm concurrent transactions reject without moving either installation', async (t) => {
+  const f = await fixture(t);
+  const directory = await npmConsumer(f);
+  const active = path.join(directory, '.runtime/oriz-kit-sync/active');
+  await put(active, 'another live transaction');
+  const result = await f.run({ mode: 'apply' });
+  assert.equal(result.ok, false);
+  assert.match(result.consumers[0].detail, /Another npm sync transaction/);
+  assert.equal(await readFile(active, 'utf8'), 'another live transaction');
+  assert.equal(await readFile(path.join(directory, 'node_modules/retained.txt'), 'utf8'), 'previous installation');
+  assert.equal(f.calls.filter((call) => call.purpose === 'refresh-npm').length, 0);
+});
+
+test('npm successful exit with stale payload rolls back and retains replacement', async (t) => {
+  const f = await fixture(t);
+  const directory = await npmConsumer(f);
+  f.afterRefresh(() => put(path.join(directory, 'node_modules/@chirag127/oriz-shell/dist/client.js'), 'stale client'));
+  const result = await f.run({ mode: 'apply' });
+  assert.equal(result.ok, false);
+  assert.match(result.consumers[0].detail, /parity is still stale/);
+  assert.match(result.consumers[0].detail, /Prior node_modules restored/);
+  const recovery = (await readdir(path.join(directory, '.runtime/oriz-kit-sync')))[0];
+  assert.equal(await readFile(path.join(directory, '.runtime/oriz-kit-sync', recovery, 'failed-node_modules/@chirag127/oriz-shell/dist/client.js'), 'utf8'), 'stale client');
+  assert.equal(await readFile(path.join(directory, 'node_modules/retained.txt'), 'utf8'), 'previous installation');
+});
+
+test('real offline npm ci refreshes local packaged sources with unchanged native lock', async (t) => {
+  const candidates = [...new Set([path.dirname(process.execPath), ...(process.env.PATH ?? '').split(path.delimiter)])]
+    .filter(Boolean).map((directory) => path.join(directory, 'node_modules/npm/bin/npm-cli.js'));
+  let npmCli;
+  for (const candidate of candidates) {
+    try { if ((await stat(candidate)).isFile()) { npmCli = candidate; break; } }
+    catch (error) { if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error; }
+  }
+  if (!npmCli) { t.skip('No installed npm CLI available for isolated offline acceptance'); return; }
+  const f = await fixture(t);
+  // Build only fixture artifacts before generating this fixture's native lock.
+  assert.equal((await f.run({ mode: 'apply' })).build.status, 'built');
+  const directory = await npmConsumer(f);
+  await rm(path.join(directory, 'package-lock.json'));
+  const env = { ...process.env, npm_config_offline: 'true', npm_config_ignore_scripts: 'true', npm_config_audit: 'false', npm_config_fund: 'false' };
+  const prepared = await runCommand(process.execPath, [npmCli, 'install', '--package-lock-only', '--offline', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: directory, env });
+  assert.equal(prepared.code, 0, prepared.stderr);
+  const lock = await readFile(path.join(directory, 'package-lock.json'));
+  // Make installed packaged bytes stale, then exercise the actual npm CLI.
+  await put(path.join(directory, 'node_modules/@chirag127/oriz-shell/dist/client.js'), 'outdated');
+  const runner = (command, args, options) => options.purpose.startsWith('npm') || options.purpose === 'refresh-npm'
+    ? runCommand(command, args, options) : f.runner(command, args, options);
+  const result = await f.run({ mode: 'apply', runner, npmCommand: npmCli });
+  assert.equal(result.ok, true, result.consumers[0].detail);
+  assert.deepEqual(await readFile(path.join(directory, 'package-lock.json')), lock);
+  assert.equal(await readFile(path.join(directory, 'node_modules/@chirag127/oriz-shell/dist/client.js'), 'utf8'), await readFile(path.join(f.pkg('oriz-shell'), 'dist/client.js'), 'utf8'));
+  assert.equal((await f.run()).ok, true);
+});
+
+test('missing exact package-manager pins fail with an explicit offline prerequisite', async (t) => {
+  for (const version of ['12.28.0', '10.34.3']) {
+    const f = await fixture(t);
+    const directory = await f.consumer('subs/pinned/site', 'file');
+    const file = path.join(directory, 'package.json');
+    const manifest = JSON.parse(await readFile(file, 'utf8'));
+    manifest.packageManager = `pnpm@${version}`;
+    await put(file, JSON.stringify(manifest));
+    f.pnpmVersion('12.31.0');
+    const result = await f.run({ mode: 'apply' });
+    assert.equal(result.ok, false);
+    assert.ok(result.consumers[0].detail.includes(`Missing offline prerequisite pnpm@${version}`));
+    assert.match(result.consumers[0].detail, /available pnpm is 12\.31\.0/);
+    assert.equal(refreshCalls(f).length, 0);
+    assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), manifest);
+  }
+});
+
+test('dangling installed package links report missing and retain actionable recovery', async (t) => {
+  for (const protocol of ['link', 'file']) {
+    const f = await fixture(t);
+    const directory = await f.consumer('site', protocol);
+    assert.equal((await f.run({ mode: 'apply' })).ok, true);
+    const installed = path.join(directory, 'node_modules/@chirag127/oriz-shell');
+    await rm(installed, { recursive: true, force: true });
+    await symlink(path.join(directory, 'node_modules/.pnpm/missing'), installed, 'junction');
+    const before = f.calls.length;
+    const check = await f.run();
+    assert.equal(check.ok, false);
+    assert.equal(check.consumers[0].packages[1].status, 'missing');
+    assert.match(check.consumers[0].packages[1].detail, /Dangling installed package link/);
+    assert.doesNotMatch(check.consumers[0].detail, /ENOENT/);
+    assert.equal(f.calls.length, before);
+    const repaired = await f.run({ mode: 'apply' });
+    assert.equal(repaired.ok, true, repaired.consumers[0].detail);
+    assert.equal(repaired.consumers[0].packages[1].status, protocol === 'link' ? 'linked' : 'current');
+  }
 });
 
 test('missing frozen lock blocks refresh instead of using an ancestor lock', async (t) => {

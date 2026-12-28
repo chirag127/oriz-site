@@ -11,13 +11,14 @@ This bundle belongs to `chirag127/oriz-site`. It owns family-wide architecture, 
 
 ## Concepts
 
-- [Architecture](architecture.md) - Current `site/` and 23 direct `subs/oriz-*` checkouts, URL routing, catalog generation, and migration history.
-- [Commands](commands.md) - Current Astro, catalog, shell-check, preview, and deployment commands.
-- [Decisions](decisions.md) - Chronological owner decisions, current portability policy, and clearly separated historical Next.js choices.
-- [Site-type strategy](site-type-strategy.md) - Site types, content ownership, design rules, monetization, and superseded research assumptions.
-- [Portable adapters](adapters.md) - Service interfaces, driver selection, ordered fallback, and the `oz-adapters` plan.
-- [Review lessons](review-lessons.md) - Concrete defects from earlier ORIZ reviews and checks that prevent recurrence.
-- [Push alerts](push-alerts.md) - Opt-in policy, historical FCM design, and gaps in the current Astro checkout.
+* [Architecture](architecture.md) - Current repository ownership, Astro catalog build, path routing, and migration history for the ORIZ family.
+* [Commands](commands.md) - Commands and prerequisites for the Astro home site, catalog, and scoped child operations.
+* [Decisions](decisions.md) - Chronological ORIZ decisions distinguish the current Astro umbrella and portable services from retired Next.js and static-only policies.
+* [Site-type strategy](site-type-strategy.md) - Site-type guidance covers useful content, browser tools, shared design and sustainable hosting across the ORIZ categories.
+* [Portable adapters](adapters.md) - ORIZ services use common interfaces, environment-selected drivers and ordered fallback without splitting primary writes across stores.
+* [Shared services and free-only hosting](free-only-services.md) - Owner decisions for Recharts, provider-neutral automated advertising, Firebase-first hosting, and strict no-charge service boundaries across ORIZ.
+* [Review lessons](review-lessons.md) - Recurring defects from earlier ORIZ reviews guide focused checks for sync, consent, datasets, tools, AI, and test quality.
+* [Push alerts](push-alerts.md) - Opt-in push policy preserves the historical FCM design and identifies the missing sender in the current Astro tree.
 
 ## Child bundles
 

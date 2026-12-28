@@ -1,0 +1,1793 @@
+{
+  "results": [
+    {
+      "name": "text",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "rgb(247, 245, 240)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TXTOrizText",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Home",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/text/privacy/"
+          },
+          {
+            "text": "Word counter",
+            "href": "/text/word-counter/"
+          },
+          {
+            "text": "Readability",
+            "href": "/text/readability/"
+          },
+          {
+            "text": "Detect language",
+            "href": "/text/language-detector/"
+          },
+          {
+            "text": "Unicode inspector",
+            "href": "/text/unicode-inspector/"
+          },
+          {
+            "text": "Case converter",
+            "href": "/text/case-converter/"
+          },
+          {
+            "text": "Text cleaner",
+            "href": "/text/text-cleaner/"
+          },
+          {
+            "text": "Line tools",
+            "href": "/text/line-tools/"
+          },
+          {
+            "text": "Find and replace",
+            "href": "/text/find-replace/"
+          },
+          {
+            "text": "Slug generator",
+            "href": "/text/slug-generator/"
+          },
+          {
+            "text": "Fancy text",
+            "href": "/text/fancy-text/"
+          },
+          {
+            "text": "Text diff",
+            "href": "/text/text-diff/"
+          },
+          {
+            "text": "Markdown editor",
+            "href": "/text/markdown-editor/"
+          },
+          {
+            "text": "Text to speech",
+            "href": "/text/text-to-speech/"
+          },
+          {
+            "text": "Transliterate",
+            "href": "/text/transliterate/"
+          },
+          {
+            "text": "Translate",
+            "href": "/text/translate/"
+          },
+          {
+            "text": "Lorem ipsum",
+            "href": "/text/lorem-ipsum/"
+          },
+          {
+            "text": "Name generator",
+            "href": "/text/name-generator/"
+          },
+          {
+            "text": "Summarizer",
+            "href": "/text/summarizer/"
+          },
+          {
+            "text": "Rewriter",
+            "href": "/text/rewriter/"
+          },
+          {
+            "text": "Writing assistant",
+            "href": "/text/writing-assistant/"
+          },
+          {
+            "text": "Headline ideas",
+            "href": "/text/headline-ideas/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search text tools…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "text",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "rgb(17, 24, 32)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TXTOrizText",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Home",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/text/privacy/"
+          },
+          {
+            "text": "Word counter",
+            "href": "/text/word-counter/"
+          },
+          {
+            "text": "Readability",
+            "href": "/text/readability/"
+          },
+          {
+            "text": "Detect language",
+            "href": "/text/language-detector/"
+          },
+          {
+            "text": "Unicode inspector",
+            "href": "/text/unicode-inspector/"
+          },
+          {
+            "text": "Case converter",
+            "href": "/text/case-converter/"
+          },
+          {
+            "text": "Text cleaner",
+            "href": "/text/text-cleaner/"
+          },
+          {
+            "text": "Line tools",
+            "href": "/text/line-tools/"
+          },
+          {
+            "text": "Find and replace",
+            "href": "/text/find-replace/"
+          },
+          {
+            "text": "Slug generator",
+            "href": "/text/slug-generator/"
+          },
+          {
+            "text": "Fancy text",
+            "href": "/text/fancy-text/"
+          },
+          {
+            "text": "Text diff",
+            "href": "/text/text-diff/"
+          },
+          {
+            "text": "Markdown editor",
+            "href": "/text/markdown-editor/"
+          },
+          {
+            "text": "Text to speech",
+            "href": "/text/text-to-speech/"
+          },
+          {
+            "text": "Transliterate",
+            "href": "/text/transliterate/"
+          },
+          {
+            "text": "Translate",
+            "href": "/text/translate/"
+          },
+          {
+            "text": "Lorem ipsum",
+            "href": "/text/lorem-ipsum/"
+          },
+          {
+            "text": "Name generator",
+            "href": "/text/name-generator/"
+          },
+          {
+            "text": "Summarizer",
+            "href": "/text/summarizer/"
+          },
+          {
+            "text": "Rewriter",
+            "href": "/text/rewriter/"
+          },
+          {
+            "text": "Writing assistant",
+            "href": "/text/writing-assistant/"
+          },
+          {
+            "text": "Headline ideas",
+            "href": "/text/headline-ideas/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search text tools…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "text",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "rgb(247, 245, 240)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TXTOrizText",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Home",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/text/privacy/"
+          },
+          {
+            "text": "Word counter",
+            "href": "/text/word-counter/"
+          },
+          {
+            "text": "Readability",
+            "href": "/text/readability/"
+          },
+          {
+            "text": "Detect language",
+            "href": "/text/language-detector/"
+          },
+          {
+            "text": "Unicode inspector",
+            "href": "/text/unicode-inspector/"
+          },
+          {
+            "text": "Case converter",
+            "href": "/text/case-converter/"
+          },
+          {
+            "text": "Text cleaner",
+            "href": "/text/text-cleaner/"
+          },
+          {
+            "text": "Line tools",
+            "href": "/text/line-tools/"
+          },
+          {
+            "text": "Find and replace",
+            "href": "/text/find-replace/"
+          },
+          {
+            "text": "Slug generator",
+            "href": "/text/slug-generator/"
+          },
+          {
+            "text": "Fancy text",
+            "href": "/text/fancy-text/"
+          },
+          {
+            "text": "Text diff",
+            "href": "/text/text-diff/"
+          },
+          {
+            "text": "Markdown editor",
+            "href": "/text/markdown-editor/"
+          },
+          {
+            "text": "Text to speech",
+            "href": "/text/text-to-speech/"
+          },
+          {
+            "text": "Transliterate",
+            "href": "/text/transliterate/"
+          },
+          {
+            "text": "Translate",
+            "href": "/text/translate/"
+          },
+          {
+            "text": "Lorem ipsum",
+            "href": "/text/lorem-ipsum/"
+          },
+          {
+            "text": "Name generator",
+            "href": "/text/name-generator/"
+          },
+          {
+            "text": "Summarizer",
+            "href": "/text/summarizer/"
+          },
+          {
+            "text": "Rewriter",
+            "href": "/text/rewriter/"
+          },
+          {
+            "text": "Writing assistant",
+            "href": "/text/writing-assistant/"
+          },
+          {
+            "text": "Headline ideas",
+            "href": "/text/headline-ideas/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search text tools…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "text",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "rgb(17, 24, 32)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TXTOrizText",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Home",
+            "href": "/text/"
+          },
+          {
+            "text": "AI settings",
+            "href": "/text/settings/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/text/privacy/"
+          },
+          {
+            "text": "Word counter",
+            "href": "/text/word-counter/"
+          },
+          {
+            "text": "Readability",
+            "href": "/text/readability/"
+          },
+          {
+            "text": "Detect language",
+            "href": "/text/language-detector/"
+          },
+          {
+            "text": "Unicode inspector",
+            "href": "/text/unicode-inspector/"
+          },
+          {
+            "text": "Case converter",
+            "href": "/text/case-converter/"
+          },
+          {
+            "text": "Text cleaner",
+            "href": "/text/text-cleaner/"
+          },
+          {
+            "text": "Line tools",
+            "href": "/text/line-tools/"
+          },
+          {
+            "text": "Find and replace",
+            "href": "/text/find-replace/"
+          },
+          {
+            "text": "Slug generator",
+            "href": "/text/slug-generator/"
+          },
+          {
+            "text": "Fancy text",
+            "href": "/text/fancy-text/"
+          },
+          {
+            "text": "Text diff",
+            "href": "/text/text-diff/"
+          },
+          {
+            "text": "Markdown editor",
+            "href": "/text/markdown-editor/"
+          },
+          {
+            "text": "Text to speech",
+            "href": "/text/text-to-speech/"
+          },
+          {
+            "text": "Transliterate",
+            "href": "/text/transliterate/"
+          },
+          {
+            "text": "Translate",
+            "href": "/text/translate/"
+          },
+          {
+            "text": "Lorem ipsum",
+            "href": "/text/lorem-ipsum/"
+          },
+          {
+            "text": "Name generator",
+            "href": "/text/name-generator/"
+          },
+          {
+            "text": "Summarizer",
+            "href": "/text/summarizer/"
+          },
+          {
+            "text": "Rewriter",
+            "href": "/text/rewriter/"
+          },
+          {
+            "text": "Writing assistant",
+            "href": "/text/writing-assistant/"
+          },
+          {
+            "text": "Headline ideas",
+            "href": "/text/headline-ideas/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search text tools…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "tech",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "rgb(247, 245, 240)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TEOrizTech",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Home",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Glossary",
+            "href": "/blog/tech/glossary/"
+          },
+          {
+            "text": "Windows",
+            "href": "/blog/tech/devices-and-apps/windows/"
+          },
+          {
+            "text": "Android",
+            "href": "/blog/tech/devices-and-apps/android/"
+          },
+          {
+            "text": "Browsers",
+            "href": "/blog/tech/devices-and-apps/browsers/"
+          },
+          {
+            "text": "Backups and migration",
+            "href": "/blog/tech/devices-and-apps/backups-and-migration/"
+          },
+          {
+            "text": "Terminal and shell",
+            "href": "/blog/tech/developer-and-web/terminal-and-shell/"
+          },
+          {
+            "text": "Git and GitHub",
+            "href": "/blog/tech/developer-and-web/git-and-github/"
+          },
+          {
+            "text": "Web platform",
+            "href": "/blog/tech/developer-and-web/web-platform/"
+          },
+          {
+            "text": "Hosting and deploy",
+            "href": "/blog/tech/developer-and-web/hosting-and-deploy/"
+          },
+          {
+            "text": "APIs and data formats",
+            "href": "/blog/tech/developer-and-web/apis-and-data-formats/"
+          },
+          {
+            "text": "Docker and homelab",
+            "href": "/blog/tech/developer-and-web/docker-and-homelab/"
+          },
+          {
+            "text": "Phones from Rs 15,000 to 30,000",
+            "href": "/blog/tech/phones-and-wearables/phones-15000-to-30000/"
+          },
+          {
+            "text": "Smartwatches and bands",
+            "href": "/blog/tech/phones-and-wearables/smartwatches-and-bands/"
+          },
+          {
+            "text": "Earbuds and headphones",
+            "href": "/blog/tech/phones-and-wearables/earbuds-and-headphones/"
+          },
+          {
+            "text": "Laptops",
+            "href": "/blog/tech/computers-and-home-tech/laptops/"
+          },
+          {
+            "text": "Routers and broadband",
+            "href": "/blog/tech/computers-and-home-tech/routers-and-broadband/"
+          },
+          {
+            "text": "Power and UPS",
+            "href": "/blog/tech/computers-and-home-tech/power-and-ups/"
+          },
+          {
+            "text": "Sale seasons and deals",
+            "href": "/blog/tech/smart-buying-india/sale-seasons-and-deals/"
+          },
+          {
+            "text": "EMI, cards and cashback",
+            "href": "/blog/tech/smart-buying-india/emi-cards-and-cashback/"
+          },
+          {
+            "text": "Warranty and repair",
+            "href": "/blog/tech/smart-buying-india/warranty-and-repair/"
+          },
+          {
+            "text": "Refurbished and resale",
+            "href": "/blog/tech/smart-buying-india/refurbished-and-resale/"
+          },
+          {
+            "text": "E-waste and recycling",
+            "href": "/blog/tech/smart-buying-india/e-waste-and-recycling/"
+          },
+          {
+            "text": "UPI and payment fraud",
+            "href": "/blog/tech/scams-and-fraud/upi-and-payment-fraud/"
+          },
+          {
+            "text": "Job and investment scams",
+            "href": "/blog/tech/scams-and-fraud/job-and-investment-scams/"
+          },
+          {
+            "text": "Phishing and fake apps",
+            "href": "/blog/tech/scams-and-fraud/phishing-and-fake-apps/"
+          },
+          {
+            "text": "SIM swap and OTP",
+            "href": "/blog/tech/scams-and-fraud/sim-swap-and-otp/"
+          },
+          {
+            "text": "Deepfake and voice scams",
+            "href": "/blog/tech/scams-and-fraud/deepfake-and-voice-scams/"
+          },
+          {
+            "text": "Reporting and recovery",
+            "href": "/blog/tech/scams-and-fraud/reporting-and-recovery/"
+          },
+          {
+            "text": "Passwords and passkeys",
+            "href": "/blog/tech/privacy-and-security/passwords-and-passkeys/"
+          },
+          {
+            "text": "Two-factor and recovery",
+            "href": "/blog/tech/privacy-and-security/two-factor-and-recovery/"
+          },
+          {
+            "text": "Phone and PC hardening",
+            "href": "/blog/tech/privacy-and-security/phone-and-pc-hardening/"
+          },
+          {
+            "text": "Browser and DNS privacy",
+            "href": "/blog/tech/privacy-and-security/browser-and-dns-privacy/"
+          },
+          {
+            "text": "Data rights and laws",
+            "href": "/blog/tech/privacy-and-security/data-rights-and-laws/"
+          },
+          {
+            "text": "Photo and file metadata",
+            "href": "/blog/tech/privacy-and-security/photo-and-file-metadata/"
+          },
+          {
+            "text": "Kids and family safety",
+            "href": "/blog/tech/privacy-and-security/kids-and-family-safety/"
+          },
+          {
+            "text": "PDF and documents",
+            "href": "/blog/tech/productivity-and-accessibility/pdf-and-documents/"
+          },
+          {
+            "text": "Text and writing tools",
+            "href": "/blog/tech/productivity-and-accessibility/text-and-writing-tools/"
+          },
+          {
+            "text": "Government form files",
+            "href": "/blog/tech/productivity-and-accessibility/govt-form-files/"
+          },
+          {
+            "text": "Notes and knowledge",
+            "href": "/blog/tech/productivity-and-accessibility/notes-and-knowledge/"
+          },
+          {
+            "text": "Accessibility settings",
+            "href": "/blog/tech/productivity-and-accessibility/accessibility-settings/"
+          },
+          {
+            "text": "Accessible design",
+            "href": "/blog/tech/productivity-and-accessibility/accessible-design/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search tech guides…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "tech",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "rgb(17, 24, 32)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TEOrizTech",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Home",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Glossary",
+            "href": "/blog/tech/glossary/"
+          },
+          {
+            "text": "Windows",
+            "href": "/blog/tech/devices-and-apps/windows/"
+          },
+          {
+            "text": "Android",
+            "href": "/blog/tech/devices-and-apps/android/"
+          },
+          {
+            "text": "Browsers",
+            "href": "/blog/tech/devices-and-apps/browsers/"
+          },
+          {
+            "text": "Backups and migration",
+            "href": "/blog/tech/devices-and-apps/backups-and-migration/"
+          },
+          {
+            "text": "Terminal and shell",
+            "href": "/blog/tech/developer-and-web/terminal-and-shell/"
+          },
+          {
+            "text": "Git and GitHub",
+            "href": "/blog/tech/developer-and-web/git-and-github/"
+          },
+          {
+            "text": "Web platform",
+            "href": "/blog/tech/developer-and-web/web-platform/"
+          },
+          {
+            "text": "Hosting and deploy",
+            "href": "/blog/tech/developer-and-web/hosting-and-deploy/"
+          },
+          {
+            "text": "APIs and data formats",
+            "href": "/blog/tech/developer-and-web/apis-and-data-formats/"
+          },
+          {
+            "text": "Docker and homelab",
+            "href": "/blog/tech/developer-and-web/docker-and-homelab/"
+          },
+          {
+            "text": "Phones from Rs 15,000 to 30,000",
+            "href": "/blog/tech/phones-and-wearables/phones-15000-to-30000/"
+          },
+          {
+            "text": "Smartwatches and bands",
+            "href": "/blog/tech/phones-and-wearables/smartwatches-and-bands/"
+          },
+          {
+            "text": "Earbuds and headphones",
+            "href": "/blog/tech/phones-and-wearables/earbuds-and-headphones/"
+          },
+          {
+            "text": "Laptops",
+            "href": "/blog/tech/computers-and-home-tech/laptops/"
+          },
+          {
+            "text": "Routers and broadband",
+            "href": "/blog/tech/computers-and-home-tech/routers-and-broadband/"
+          },
+          {
+            "text": "Power and UPS",
+            "href": "/blog/tech/computers-and-home-tech/power-and-ups/"
+          },
+          {
+            "text": "Sale seasons and deals",
+            "href": "/blog/tech/smart-buying-india/sale-seasons-and-deals/"
+          },
+          {
+            "text": "EMI, cards and cashback",
+            "href": "/blog/tech/smart-buying-india/emi-cards-and-cashback/"
+          },
+          {
+            "text": "Warranty and repair",
+            "href": "/blog/tech/smart-buying-india/warranty-and-repair/"
+          },
+          {
+            "text": "Refurbished and resale",
+            "href": "/blog/tech/smart-buying-india/refurbished-and-resale/"
+          },
+          {
+            "text": "E-waste and recycling",
+            "href": "/blog/tech/smart-buying-india/e-waste-and-recycling/"
+          },
+          {
+            "text": "UPI and payment fraud",
+            "href": "/blog/tech/scams-and-fraud/upi-and-payment-fraud/"
+          },
+          {
+            "text": "Job and investment scams",
+            "href": "/blog/tech/scams-and-fraud/job-and-investment-scams/"
+          },
+          {
+            "text": "Phishing and fake apps",
+            "href": "/blog/tech/scams-and-fraud/phishing-and-fake-apps/"
+          },
+          {
+            "text": "SIM swap and OTP",
+            "href": "/blog/tech/scams-and-fraud/sim-swap-and-otp/"
+          },
+          {
+            "text": "Deepfake and voice scams",
+            "href": "/blog/tech/scams-and-fraud/deepfake-and-voice-scams/"
+          },
+          {
+            "text": "Reporting and recovery",
+            "href": "/blog/tech/scams-and-fraud/reporting-and-recovery/"
+          },
+          {
+            "text": "Passwords and passkeys",
+            "href": "/blog/tech/privacy-and-security/passwords-and-passkeys/"
+          },
+          {
+            "text": "Two-factor and recovery",
+            "href": "/blog/tech/privacy-and-security/two-factor-and-recovery/"
+          },
+          {
+            "text": "Phone and PC hardening",
+            "href": "/blog/tech/privacy-and-security/phone-and-pc-hardening/"
+          },
+          {
+            "text": "Browser and DNS privacy",
+            "href": "/blog/tech/privacy-and-security/browser-and-dns-privacy/"
+          },
+          {
+            "text": "Data rights and laws",
+            "href": "/blog/tech/privacy-and-security/data-rights-and-laws/"
+          },
+          {
+            "text": "Photo and file metadata",
+            "href": "/blog/tech/privacy-and-security/photo-and-file-metadata/"
+          },
+          {
+            "text": "Kids and family safety",
+            "href": "/blog/tech/privacy-and-security/kids-and-family-safety/"
+          },
+          {
+            "text": "PDF and documents",
+            "href": "/blog/tech/productivity-and-accessibility/pdf-and-documents/"
+          },
+          {
+            "text": "Text and writing tools",
+            "href": "/blog/tech/productivity-and-accessibility/text-and-writing-tools/"
+          },
+          {
+            "text": "Government form files",
+            "href": "/blog/tech/productivity-and-accessibility/govt-form-files/"
+          },
+          {
+            "text": "Notes and knowledge",
+            "href": "/blog/tech/productivity-and-accessibility/notes-and-knowledge/"
+          },
+          {
+            "text": "Accessibility settings",
+            "href": "/blog/tech/productivity-and-accessibility/accessibility-settings/"
+          },
+          {
+            "text": "Accessible design",
+            "href": "/blog/tech/productivity-and-accessibility/accessible-design/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search tech guides…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "tech",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "rgb(247, 245, 240)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TEOrizTech",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Home",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Glossary",
+            "href": "/blog/tech/glossary/"
+          },
+          {
+            "text": "Windows",
+            "href": "/blog/tech/devices-and-apps/windows/"
+          },
+          {
+            "text": "Android",
+            "href": "/blog/tech/devices-and-apps/android/"
+          },
+          {
+            "text": "Browsers",
+            "href": "/blog/tech/devices-and-apps/browsers/"
+          },
+          {
+            "text": "Backups and migration",
+            "href": "/blog/tech/devices-and-apps/backups-and-migration/"
+          },
+          {
+            "text": "Terminal and shell",
+            "href": "/blog/tech/developer-and-web/terminal-and-shell/"
+          },
+          {
+            "text": "Git and GitHub",
+            "href": "/blog/tech/developer-and-web/git-and-github/"
+          },
+          {
+            "text": "Web platform",
+            "href": "/blog/tech/developer-and-web/web-platform/"
+          },
+          {
+            "text": "Hosting and deploy",
+            "href": "/blog/tech/developer-and-web/hosting-and-deploy/"
+          },
+          {
+            "text": "APIs and data formats",
+            "href": "/blog/tech/developer-and-web/apis-and-data-formats/"
+          },
+          {
+            "text": "Docker and homelab",
+            "href": "/blog/tech/developer-and-web/docker-and-homelab/"
+          },
+          {
+            "text": "Phones from Rs 15,000 to 30,000",
+            "href": "/blog/tech/phones-and-wearables/phones-15000-to-30000/"
+          },
+          {
+            "text": "Smartwatches and bands",
+            "href": "/blog/tech/phones-and-wearables/smartwatches-and-bands/"
+          },
+          {
+            "text": "Earbuds and headphones",
+            "href": "/blog/tech/phones-and-wearables/earbuds-and-headphones/"
+          },
+          {
+            "text": "Laptops",
+            "href": "/blog/tech/computers-and-home-tech/laptops/"
+          },
+          {
+            "text": "Routers and broadband",
+            "href": "/blog/tech/computers-and-home-tech/routers-and-broadband/"
+          },
+          {
+            "text": "Power and UPS",
+            "href": "/blog/tech/computers-and-home-tech/power-and-ups/"
+          },
+          {
+            "text": "Sale seasons and deals",
+            "href": "/blog/tech/smart-buying-india/sale-seasons-and-deals/"
+          },
+          {
+            "text": "EMI, cards and cashback",
+            "href": "/blog/tech/smart-buying-india/emi-cards-and-cashback/"
+          },
+          {
+            "text": "Warranty and repair",
+            "href": "/blog/tech/smart-buying-india/warranty-and-repair/"
+          },
+          {
+            "text": "Refurbished and resale",
+            "href": "/blog/tech/smart-buying-india/refurbished-and-resale/"
+          },
+          {
+            "text": "E-waste and recycling",
+            "href": "/blog/tech/smart-buying-india/e-waste-and-recycling/"
+          },
+          {
+            "text": "UPI and payment fraud",
+            "href": "/blog/tech/scams-and-fraud/upi-and-payment-fraud/"
+          },
+          {
+            "text": "Job and investment scams",
+            "href": "/blog/tech/scams-and-fraud/job-and-investment-scams/"
+          },
+          {
+            "text": "Phishing and fake apps",
+            "href": "/blog/tech/scams-and-fraud/phishing-and-fake-apps/"
+          },
+          {
+            "text": "SIM swap and OTP",
+            "href": "/blog/tech/scams-and-fraud/sim-swap-and-otp/"
+          },
+          {
+            "text": "Deepfake and voice scams",
+            "href": "/blog/tech/scams-and-fraud/deepfake-and-voice-scams/"
+          },
+          {
+            "text": "Reporting and recovery",
+            "href": "/blog/tech/scams-and-fraud/reporting-and-recovery/"
+          },
+          {
+            "text": "Passwords and passkeys",
+            "href": "/blog/tech/privacy-and-security/passwords-and-passkeys/"
+          },
+          {
+            "text": "Two-factor and recovery",
+            "href": "/blog/tech/privacy-and-security/two-factor-and-recovery/"
+          },
+          {
+            "text": "Phone and PC hardening",
+            "href": "/blog/tech/privacy-and-security/phone-and-pc-hardening/"
+          },
+          {
+            "text": "Browser and DNS privacy",
+            "href": "/blog/tech/privacy-and-security/browser-and-dns-privacy/"
+          },
+          {
+            "text": "Data rights and laws",
+            "href": "/blog/tech/privacy-and-security/data-rights-and-laws/"
+          },
+          {
+            "text": "Photo and file metadata",
+            "href": "/blog/tech/privacy-and-security/photo-and-file-metadata/"
+          },
+          {
+            "text": "Kids and family safety",
+            "href": "/blog/tech/privacy-and-security/kids-and-family-safety/"
+          },
+          {
+            "text": "PDF and documents",
+            "href": "/blog/tech/productivity-and-accessibility/pdf-and-documents/"
+          },
+          {
+            "text": "Text and writing tools",
+            "href": "/blog/tech/productivity-and-accessibility/text-and-writing-tools/"
+          },
+          {
+            "text": "Government form files",
+            "href": "/blog/tech/productivity-and-accessibility/govt-form-files/"
+          },
+          {
+            "text": "Notes and knowledge",
+            "href": "/blog/tech/productivity-and-accessibility/notes-and-knowledge/"
+          },
+          {
+            "text": "Accessibility settings",
+            "href": "/blog/tech/productivity-and-accessibility/accessibility-settings/"
+          },
+          {
+            "text": "Accessible design",
+            "href": "/blog/tech/productivity-and-accessibility/accessible-design/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search tech guides…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "tech",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "rgb(17, 24, 32)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "TEOrizTech",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Home",
+            "href": "/blog/tech/"
+          },
+          {
+            "text": "Glossary",
+            "href": "/blog/tech/glossary/"
+          },
+          {
+            "text": "Windows",
+            "href": "/blog/tech/devices-and-apps/windows/"
+          },
+          {
+            "text": "Android",
+            "href": "/blog/tech/devices-and-apps/android/"
+          },
+          {
+            "text": "Browsers",
+            "href": "/blog/tech/devices-and-apps/browsers/"
+          },
+          {
+            "text": "Backups and migration",
+            "href": "/blog/tech/devices-and-apps/backups-and-migration/"
+          },
+          {
+            "text": "Terminal and shell",
+            "href": "/blog/tech/developer-and-web/terminal-and-shell/"
+          },
+          {
+            "text": "Git and GitHub",
+            "href": "/blog/tech/developer-and-web/git-and-github/"
+          },
+          {
+            "text": "Web platform",
+            "href": "/blog/tech/developer-and-web/web-platform/"
+          },
+          {
+            "text": "Hosting and deploy",
+            "href": "/blog/tech/developer-and-web/hosting-and-deploy/"
+          },
+          {
+            "text": "APIs and data formats",
+            "href": "/blog/tech/developer-and-web/apis-and-data-formats/"
+          },
+          {
+            "text": "Docker and homelab",
+            "href": "/blog/tech/developer-and-web/docker-and-homelab/"
+          },
+          {
+            "text": "Phones from Rs 15,000 to 30,000",
+            "href": "/blog/tech/phones-and-wearables/phones-15000-to-30000/"
+          },
+          {
+            "text": "Smartwatches and bands",
+            "href": "/blog/tech/phones-and-wearables/smartwatches-and-bands/"
+          },
+          {
+            "text": "Earbuds and headphones",
+            "href": "/blog/tech/phones-and-wearables/earbuds-and-headphones/"
+          },
+          {
+            "text": "Laptops",
+            "href": "/blog/tech/computers-and-home-tech/laptops/"
+          },
+          {
+            "text": "Routers and broadband",
+            "href": "/blog/tech/computers-and-home-tech/routers-and-broadband/"
+          },
+          {
+            "text": "Power and UPS",
+            "href": "/blog/tech/computers-and-home-tech/power-and-ups/"
+          },
+          {
+            "text": "Sale seasons and deals",
+            "href": "/blog/tech/smart-buying-india/sale-seasons-and-deals/"
+          },
+          {
+            "text": "EMI, cards and cashback",
+            "href": "/blog/tech/smart-buying-india/emi-cards-and-cashback/"
+          },
+          {
+            "text": "Warranty and repair",
+            "href": "/blog/tech/smart-buying-india/warranty-and-repair/"
+          },
+          {
+            "text": "Refurbished and resale",
+            "href": "/blog/tech/smart-buying-india/refurbished-and-resale/"
+          },
+          {
+            "text": "E-waste and recycling",
+            "href": "/blog/tech/smart-buying-india/e-waste-and-recycling/"
+          },
+          {
+            "text": "UPI and payment fraud",
+            "href": "/blog/tech/scams-and-fraud/upi-and-payment-fraud/"
+          },
+          {
+            "text": "Job and investment scams",
+            "href": "/blog/tech/scams-and-fraud/job-and-investment-scams/"
+          },
+          {
+            "text": "Phishing and fake apps",
+            "href": "/blog/tech/scams-and-fraud/phishing-and-fake-apps/"
+          },
+          {
+            "text": "SIM swap and OTP",
+            "href": "/blog/tech/scams-and-fraud/sim-swap-and-otp/"
+          },
+          {
+            "text": "Deepfake and voice scams",
+            "href": "/blog/tech/scams-and-fraud/deepfake-and-voice-scams/"
+          },
+          {
+            "text": "Reporting and recovery",
+            "href": "/blog/tech/scams-and-fraud/reporting-and-recovery/"
+          },
+          {
+            "text": "Passwords and passkeys",
+            "href": "/blog/tech/privacy-and-security/passwords-and-passkeys/"
+          },
+          {
+            "text": "Two-factor and recovery",
+            "href": "/blog/tech/privacy-and-security/two-factor-and-recovery/"
+          },
+          {
+            "text": "Phone and PC hardening",
+            "href": "/blog/tech/privacy-and-security/phone-and-pc-hardening/"
+          },
+          {
+            "text": "Browser and DNS privacy",
+            "href": "/blog/tech/privacy-and-security/browser-and-dns-privacy/"
+          },
+          {
+            "text": "Data rights and laws",
+            "href": "/blog/tech/privacy-and-security/data-rights-and-laws/"
+          },
+          {
+            "text": "Photo and file metadata",
+            "href": "/blog/tech/privacy-and-security/photo-and-file-metadata/"
+          },
+          {
+            "text": "Kids and family safety",
+            "href": "/blog/tech/privacy-and-security/kids-and-family-safety/"
+          },
+          {
+            "text": "PDF and documents",
+            "href": "/blog/tech/productivity-and-accessibility/pdf-and-documents/"
+          },
+          {
+            "text": "Text and writing tools",
+            "href": "/blog/tech/productivity-and-accessibility/text-and-writing-tools/"
+          },
+          {
+            "text": "Government form files",
+            "href": "/blog/tech/productivity-and-accessibility/govt-form-files/"
+          },
+          {
+            "text": "Notes and knowledge",
+            "href": "/blog/tech/productivity-and-accessibility/notes-and-knowledge/"
+          },
+          {
+            "text": "Accessibility settings",
+            "href": "/blog/tech/productivity-and-accessibility/accessibility-settings/"
+          },
+          {
+            "text": "Accessible design",
+            "href": "/blog/tech/productivity-and-accessibility/accessible-design/"
+          }
+        ]
+      },
+      "openerCount": 1,
+      "openFocus": "<input data-slot=\"command-input\" class=\"flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\" placeholder=\"Search tech guides…\" cmdk-input=\"\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-autocomplete=\"list\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"radix-_r_3_\" aria-labelledby=\"radix-_r_4_\" id=\"radix-_r_5_\" type=\"text\" value=\"\">",
+      "returnFocus": true
+    },
+    {
+      "name": "play",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "rgb(247, 245, 240)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "OOrizPlay",
+            "href": "/play/"
+          },
+          {
+            "text": "All games",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Home",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Typing Test",
+            "href": "/play/typing-test/"
+          },
+          {
+            "text": "Trivia",
+            "href": "/play/trivia/"
+          },
+          {
+            "text": "Riddles",
+            "href": "/play/riddles/"
+          },
+          {
+            "text": "20 Questions",
+            "href": "/play/twenty-questions/"
+          },
+          {
+            "text": "2048",
+            "href": "/play/2048/"
+          },
+          {
+            "text": "Tic-Tac-Toe",
+            "href": "/play/tic-tac-toe/"
+          },
+          {
+            "text": "Connect Four",
+            "href": "/play/connect-four/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/play/privacy/"
+          }
+        ]
+      },
+      "manifest": {
+        "id": "/play/",
+        "name": "Oriz Play",
+        "short_name": "Oriz Play",
+        "description": "Free browser games, word puzzles, story dice and AI characters.",
+        "start_url": "/play/",
+        "scope": "/play/",
+        "display": "standalone",
+        "background_color": "#f7f5f0",
+        "theme_color": "#174f78",
+        "icons": [
+          {
+            "src": "/play/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      }
+    },
+    {
+      "name": "play",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "rgb(17, 24, 32)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "OOrizPlay",
+            "href": "/play/"
+          },
+          {
+            "text": "All games",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Home",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Typing Test",
+            "href": "/play/typing-test/"
+          },
+          {
+            "text": "Trivia",
+            "href": "/play/trivia/"
+          },
+          {
+            "text": "Riddles",
+            "href": "/play/riddles/"
+          },
+          {
+            "text": "20 Questions",
+            "href": "/play/twenty-questions/"
+          },
+          {
+            "text": "2048",
+            "href": "/play/2048/"
+          },
+          {
+            "text": "Tic-Tac-Toe",
+            "href": "/play/tic-tac-toe/"
+          },
+          {
+            "text": "Connect Four",
+            "href": "/play/connect-four/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/play/privacy/"
+          }
+        ]
+      },
+      "manifest": {
+        "id": "/play/",
+        "name": "Oriz Play",
+        "short_name": "Oriz Play",
+        "description": "Free browser games, word puzzles, story dice and AI characters.",
+        "start_url": "/play/",
+        "scope": "/play/",
+        "display": "standalone",
+        "background_color": "#f7f5f0",
+        "theme_color": "#174f78",
+        "icons": [
+          {
+            "src": "/play/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      }
+    },
+    {
+      "name": "play",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "rgb(247, 245, 240)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#f7f5f0\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "OOrizPlay",
+            "href": "/play/"
+          },
+          {
+            "text": "All games",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Home",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Typing Test",
+            "href": "/play/typing-test/"
+          },
+          {
+            "text": "Trivia",
+            "href": "/play/trivia/"
+          },
+          {
+            "text": "Riddles",
+            "href": "/play/riddles/"
+          },
+          {
+            "text": "20 Questions",
+            "href": "/play/twenty-questions/"
+          },
+          {
+            "text": "2048",
+            "href": "/play/2048/"
+          },
+          {
+            "text": "Tic-Tac-Toe",
+            "href": "/play/tic-tac-toe/"
+          },
+          {
+            "text": "Connect Four",
+            "href": "/play/connect-four/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/play/privacy/"
+          }
+        ]
+      },
+      "manifest": {
+        "id": "/play/",
+        "name": "Oriz Play",
+        "short_name": "Oriz Play",
+        "description": "Free browser games, word puzzles, story dice and AI characters.",
+        "start_url": "/play/",
+        "scope": "/play/",
+        "display": "standalone",
+        "background_color": "#f7f5f0",
+        "theme_color": "#174f78",
+        "icons": [
+          {
+            "src": "/play/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      }
+    },
+    {
+      "name": "play",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "status": 200,
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "rgb(17, 24, 32)",
+        "theme": [
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: dark)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"theme-color\" content=\"#111820\" media=\"(prefers-color-scheme: light)\">",
+          "<meta name=\"color-scheme\" content=\"light dark\">"
+        ],
+        "links": [
+          {
+            "text": "OOrizPlay",
+            "href": "/play/"
+          },
+          {
+            "text": "All games",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Home",
+            "href": "/play/"
+          },
+          {
+            "text": "Daily Word",
+            "href": "/play/daily-word/"
+          },
+          {
+            "text": "Sudoku",
+            "href": "/play/sudoku/"
+          },
+          {
+            "text": "Story Dice",
+            "href": "/play/story-dice/"
+          },
+          {
+            "text": "AI Characters",
+            "href": "/play/characters/"
+          },
+          {
+            "text": "Typing Test",
+            "href": "/play/typing-test/"
+          },
+          {
+            "text": "Trivia",
+            "href": "/play/trivia/"
+          },
+          {
+            "text": "Riddles",
+            "href": "/play/riddles/"
+          },
+          {
+            "text": "20 Questions",
+            "href": "/play/twenty-questions/"
+          },
+          {
+            "text": "2048",
+            "href": "/play/2048/"
+          },
+          {
+            "text": "Tic-Tac-Toe",
+            "href": "/play/tic-tac-toe/"
+          },
+          {
+            "text": "Connect Four",
+            "href": "/play/connect-four/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/play/privacy/"
+          }
+        ]
+      },
+      "manifest": {
+        "id": "/play/",
+        "name": "Oriz Play",
+        "short_name": "Oriz Play",
+        "description": "Free browser games, word puzzles, story dice and AI characters.",
+        "start_url": "/play/",
+        "scope": "/play/",
+        "display": "standalone",
+        "background_color": "#f7f5f0",
+        "theme_color": "#174f78",
+        "icons": [
+          {
+            "src": "/play/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          },
+          {
+            "src": "/play/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      }
+    }
+  ],
+  "proxyDenials": []
+}

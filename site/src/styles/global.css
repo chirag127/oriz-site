@@ -1,54 +1,30 @@
 @import "@chirag127/oriz-design/globals.css";
 @import "@chirag127/oriz-shell/shell.css";
+@import "@chirag127/oriz-consent/styles.css";
 
-/* Homepage composition; colors come from the shared Oriz semantic palette. */
-.home-hero {
-  display: grid;
-  gap: 2rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  background: linear-gradient(125deg, var(--card) 25%, var(--accent));
+@source "../../node_modules/@chirag127/oriz-auth/dist";
+
+/* The directory heading and its explanation form one left-aligned group. */
+.oriz-landing-hero-directory + .oriz-home-categories {
+  margin-top: clamp(1.25rem, 2vw, 1.75rem);
 }
-.home-eyebrow {
-  color: var(--primary);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  line-height: 1.6;
-  text-transform: uppercase;
+.oriz-home-categories .oriz-section-heading {
+  display: block;
+  margin-bottom: 1rem;
 }
-.home-hero h1 {
-  max-width: 16ch;
-  margin-top: 1rem;
-  font-size: clamp(2rem, 3.7vw, 3.5rem);
-  font-weight: 750;
-  letter-spacing: -.045em;
-  line-height: 1.1;
-  text-wrap: balance;
+.oriz-home-categories .oriz-section-heading-description {
+  max-width: 48ch;
+  margin-top: .5rem;
 }
-.home-hero h1 span { display: block; margin-top: .25em; color: var(--primary); }
-.home-intro { max-width: 48ch; margin-top: 1.5rem; color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.7; }
-.home-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-.home-action { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 1rem; padding: .75rem 1rem; border: 1px solid transparent; border-radius: .5rem; font-weight: 650; }
-.home-action-primary { color: var(--primary-foreground); background: var(--primary); }
-.home-action-secondary { color: var(--foreground); border-color: var(--border); background: var(--card); }
-.home-action:hover { text-decoration: underline; text-underline-offset: .2em; }
-.home-directory { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: .875rem; background: var(--card); box-shadow: 0 12px 30px -24px var(--foreground); }
-.home-directory > p:not(.home-eyebrow) { color: var(--muted-foreground); line-height: 1.7; }
-.home-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.home-numbers > div { display: flex; flex-direction: column-reverse; gap: .25rem; }
-.home-numbers dt { font-size: .8125rem; color: var(--muted-foreground); line-height: 1.5; }
-.home-numbers dd { color: var(--primary); font-size: 2.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -.04em; }
-.home-directory-link { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; color: var(--primary); font-weight: 650; }
-.home-section { margin-top: 3rem; }
-.home-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
-.home-section-heading h2 { margin-top: .35rem; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
-.home-section-heading > p { max-width: 34ch; color: var(--muted-foreground); line-height: 1.6; }
-.home-text-link { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .75rem; color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
-.home-tool-section { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--border); border-radius: 1rem; background: var(--muted); }
-.home-coming-soon { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-.home-coming-soon summary { width: fit-content; min-height: 2.75rem; padding-block: .65rem; cursor: pointer; color: var(--muted-foreground); font-size: .875rem; font-weight: 600; }
-:where(.home-action, .home-directory-link, .home-text-link, .home-coming-soon summary):focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
-@media (min-width: 64rem) { .home-hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; } }
-@media (forced-colors: active) { .home-hero { background: Canvas; } .home-action { border-color: ButtonText; } }
+.oriz-home-categories > ul {
+  grid-auto-rows: 1fr;
+  gap: .875rem;
+}
+.oriz-home-categories > ul > li > a {
+  min-height: 6.5rem;
+  gap: .875rem;
+  padding: 1rem;
+}
+.oriz-home-categories [data-oriz-card-description] {
+  margin-top: .375rem;
+}

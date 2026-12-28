@@ -1,0 +1,12 @@
+{
+  "command": "for s in design-color design-diagram productivity-invoice productivity-resume; do (cd subs/oriz-tools/subs/oriz-tools-$s/site; node node_modules/astro/bin/astro.mjs build > C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/$s-build.log 2>&1; echo \"$s exit=$?\"); done",
+  "workingDirectory": "C:/ws/repos/own/public/oriz-site",
+  "results": [
+    {"consumer":"design-color","exit":0,"output":"full configured static dist","log":"design-color-build.log"},
+    {"consumer":"design-diagram","exit":0,"output":"full configured static dist, not prior isolated output","log":"design-diagram-build.log"},
+    {"consumer":"productivity-invoice","exit":0,"output":"full configured static dist","log":"productivity-invoice-build.log"},
+    {"consumer":"productivity-resume","exit":0,"output":"full configured static dist","log":"productivity-resume-build.log"}
+  ],
+  "shellTests":"No shell-specific tests identified in the four consumer test inventories; unrelated color, export, invoice, resume persistence tests not run.",
+  "repairs":"No source repairs performed; prior Diagram isolated-output and Resume repair evidence not replaced by new repair work."
+}

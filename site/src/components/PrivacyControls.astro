@@ -1,0 +1,49 @@
+---
+import { optionalServiceConfiguration } from '../lib/optional-services';
+const unavailable = optionalServiceConfiguration.enabledPurposes.length === 0;
+const settings = Astro.url.pathname.replace(/\/+$/, '') === '/settings';
+---
+<section aria-label="Optional privacy services" class="mx-auto max-w-5xl px-4 py-3 print:hidden" hidden={!settings}>
+  <p data-oriz-privacy-status role="status" class="text-sm text-muted-foreground">
+    {unavailable
+      ? 'Optional tracking is unavailable: no eligible optional trackers are configured. No analytics or session recording is loaded.'
+      : 'Analytics and session recording do not run on Settings. Use Cookie preferences to manage configured optional purposes on eligible public pages. Account sign-in and Drive authorization are separate.'}
+  </p>
+</section>
+<script>
+  import { createConsentController } from '@chirag127/oriz-consent';
+  import { createAnalyticsController } from '@chirag127/oriz-analytics';
+  import { optionalRouteClass, optionalServiceConfiguration } from '../lib/optional-services';
+
+  async function startOptionalServices() {
+    const configuration = optionalServiceConfiguration;
+    if (configuration.enabledPurposes.length === 0) return;
+    const consent = createConsentController({
+      revision: 1,
+      enabledPurposes: configuration.enabledPurposes,
+      privacyUrl: '/legal/privacy/',
+      cookiePolicyUrl: '/legal/cookies/',
+    });
+    try {
+      await consent.start();
+      // No user-entered events, query strings, hashes, or identifiers are forwarded.
+      const analytics = createAnalyticsController({
+        consent,
+        pathname: window.location.pathname,
+        routeClass: optionalRouteClass(window.location.pathname),
+        ga4Id: configuration.ga4Id,
+        clarityId: configuration.clarityId,
+        clarityEligible: configuration.clarityEligible,
+      });
+      analytics.start();
+    } catch {
+      consent.destroy();
+      const status = document.querySelector<HTMLElement>('[data-oriz-privacy-status]');
+      if (status) {
+        status.textContent = 'Optional privacy services are unavailable. Optional tracking has not been enabled.';
+        status.parentElement?.removeAttribute('hidden');
+      }
+    }
+  }
+  void startOptionalServices();
+</script>

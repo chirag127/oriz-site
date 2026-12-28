@@ -2,11 +2,12 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import SettingsPanel from '../../components/SettingsPanel.tsx';
 ---
-<SiteLayout title="Settings | Oriz" description="Theme, text size, sync and data export for Oriz. Everything is stored in your browser." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Settings', href: '/settings/' }]}>
+<SiteLayout title="Settings | Oriz" description="Theme, text size, optional Drive backup and data export for Oriz." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Settings', href: '/settings/' }]}>
   <div class="w-full space-y-6">
     <header>
       <h1 class="text-3xl font-bold tracking-tight">Settings</h1>
-      <p class="mt-2 max-w-prose text-muted-foreground">These choices are saved in this browser only. We have no servers of our own, so nothing here leaves your device unless you export it.</p>
+      <p class="mt-2 max-w-prose text-muted-foreground">Preferences are saved in this browser. Optional Google Drive actions require separate authorization and your approval for each transfer. Account sign-in does not automatically sync local data or grant tracking consent.</p>
+      <p class="mt-2 text-sm"><a class="underline" href="/account/">Manage your optional account</a></p>
     </header>
     <SettingsPanel client:load />
   </div>

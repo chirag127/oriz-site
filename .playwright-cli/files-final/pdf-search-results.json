@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "blocked": [],
+      "items": [
+        "Merge",
+        "Add page numbers"
+      ],
+      "roles": [
+        {
+          "role": "option",
+          "text": "Merge"
+        },
+        {
+          "role": "option",
+          "text": "Add page numbers"
+        }
+      ],
+      "escapeRestoresOpener": true,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      },
+      "destination": "http://127.0.0.1:62757/tools/files/pdf/merge/",
+      "h1": [
+        "Merge PDF"
+      ]
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "blocked": [],
+      "items": [
+        "Merge",
+        "Add page numbers"
+      ],
+      "roles": [
+        {
+          "role": "option",
+          "text": "Merge"
+        },
+        {
+          "role": "option",
+          "text": "Add page numbers"
+        }
+      ],
+      "escapeRestoresOpener": true,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      },
+      "destination": "http://127.0.0.1:62757/tools/files/pdf/merge/",
+      "h1": [
+        "Merge PDF"
+      ]
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "blocked": [],
+      "items": [
+        "Merge",
+        "Add page numbers"
+      ],
+      "roles": [
+        {
+          "role": "option",
+          "text": "Merge"
+        },
+        {
+          "role": "option",
+          "text": "Add page numbers"
+        }
+      ],
+      "escapeRestoresOpener": true,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      },
+      "destination": "http://127.0.0.1:62757/tools/files/pdf/merge/",
+      "h1": [
+        "Merge PDF"
+      ]
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "blocked": [],
+      "items": [
+        "Merge",
+        "Add page numbers"
+      ],
+      "roles": [
+        {
+          "role": "option",
+          "text": "Merge"
+        },
+        {
+          "role": "option",
+          "text": "Add page numbers"
+        }
+      ],
+      "escapeRestoresOpener": true,
+      "focusAfterEscape": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      },
+      "destination": "http://127.0.0.1:62757/tools/files/pdf/merge/",
+      "h1": [
+        "Merge PDF"
+      ]
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 31
+    }
+  ],
+  "cleanup": "Owned contexts, browser, proxy and server closed"
+}

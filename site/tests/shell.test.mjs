@@ -1,6 +1,6 @@
 // Build-output check for the kit shell (owner decisions 2026-12-20). Run after `pnpm build`:
 //   node --test tests/shell.test.mjs
-// Every page uses the kit header, sidebar and footer; no pills; MIT; one search; kit link cards.
+// Every page uses the kit header and footer; inner pages retain the sidebar. MIT; one search; kit link cards.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -30,13 +30,29 @@ const headerOf = (html) => between(html, '<header data-oriz-header', '</header>'
 const footerOf = (html) => between(html, '<footer', '</footer>');
 
 for (const [name, file] of Object.entries(PAGES)) {
-  test(`${name}: kit header, sidebar and footer`, () => {
+  test(`${name}: kit frame and navigation`, () => {
     const html = read(file);
     const header = headerOf(html);
     assert.ok(header, 'has the kit header');
     assert.doesNotMatch(header, /rounded-full/, 'no pill classes in the header');
     assert.doesNotMatch(header, /class="[^"]*\bsticky\b/, 'header is not sticky');
-    assert.match(html, /<nav aria-label="Oriz sections" class="hidden w-56 shrink-0 border-r/, 'has the kit sidebar');
+    const desktop = between(header, '<nav aria-label="Sections"', '</nav>');
+    assert.equal((desktop.match(/data-oriz-nav-group/g) ?? []).length, 3, 'three configured disclosure groups');
+    for (const href of ['/tools/', '/blog/', '/help/']) {
+      assert.ok(desktop.includes(`href="${href}"`), `header reaches ${href}`);
+    }
+    assert.doesNotMatch(header, /role="(?:menu|menubar|menuitem)"/, 'native navigation, not an application menu');
+    const mobile = between(header, '<nav aria-label="Sections (menu)"', '</nav>');
+    const mobileHrefs = [...mobile.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(new Set(mobileHrefs).size, mobileHrefs.length, 'phone menu has no repeated destinations');
+    if (name === 'home') {
+      assert.doesNotMatch(html, /<nav aria-label="Oriz sections"/, 'homepage does not duplicate category navigation in a sidebar');
+      for (const href of ['/settings/', '/notes/', '/data/']) {
+        assert.ok(mobileHrefs.includes(href), `phone menu retains ${href}`);
+      }
+    } else {
+      assert.match(html, /<nav aria-label="Oriz sections" class="hidden w-56 shrink-0 border-r/, 'inner pages retain the kit sidebar');
+    }
     assert.match(html, /data-oriz-frame-content/, 'uses the kit page frame');
     const footer = footerOf(html);
     assert.match(footer, /Open source under <a[^>]*>MIT<\/a>/, 'footer says MIT');
@@ -50,15 +66,12 @@ for (const [name, file] of Object.entries(PAGES)) {
 test('home: categories and every link grid use the kit LinkCard', () => {
   const html = read(PAGES.home);
   const main = between(html, '<main', '</main>');
-  assert.match(main, /group\/card flex h-full items-start gap-3 rounded-xl border bg-card p-4/, 'kit LinkCard markup');
+  assert.match(main, /class="group\/card\b/, 'kit LinkCard markup');
   for (const href of ['/tools/', '/blog/', '/money/']) {
     assert.match(main, new RegExp(`<a href="${href}" class="group/card`), `category ${href} is a kit card`);
   }
   assert.doesNotMatch(main, /data-slot="card"/, 'no home-made shadcn Card links in the home grids');
-  const sidebar = between(html, '<nav aria-label="Oriz sections"', '</nav>');
-  for (const label of ['All categories', 'Tools', 'Money', 'Read']) {
-    assert.match(sidebar, new RegExp(`>\\s*${label}\\s*<`), `sidebar lists ${label}`);
-  }
+  assert.match(main, /oriz-landing-hero-directory/, 'homepage opts into the shared directory presentation');
 });
 
 test('legal index: kit link cards with descriptions', () => {

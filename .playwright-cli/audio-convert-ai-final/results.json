@@ -1,0 +1,805 @@
+{
+  "results": [
+    {
+      "name": "audio",
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Audio tools"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "body": "Audio tools\n\nFree tools that run in your browser. Conversion, trimming and recording stay on your device. Speech features may use your browser's speech service.\n\nText to speech\nRead any text aloud with the voices on your device.\nConvert audio\nTurn audio into WAV or MP3 in your browser.\nTrim audio\nCut an audio file to the part you want.\nVoice recorder\nRecord your voice and save the file.\nSpeech to text\nTurn your speech into text as you talk.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAudio Tools"
+        },
+        {
+          "tag": "A",
+          "text": "Audio tools"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "All audio tools"
+        },
+        {
+          "tag": "A",
+          "text": "Text to speech"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "audio",
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Audio tools"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "body": "Audio tools\n\nFree tools that run in your browser. Conversion, trimming and recording stay on your device. Speech features may use your browser's speech service.\n\nText to speech\nRead any text aloud with the voices on your device.\nConvert audio\nTurn audio into WAV or MP3 in your browser.\nTrim audio\nCut an audio file to the part you want.\nVoice recorder\nRecord your voice and save the file.\nSpeech to text\nTurn your speech into text as you talk.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAudio Tools"
+        },
+        {
+          "tag": "A",
+          "text": "Audio tools"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "All audio tools"
+        },
+        {
+          "tag": "A",
+          "text": "Text to speech"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "audio",
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Audio tools"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "body": "Audio tools\n\nFree tools that run in your browser. Conversion, trimming and recording stay on your device. Speech features may use your browser's speech service.\n\nText to speech\nRead any text aloud with the voices on your device.\nConvert audio\nTurn audio into WAV or MP3 in your browser.\nTrim audio\nCut an audio file to the part you want.\nVoice recorder\nRecord your voice and save the file.\nSpeech to text\nTurn your speech into text as you talk.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAudio Tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Text to speechRead any text aloud with the voices on your device."
+        },
+        {
+          "tag": "A",
+          "text": "Convert audioTurn audio into WAV or MP3 in your browser."
+        },
+        {
+          "tag": "A",
+          "text": "Trim audioCut an audio file to the part you want."
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "audio",
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Audio tools"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "body": "Audio tools\n\nFree tools that run in your browser. Conversion, trimming and recording stay on your device. Speech features may use your browser's speech service.\n\nText to speech\nRead any text aloud with the voices on your device.\nConvert audio\nTurn audio into WAV or MP3 in your browser.\nTrim audio\nCut an audio file to the part you want.\nVoice recorder\nRecord your voice and save the file.\nSpeech to text\nTurn your speech into text as you talk.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAudio Tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Text to speechRead any text aloud with the voices on your device."
+        },
+        {
+          "tag": "A",
+          "text": "Convert audioTurn audio into WAV or MP3 in your browser."
+        },
+        {
+          "tag": "A",
+          "text": "Trim audioCut an audio file to the part you want."
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "convert",
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Convert tools"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "body": "Tools\nConvert\nConvert tools\n\nConvert data, units, numbers, times and documents. Everything runs in your browser.\n\nCSV, JSON, YAML and XML converter\nConvert structured data between CSV, JSON, YAML and XML in any direction.\nUnit converter\nLength, mass, area, volume, speed, time, temperature, data, pressure and energy.\nNumber base converter\nConvert between binary, octal, decimal, hex and base 36.\nTime zone converter\nConvert a date and time from one time zone to others, with daylight saving handled.\nExcel and CSV viewer\nOpen an XLSX or CSV file, view it as a table, and export it as CSV or JSON.\nMarkdown and HTML converter\nConvert Markdown to HTML or HTML to Markdown, with a safe live preview.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizConvert"
+        },
+        {
+          "tag": "A",
+          "text": "Convert tools"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "All convert tools"
+        },
+        {
+          "tag": "A",
+          "text": "CSV, JSON, YAML and XML converter"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "convert",
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Convert tools"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "body": "Tools\nConvert\nConvert tools\n\nConvert data, units, numbers, times and documents. Everything runs in your browser.\n\nCSV, JSON, YAML and XML converter\nConvert structured data between CSV, JSON, YAML and XML in any direction.\nUnit converter\nLength, mass, area, volume, speed, time, temperature, data, pressure and energy.\nNumber base converter\nConvert between binary, octal, decimal, hex and base 36.\nTime zone converter\nConvert a date and time from one time zone to others, with daylight saving handled.\nExcel and CSV viewer\nOpen an XLSX or CSV file, view it as a table, and export it as CSV or JSON.\nMarkdown and HTML converter\nConvert Markdown to HTML or HTML to Markdown, with a safe live preview.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizConvert"
+        },
+        {
+          "tag": "A",
+          "text": "Convert tools"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "All convert tools"
+        },
+        {
+          "tag": "A",
+          "text": "CSV, JSON, YAML and XML converter"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "convert",
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Convert tools"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "body": "Tools\nConvert\nConvert tools\n\nConvert data, units, numbers, times and documents. Everything runs in your browser.\n\nCSV, JSON, YAML and XML converter\nConvert structured data between CSV, JSON, YAML and XML in any direction.\nUnit converter\nLength, mass, area, volume, speed, time, temperature, data, pressure and energy.\nNumber base converter\nConvert between binary, octal, decimal, hex and base 36.\nTime zone converter\nConvert a date and time from one time zone to others, with daylight saving handled.\nExcel and CSV viewer\nOpen an XLSX or CSV file, view it as a table, and export it as CSV or JSON.\nMarkdown and HTML converter\nConvert Markdown to HTML or HTML to Markdown, with a safe live preview.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizConvert"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Tools"
+        },
+        {
+          "tag": "A",
+          "text": "CSV, JSON, YAML and XML converterConvert structured data between CSV, JSON, YAML"
+        },
+        {
+          "tag": "A",
+          "text": "Unit converterLength, mass, area, volume, speed, time, temperature, data, pressu"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "convert",
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "Convert tools"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "body": "Tools\nConvert\nConvert tools\n\nConvert data, units, numbers, times and documents. Everything runs in your browser.\n\nCSV, JSON, YAML and XML converter\nConvert structured data between CSV, JSON, YAML and XML in any direction.\nUnit converter\nLength, mass, area, volume, speed, time, temperature, data, pressure and energy.\nNumber base converter\nConvert between binary, octal, decimal, hex and base 36.\nTime zone converter\nConvert a date and time from one time zone to others, with daylight saving handled.\nExcel and CSV viewer\nOpen an XLSX or CSV file, view it as a table, and export it as CSV or JSON.\nMarkdown and HTML converter\nConvert Markdown to HTML or HTML to Markdown, with a safe live preview.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizConvert"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Tools"
+        },
+        {
+          "tag": "A",
+          "text": "CSV, JSON, YAML and XML converterConvert structured data between CSV, JSON, YAML"
+        },
+        {
+          "tag": "A",
+          "text": "Unit converterLength, mass, area, volume, speed, time, temperature, data, pressu"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "ai",
+      "width": 1280,
+      "colorScheme": "light",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "AI tools"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "body": "Tools\nAI\nAI tools\n\nEight free AI tools. No sign-up. Add your own key for faster answers.\n\nAI Rewrite and Paraphrase\nText\nRewrite any text in new words, in the tone you pick.\nAI Summarize\nText\nTurn a long text into a short summary or a list of key points.\nAI Grammar Fix\nText\nFix spelling, grammar and punctuation. See every change.\nAI Image Alt Text\nImages\nWrite clear alt text for an image, for screen reader users.\nAI Image Generate\nImages\nDescribe a picture and get an image in seconds.\nAI Writing Assistant\nWriting\nDraft a blog post, email, essay, story, poem or lyrics, then keep writing.\nHeadline Ideas\nWriting\nGet headline ideas for an article, with a length check for search titles.\nAI Translate\nText\nTranslate text between 29 languages.\n\nAI answers come from third-party AI services. Your prompts are sent to those services. Do not enter private or sensitive data.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAI tools"
+        },
+        {
+          "tag": "A",
+          "text": "AI tools"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "All AI tools"
+        },
+        {
+          "tag": "A",
+          "text": "Rewrite"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "ai",
+      "width": 1280,
+      "colorScheme": "dark",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "AI tools"
+      ],
+      "layout": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "body": "Tools\nAI\nAI tools\n\nEight free AI tools. No sign-up. Add your own key for faster answers.\n\nAI Rewrite and Paraphrase\nText\nRewrite any text in new words, in the tone you pick.\nAI Summarize\nText\nTurn a long text into a short summary or a list of key points.\nAI Grammar Fix\nText\nFix spelling, grammar and punctuation. See every change.\nAI Image Alt Text\nImages\nWrite clear alt text for an image, for screen reader users.\nAI Image Generate\nImages\nDescribe a picture and get an image in seconds.\nAI Writing Assistant\nWriting\nDraft a blog post, email, essay, story, poem or lyrics, then keep writing.\nHeadline Ideas\nWriting\nGet headline ideas for an article, with a length check for search titles.\nAI Translate\nText\nTranslate text between 29 languages.\n\nAI answers come from third-party AI services. Your prompts are sent to those services. Do not enter private or sensitive data.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAI tools"
+        },
+        {
+          "tag": "A",
+          "text": "AI tools"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "All AI tools"
+        },
+        {
+          "tag": "A",
+          "text": "Rewrite"
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "ai",
+      "width": 390,
+      "colorScheme": "light",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "AI tools"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "body": "Tools\nAI\nAI tools\n\nEight free AI tools. No sign-up. Add your own key for faster answers.\n\nAI Rewrite and Paraphrase\nText\nRewrite any text in new words, in the tone you pick.\nAI Summarize\nText\nTurn a long text into a short summary or a list of key points.\nAI Grammar Fix\nText\nFix spelling, grammar and punctuation. See every change.\nAI Image Alt Text\nImages\nWrite clear alt text for an image, for screen reader users.\nAI Image Generate\nImages\nDescribe a picture and get an image in seconds.\nAI Writing Assistant\nWriting\nDraft a blog post, email, essay, story, poem or lyrics, then keep writing.\nHeadline Ideas\nWriting\nGet headline ideas for an article, with a length check for search titles.\nAI Translate\nText\nTranslate text between 29 languages.\n\nAI answers come from third-party AI services. Your prompts are sent to those services. Do not enter private or sensitive data.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAI tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Tools"
+        },
+        {
+          "tag": "A",
+          "text": "AI Rewrite and ParaphraseTextRewrite any text in new words, in the tone you pick"
+        },
+        {
+          "tag": "A",
+          "text": "AI SummarizeTextTurn a long text into a short summary or a list of key points."
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    },
+    {
+      "name": "ai",
+      "width": 390,
+      "colorScheme": "dark",
+      "errors": [],
+      "failures": [],
+      "blocked": [],
+      "status": 200,
+      "h1": [
+        "AI tools"
+      ],
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "body": "Tools\nAI\nAI tools\n\nEight free AI tools. No sign-up. Add your own key for faster answers.\n\nAI Rewrite and Paraphrase\nText\nRewrite any text in new words, in the tone you pick.\nAI Summarize\nText\nTurn a long text into a short summary or a list of key points.\nAI Grammar Fix\nText\nFix spelling, grammar and punctuation. See every change.\nAI Image Alt Text\nImages\nWrite clear alt text for an image, for screen reader users.\nAI Image Generate\nImages\nDescribe a picture and get an image in seconds.\nAI Writing Assistant\nWriting\nDraft a blog post, email, essay, story, poem or lyrics, then keep writing.\nHeadline Ideas\nWriting\nGet headline ideas for an article, with a length check for search titles.\nAI Translate\nText\nTranslate text between 29 languages.\n\nAI answers come from third-party AI services. Your prompts are sent to those services. Do not enter private or sensitive data.",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizAI tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Tools"
+        },
+        {
+          "tag": "A",
+          "text": "AI Rewrite and ParaphraseTextRewrite any text in new words, in the tone you pick"
+        },
+        {
+          "tag": "A",
+          "text": "AI SummarizeTextTurn a long text into a short summary or a list of key points."
+        }
+      ],
+      "menu": {
+        "open": true,
+        "escapeClosed": true,
+        "focus": true
+      },
+      "search": {
+        "opened": true,
+        "focused": true,
+        "empty": "No results.\nClose",
+        "closed": true,
+        "focus": true
+      },
+      "axe": []
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 69
+    }
+  ],
+  "cleanup": "owned browser, static servers and proxy closed"
+}

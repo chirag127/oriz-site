@@ -1,0 +1,360 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Find a tool→",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Read the guides→",
+            "href": "/blog/",
+            "height": 50
+          },
+          {
+            "text": "Work with a PDFFind PDF, invoice and resume tools.",
+            "href": "/tools/files/",
+            "height": 96
+          },
+          {
+            "text": "Clean up your textCount words, change case and tidy text.",
+            "href": "/tools/text/",
+            "height": 96
+          },
+          {
+            "text": "Run the numbersWork through a money calculation.",
+            "href": "/money/tools/",
+            "height": 96
+          },
+          {
+            "text": "Explore money tools and guides→",
+            "href": "/money/",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(36, 27, 53)",
+          "rgb(36, 27, 53)"
+        ]
+      },
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#fffaf5",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Find a tool→",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Read the guides→",
+            "href": "/blog/",
+            "height": 50
+          },
+          {
+            "text": "Work with a PDFFind PDF, invoice and resume tools.",
+            "href": "/tools/files/",
+            "height": 96
+          },
+          {
+            "text": "Clean up your textCount words, change case and tidy text.",
+            "href": "/tools/text/",
+            "height": 96
+          },
+          {
+            "text": "Run the numbersWork through a money calculation.",
+            "href": "/money/tools/",
+            "height": 96
+          },
+          {
+            "text": "Explore money tools and guides→",
+            "href": "/money/",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(247, 239, 255)",
+          "rgb(247, 239, 255)"
+        ]
+      },
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#171122",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Find a tool→",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Read the guides→",
+            "href": "/blog/",
+            "height": 50
+          },
+          {
+            "text": "Work with a PDFFind PDF, invoice and resume tools.",
+            "href": "/tools/files/",
+            "height": 96
+          },
+          {
+            "text": "Clean up your textCount words, change case and tidy text.",
+            "href": "/tools/text/",
+            "height": 109.375
+          },
+          {
+            "text": "Run the numbersWork through a money calculation.",
+            "href": "/money/tools/",
+            "height": 96
+          },
+          {
+            "text": "Explore money tools and guides→",
+            "href": "/money/",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(36, 27, 53)",
+          "rgb(36, 27, 53)"
+        ]
+      },
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "#fffaf5",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Find a tool→",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Read the guides→",
+            "href": "/blog/",
+            "height": 50
+          },
+          {
+            "text": "Work with a PDFFind PDF, invoice and resume tools.",
+            "href": "/tools/files/",
+            "height": 96
+          },
+          {
+            "text": "Clean up your textCount words, change case and tidy text.",
+            "href": "/tools/text/",
+            "height": 109.375
+          },
+          {
+            "text": "Run the numbersWork through a money calculation.",
+            "href": "/money/tools/",
+            "height": 96
+          },
+          {
+            "text": "Explore money tools and guides→",
+            "href": "/money/",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(247, 239, 255)",
+          "rgb(247, 239, 255)"
+        ]
+      },
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "#171122",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Find a tool→",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Read the guides→",
+            "href": "/blog/",
+            "height": 50
+          },
+          {
+            "text": "Work with a PDFFind PDF, invoice and resume tools.",
+            "href": "/tools/files/",
+            "height": 109.375
+          },
+          {
+            "text": "Clean up your textCount words, change case and tidy text.",
+            "href": "/tools/text/",
+            "height": 109.375
+          },
+          {
+            "text": "Run the numbersWork through a money calculation.",
+            "href": "/money/tools/",
+            "height": 109.375
+          },
+          {
+            "text": "Explore money tools and guides→",
+            "href": "/money/",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(36, 27, 53)",
+          "rgb(36, 27, 53)"
+        ]
+      },
+      "surface": {
+        "width": 320,
+        "scroll": 320,
+        "background": "#fffaf5",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Find a tool→",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Read the guides→",
+            "href": "/blog/",
+            "height": 50
+          },
+          {
+            "text": "Work with a PDFFind PDF, invoice and resume tools.",
+            "href": "/tools/files/",
+            "height": 109.375
+          },
+          {
+            "text": "Clean up your textCount words, change case and tidy text.",
+            "href": "/tools/text/",
+            "height": 109.375
+          },
+          {
+            "text": "Run the numbersWork through a money calculation.",
+            "href": "/money/tools/",
+            "height": 109.375
+          },
+          {
+            "text": "Explore money tools and guides→",
+            "href": "/money/",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(247, 239, 255)",
+          "rgb(247, 239, 255)"
+        ]
+      },
+      "surface": {
+        "width": 320,
+        "scroll": 320,
+        "background": "#171122",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    }
+  ],
+  "proxyDenials": [],
+  "cleanup": true
+}

@@ -225,8 +225,8 @@ test('redirected or cross-origin responses are never stored', async () => {
   }
 });
 
-test('PWA launch colors use the canonical light background and teal primary', () => {
+test('PWA launch colors use the canonical light background and ink-blue primary', () => {
   const manifest = JSON.parse(readFileSync(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'));
-  assert.equal(manifest.background_color, '#f7f9fc');
-  assert.equal(manifest.theme_color, '#0f766e');
+  assert.equal(manifest.background_color, '#f7f5f0');
+  assert.equal(manifest.theme_color, '#174f78');
 });

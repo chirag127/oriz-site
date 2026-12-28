@@ -1,0 +1,146 @@
+{
+  "inspect": false,
+  "console": [
+    {
+      "type": "warning",
+      "text": "Service Worker registration blocked by Playwright"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 504 (Outdated Optimize Dep)"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4341/@id/astro/runtime/client/dev-toolbar/entrypoint.js",
+      "failure": "net::ERR_ABORTED"
+    }
+  ],
+  "blocked": [],
+  "httpErrors": [
+    {
+      "url": "http://127.0.0.1:4341/@id/astro/runtime/client/dev-toolbar/entrypoint.js",
+      "status": 504
+    }
+  ],
+  "module": {
+    "url": "http://127.0.0.1:4341/@fs/C:/ws/repos/own/public/oriz-site/subs/oriz-misc/subs/oriz-kit/packages/oriz-shell/dist/ui/command-palette.js",
+    "status": 200,
+    "contentType": "text/javascript"
+  },
+  "boundary": {
+    "url": "http://127.0.0.1:4341/@fs/C:/ws/repos/own/public/oriz-site/scripts/capture-proxy.mjs",
+    "status": 403
+  },
+  "homepageStatus": 200,
+  "storage": {
+    "local": 0,
+    "session": 0
+  },
+  "search": {
+    "before": [
+      "Home",
+      "Help",
+      "All tools",
+      "AiRewrite, summarize, fix grammar, translate and write alt text.",
+      "AudioText to speech, convert, trim, record and transcribe audio.",
+      "CalcPercentage, age, date, BMI, CGPA and fuel cost calculators.",
+      "ConvertData formats, units, number bases, time zones and Markdown.",
+      "DesignColour palettes, type scales, font pairs and brand kits.",
+      "DevRegex, diff, SQL, timestamps, UUIDs and URL encoding.",
+      "FilesPDF, invoice and resume tools.",
+      "ImagesCompress, resize, crop, convert and make passport photos.",
+      "SecurityPasswords, strength checks, hashes, AES and TOTP codes.",
+      "TextCount, clean and change text.",
+      "VideoCompress, trim, convert, make GIFs and record your screen.",
+      "WebMeta tags, Open Graph, robots.txt, sitemaps, UTM and JSON-LD.",
+      "All guides",
+      "InvestingMutual funds, stocks, gold, bonds and financial planning.",
+      "TaxIncome tax under the 2025 Act, capital gains, TDS, ITR and NRI tax.",
+      "BankingAccounts, deposits, credit cards, credit scores, UPI and insurance.",
+      "CareersSalary and CTC, job search, offers, workplace rights and growth.",
+      "BusinessGST for sellers, setup and compliance, selling online and creators.",
+      "TechPhones, computers, privacy and security, scams and smart buying.",
+      "AIAI assistants, coding agents, local AI, prompts, media and pricing.",
+      "Government and lawIDs and documents, schemes, consumer rights, RTI and NRI life.",
+      "LearningExams, study skills, science and space, books and reading.",
+      "HealthHealthcare access and costs, mental health, nutrition and fitness.",
+      "FamilyFamily money, pregnancy and babies, kids, marriage and senior care.",
+      "Home and landBuying and renting, land records, home improvement, farming and climate.",
+      "FoodTechnique, Indian regional cooking, labels and safety, kitchen gear.",
+      "Travel and vehiclesCars, driving, India travel, international trips and travel rewards.",
+      "StyleClothing and fit, skincare, hair, grooming, jewellery and shopping.",
+      "LeisureMovies and TV, music, games, photography and collecting.",
+      "Watch",
+      "Apps",
+      "Find",
+      "Shop",
+      "Money",
+      "Work",
+      "Causes",
+      "Travel",
+      "Home",
+      "Tech",
+      "Personal",
+      "Play",
+      "Learn",
+      "Social",
+      "Health",
+      "Civic",
+      "Settings",
+      "Notes",
+      "Data",
+      "About",
+      "Contact",
+      "Legal"
+    ],
+    "filtered": [
+      "All tools",
+      "FilesPDF, invoice and resume tools.",
+      "AiRewrite, summarize, fix grammar, translate and write alt text.",
+      "AudioText to speech, convert, trim, record and transcribe audio.",
+      "CalcPercentage, age, date, BMI, CGPA and fuel cost calculators.",
+      "ConvertData formats, units, number bases, time zones and Markdown.",
+      "DesignColour palettes, type scales, font pairs and brand kits.",
+      "DevRegex, diff, SQL, timestamps, UUIDs and URL encoding.",
+      "ImagesCompress, resize, crop, convert and make passport photos.",
+      "SecurityPasswords, strength checks, hashes, AES and TOTP codes.",
+      "TextCount, clean and change text.",
+      "VideoCompress, trim, convert, make GIFs and record your screen.",
+      "WebMeta tags, Open Graph, robots.txt, sitemaps, UTM and JSON-LD.",
+      "FoodTechnique, Indian regional cooking, labels and safety, kitchen gear.",
+      "InvestingMutual funds, stocks, gold, bonds and financial planning.",
+      "StyleClothing and fit, skincare, hair, grooming, jewellery and shopping.",
+      "Travel and vehiclesCars, driving, India travel, international trips and travel rewards.",
+      "TaxIncome tax under the 2025 Act, capital gains, TDS, ITR and NRI tax.",
+      "BusinessGST for sellers, setup and compliance, selling online and creators.",
+      "AIAI assistants, coding agents, local AI, prompts, media and pricing.",
+      "CareersSalary and CTC, job search, offers, workplace rights and growth.",
+      "HealthHealthcare access and costs, mental health, nutrition and fitness."
+    ]
+  },
+  "focusReturned": true,
+  "shortcut": {
+    "opened": true,
+    "emptyQuery": true,
+    "focusReturned": true
+  },
+  "devToolbar": {
+    "httpErrors": [
+      {
+        "url": "http://127.0.0.1:4341/@id/astro/runtime/client/dev-toolbar/entrypoint.js",
+        "status": 504
+      }
+    ],
+    "requests": [
+      {
+        "url": "http://127.0.0.1:4341/@id/astro/runtime/client/dev-toolbar/entrypoint.js",
+        "failure": "net::ERR_ABORTED"
+      }
+    ],
+    "status": "FAIL: independent Astro dev-toolbar 504; not changed or suppressed"
+  },
+  "searchAcceptance": "PASS: module, click, filtering, Ctrl+K, empty result, Escape, exact opener focus and filesystem boundary",
+  "proxyDenials": []
+}

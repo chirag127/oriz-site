@@ -1,0 +1,606 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": false,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 184.125,
+        "right": 536.125,
+        "width": 1280
+      },
+      "failure": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1 id=\"home-title\" class=\"oriz-landing-title\">…</h1>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <a href=\"/blog/tax/\" class=\"flex min-h-11 w-full cursor-pointer touch-manipulation items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Hig…>…</a> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <a href=\"/blog/tax/\" class=\"flex min-h-11 w-full cursor-pointer touch-manipulation items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Hig…>…</a> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <a href=\"/blog/tax/\" class=\"flex min-h-11 w-full cursor-pointer touch-manipulation items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Hig…>…</a> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:71:37"
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": false,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 184.125,
+        "right": 536.125,
+        "width": 1280
+      },
+      "failure": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1 id=\"home-title\" class=\"oriz-landing-title\">…</h1>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <a href=\"/blog/tax/\" class=\"flex min-h-11 w-full cursor-pointer touch-manipulation items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Hig…>…</a> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <a href=\"/blog/tax/\" class=\"flex min-h-11 w-full cursor-pointer touch-manipulation items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Hig…>…</a> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    10 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <a href=\"/blog/tax/\" class=\"flex min-h-11 w-full cursor-pointer touch-manipulation items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Hig…>…</a> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:71:37"
+    },
+    {
+      "width": 900,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 597,
+        "right": 867,
+        "width": 900
+      },
+      "failure": "locator.evaluate: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-oriz-header]').getByRole('navigation', { name: 'Sections (menu)', exact: true }).locator('summary').filter({ hasText: /^Guides$/ }).first().locator('..')\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:72:47"
+    },
+    {
+      "width": 900,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 597,
+        "right": 867,
+        "width": 900
+      },
+      "failure": "locator.evaluate: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-oriz-header]').getByRole('navigation', { name: 'Sections (menu)', exact: true }).locator('summary').filter({ hasText: /^Guides$/ }).first().locator('..')\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:72:47"
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 95,
+        "right": 365,
+        "width": 390
+      },
+      "failure": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1 id=\"home-title\" class=\"oriz-landing-title\">…</h1>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:71:37"
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 95,
+        "right": 365,
+        "width": 390
+      },
+      "failure": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1 id=\"home-title\" class=\"oriz-landing-title\">…</h1>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:71:37"
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 25,
+        "right": 295,
+        "width": 320
+      },
+      "failure": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1 id=\"home-title\" class=\"oriz-landing-title\">…</h1>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:71:37"
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 25,
+        "right": 295,
+        "width": 320
+      },
+      "failure": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main h1')\u001b[22m\n\u001b[2m    - locator resolved to <h1 id=\"home-title\" class=\"oriz-landing-title\">…</h1>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <summary class=\"mt-2 flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center justify-between gap-2 px-3 text-sm font-medium text-muted-foreground hover:bg-muted [overflow-wrap:anywhere] rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:out…>…</summary> from <header data-oriz-header=\"\" class=\"border-b bg-background\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\header-dropdown-proof.mjs:71:37"
+    }
+  ],
+  "proxyDenials": [],
+  "cleanup": true
+}

@@ -3,8 +3,11 @@ type: Policy
 title: ORIZ decisions
 description: Chronological ORIZ decisions distinguish the current Astro umbrella and portable services from retired Next.js and static-only policies.
 tags: [oriz, decisions, architecture, hosting]
-generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-24T00:00:00Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-28T16:16:03.579Z" }
 sources:
+  - id: services-20261228
+    resource: /free-only-services.md
+    title: Owner-requested Recharts, provider-neutral advertising and free-only hosting policy
   - id: owner
     resource: ORIZ owner decisions recorded in workspace notes on December 12 2026
     title: Earlier owner decisions and reversals
@@ -86,6 +89,12 @@ Sixteen old routes for dev-tools, text, documents, design and images were remove
 ## 2026-12-24: MIT for original code
 
 Original ORIZ code uses the MIT License. Existing third-party notices, historical records, and separately licensed prose or data remain unchanged.[^mit-owner][^package]
+
+## 2026-12-28: Recharts, automated advertising and no-charge hosting
+
+[Shared services and free-only hosting](free-only-services.md) is the current policy: migrate application charts to Recharts and prefer provider-managed automatic advertising on eligible explicitly configured sites. The owner's subsequent clarification permits networks other than AdSense; no provider approval or activation is implied. Prefer classic Firebase Hosting on Spark, and consider Cloudflare Free through an explicit decision when Firebase limits do not fit. No automatic quota failover, billable resources, upgrades or charges are authorized, even with a card on file. This supersedes conflicting older Workers-first, automatic-fallback and AdSense-only directions; existing no-ads/privacy exceptions remain. Recording this policy does not complete migration or deployment.[^services-20261228]
+
+[^services-20261228]: Owner request recorded in the linked umbrella policy, with primary-source billing caveats.
 
 [^mit-owner]: Owner instruction on December 24, 2026: use MIT for original repositories and remove current original-code AGPL declarations.
 

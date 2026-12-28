@@ -1,0 +1,1170 @@
+{
+  "command": "node C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/fix-proof.mjs",
+  "results": [
+    {
+      "site": "design-diagram",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizDiagram",
+          "href": "/"
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "/#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Why",
+          "href": "/#why"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Why oriz-diagram",
+          "href": "#why"
+        },
+        {
+          "tag": "A",
+          "name": "Flowchart",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Sequence",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "ER diagram",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Gantt",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Class",
+          "href": "#editor"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Flowchart",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sequence",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "ER diagram",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Gantt",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Class",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "✦ AI: describe",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Copy code",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export SVG",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export PNG",
+          "href": null
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free online Mermaid diagram editor"
+      ],
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "edgeContrast": [
+        {
+          "text": "Yes",
+          "color": "rgb(51, 51, 51)",
+          "background": "rgba(232, 232, 232, 0.8)",
+          "ratio": 10.3117100622418
+        },
+        {
+          "text": "No",
+          "color": "rgb(51, 51, 51)",
+          "background": "rgba(232, 232, 232, 0.8)",
+          "ratio": 10.3117100622418
+        }
+      ],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-1280-light-fixed.png"
+    },
+    {
+      "site": "design-diagram",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizDiagram",
+          "href": "/"
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "/#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Why",
+          "href": "/#why"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Why oriz-diagram",
+          "href": "#why"
+        },
+        {
+          "tag": "A",
+          "name": "Flowchart",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Sequence",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "ER diagram",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Gantt",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Class",
+          "href": "#editor"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Flowchart",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sequence",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "ER diagram",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Gantt",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Class",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "✦ AI: describe",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Copy code",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export SVG",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export PNG",
+          "href": null
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free online Mermaid diagram editor"
+      ],
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "edgeContrast": [
+        {
+          "text": "Yes",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(88, 88, 88)",
+          "ratio": 7.114431015490301
+        },
+        {
+          "text": "No",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(88, 88, 88)",
+          "ratio": 7.114431015490301
+        }
+      ],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-1280-dark-fixed.png"
+    },
+    {
+      "site": "design-diagram",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizDiagram",
+          "href": "/"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Open menu",
+          "href": null
+        },
+        {
+          "opened": 1,
+          "dialogs": 0,
+          "focus": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off"
+        },
+        {
+          "insideFocus": "<a href=\"/\" aria-current=\"page\" class=\"flex min-h-11 w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted md:min-h-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-"
+        },
+        {
+          "afterEscape": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off",
+          "openAfterEscape": 0
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Flowchart",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sequence",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "ER diagram",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Gantt",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Class",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "✦ AI: describe",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Copy code",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export SVG",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export PNG",
+          "href": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "name": "Mermaid diagram source",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Zoom out",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Zoom in",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "/#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Why",
+          "href": "/#why"
+        },
+        {
+          "tag": "A",
+          "name": "Oriz home",
+          "href": "https://oriz.in/"
+        },
+        {
+          "tag": "A",
+          "name": "Mermaid",
+          "href": "https://mermaid.js.org/"
+        },
+        {
+          "tag": "A",
+          "name": "Source",
+          "href": "https://github.com/chirag127/oriz-diagram"
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free online Mermaid diagram editor"
+      ],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "edgeContrast": [
+        {
+          "text": "Yes",
+          "color": "rgb(51, 51, 51)",
+          "background": "rgba(232, 232, 232, 0.8)",
+          "ratio": 10.3117100622418
+        },
+        {
+          "text": "No",
+          "color": "rgb(51, 51, 51)",
+          "background": "rgba(232, 232, 232, 0.8)",
+          "ratio": 10.3117100622418
+        }
+      ],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-390-light-fixed.png"
+    },
+    {
+      "site": "design-diagram",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizDiagram",
+          "href": "/"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Open menu",
+          "href": null
+        },
+        {
+          "opened": 1,
+          "dialogs": 0,
+          "focus": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off"
+        },
+        {
+          "insideFocus": "<a href=\"/\" aria-current=\"page\" class=\"flex min-h-11 w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted md:min-h-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-"
+        },
+        {
+          "afterEscape": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off",
+          "openAfterEscape": 0
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Flowchart",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sequence",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "ER diagram",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Gantt",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Class",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "✦ AI: describe",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Copy code",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export SVG",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Export PNG",
+          "href": null
+        },
+        {
+          "tag": "TEXTAREA",
+          "name": "Mermaid diagram source",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Zoom out",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Zoom in",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "/#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Why",
+          "href": "/#why"
+        },
+        {
+          "tag": "A",
+          "name": "Oriz home",
+          "href": "https://oriz.in/"
+        },
+        {
+          "tag": "A",
+          "name": "Mermaid",
+          "href": "https://mermaid.js.org/"
+        },
+        {
+          "tag": "A",
+          "name": "Source",
+          "href": "https://github.com/chirag127/oriz-diagram"
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free online Mermaid diagram editor"
+      ],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "edgeContrast": [
+        {
+          "text": "Yes",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(88, 88, 88)",
+          "ratio": 7.114431015490301
+        },
+        {
+          "text": "No",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(88, 88, 88)",
+          "ratio": 7.114431015490301
+        }
+      ],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-390-dark-fixed.png"
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizInvoice",
+          "href": "/"
+        },
+        {
+          "tag": "A",
+          "name": "Invoice",
+          "href": "/"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Preview and export",
+          "href": "#preview"
+        },
+        {
+          "tag": "A",
+          "name": "About this tool",
+          "href": "#about"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "SELECT",
+          "name": "INR · ₹USD · $EUR · €GBP · £AED · د.إAUD · A$CAD · C$SGD · S$JPY · ¥",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "No tax",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "CGST+SGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "IGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Click or drop an image for your logo",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free GST invoice generator"
+      ],
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "edgeContrast": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-1280-light-fixed.png"
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizInvoice",
+          "href": "/"
+        },
+        {
+          "tag": "A",
+          "name": "Invoice",
+          "href": "/"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Preview and export",
+          "href": "#preview"
+        },
+        {
+          "tag": "A",
+          "name": "About this tool",
+          "href": "#about"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "SELECT",
+          "name": "INR · ₹USD · $EUR · €GBP · £AED · د.إAUD · A$CAD · C$SGD · S$JPY · ¥",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "No tax",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "CGST+SGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "IGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Click or drop an image for your logo",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free GST invoice generator"
+      ],
+      "layout": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "edgeContrast": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-1280-dark-fixed.png"
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizInvoice",
+          "href": "/"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Open menu",
+          "href": null
+        },
+        {
+          "opened": 1,
+          "dialogs": 0,
+          "focus": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off"
+        },
+        {
+          "insideFocus": "<a href=\"/\" aria-current=\"page\" class=\"flex min-h-11 w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted md:min-h-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-"
+        },
+        {
+          "afterEscape": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off",
+          "openAfterEscape": 0
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Preview and export",
+          "href": "#preview"
+        },
+        {
+          "tag": "A",
+          "name": "About this tool",
+          "href": "#about"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "SELECT",
+          "name": "INR · ₹USD · $EUR · €GBP · £AED · د.إAUD · A$CAD · C$SGD · S$JPY · ¥",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "No tax",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "CGST+SGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "IGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Click or drop an image for your logo",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free GST invoice generator"
+      ],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "edgeContrast": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-390-light-fixed.png"
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "keyboard": [
+        {
+          "tag": "A",
+          "name": "Skip to main content",
+          "href": "#main"
+        },
+        {
+          "tag": "A",
+          "name": "OOrizInvoice",
+          "href": "/"
+        },
+        {
+          "tag": "BUTTON",
+          "name": "SearchCtrl K",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Theme",
+          "href": null
+        },
+        {
+          "tag": "SUMMARY",
+          "name": "Open menu",
+          "href": null
+        },
+        {
+          "opened": 1,
+          "dialogs": 0,
+          "focus": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off"
+        },
+        {
+          "insideFocus": "<a href=\"/\" aria-current=\"page\" class=\"flex min-h-11 w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 py-2 text-left text-sm text-popover-foreground hover:bg-muted md:min-h-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-"
+        },
+        {
+          "afterEscape": "<summary class=\"inline-grid size-11 shrink-0 cursor-pointer list-none place-items-center border-0 bg-transparent text-foreground transition-colors hover:bg-muted md:size-9 rounded-[0.5rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-off",
+          "openAfterEscape": 0
+        },
+        {
+          "tag": "A",
+          "name": "Editor",
+          "href": "#editor"
+        },
+        {
+          "tag": "A",
+          "name": "Preview and export",
+          "href": "#preview"
+        },
+        {
+          "tag": "A",
+          "name": "About this tool",
+          "href": "#about"
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "SELECT",
+          "name": "INR · ₹USD · $EUR · €GBP · £AED · د.إAUD · A$CAD · C$SGD · S$JPY · ¥",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "No tax",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "CGST+SGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "IGST",
+          "href": null
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Click or drop an image for your logo",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        },
+        {
+          "tag": "INPUT",
+          "name": "",
+          "href": null
+        }
+      ],
+      "status": 200,
+      "headings": [
+        "Free GST invoice generator"
+      ],
+      "layout": {
+        "width": 390,
+        "scrollWidth": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "edgeContrast": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-390-dark-fixed.png"
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 63
+    }
+  ],
+  "cleanup": "Owned browser, contexts, static servers and deny-only proxy closed"
+}

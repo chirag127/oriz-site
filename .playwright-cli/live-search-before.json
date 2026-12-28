@@ -1,0 +1,33 @@
+{
+  "inspect": true,
+  "console": [
+    {
+      "type": "warning",
+      "text": "Service Worker registration blocked by Playwright"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4341/@fs/C:/ws/repos/own/public/oriz-site/subs/oriz-misc/subs/oriz-kit/packages/oriz-shell/dist/ui/command-palette.js",
+      "failure": "net::ERR_ABORTED"
+    }
+  ],
+  "blocked": [],
+  "module": {
+    "url": "http://127.0.0.1:4341/@fs/C:/ws/repos/own/public/oriz-site/subs/oriz-misc/subs/oriz-kit/packages/oriz-shell/dist/ui/command-palette.js",
+    "status": 403,
+    "contentType": null,
+    "body": "\n    <body>\n      <h1>403 Restricted</h1>\n      <p>The request id &quot;C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-misc\\subs\\oriz-kit\\packages\\oriz-shell\\dist\\ui\\command-palette.js&quot; is outside of Vite serving allow list.<br/><br/>- C:/ws/repos/own/public/oriz-site/site<br/>- C:/ws/repos/own/public/oriz-site/site/node_modules/.pnpm<br/><br/>Refer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.</p>\n      <style>\n        body {\n          padding: 1em 2em;\n        }\n      </style>\n    </body>\n  "
+  },
+  "homepageStatus": 200,
+  "storage": {
+    "local": 0,
+    "session": 0
+  },
+  "proxyDenials": []
+}

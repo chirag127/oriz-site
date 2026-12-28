@@ -1,0 +1,126 @@
+{
+  "ok": false,
+  "mode": "apply",
+  "build": {
+    "status": "current",
+    "detail": ""
+  },
+  "consumers": [
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-desktop-oriz-screen-watch/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": "npm@11.21.3 ci --offline --ignore-scripts --no-audit --no-fund; Recovery: installation=subs/oriz-apps/subs/oriz-apps-desktop-oriz-screen-watch/site/node_modules; backup=subs/oriz-apps/subs/oriz-apps-desktop-oriz-screen-watch/site/.runtime/oriz-kit-sync/7ef43c4d-14cc-4999-b051-0dc2268fe7c5/previous-node_modules (retained at backup); replacement=subs/oriz-apps/subs/oriz-apps-desktop-oriz-screen-watch/site/.runtime/oriz-kit-sync/7ef43c4d-14cc-4999-b051-0dc2268fe7c5/failed-node_modules (installed and verified); active=subs/oriz-apps/subs/oriz-apps-desktop-oriz-screen-watch/site/.runtime/oriz-kit-sync/active (removed)."
+    },
+    {
+      "path": "subs/oriz-misc/subs/oriz-status/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-kit/packages/oriz-design",
+          "status": "missing",
+          "detail": "Missing subs/oriz-misc/subs/oriz-status/site/node_modules/@chirag127/oriz-design; run --apply with offline prerequisites installed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-kit/packages/oriz-shell",
+          "status": "missing",
+          "detail": "Missing subs/oriz-misc/subs/oriz-status/site/node_modules/@chirag127/oriz-shell; run --apply with offline prerequisites installed."
+        }
+      ],
+      "detail": "refresh-snapshot: Timed out after 180000ms; subprocess terminated.; preserve governing yaml/locks and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-calculators/networth",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "missing",
+          "detail": "Missing subs/oriz-money/subs/oriz-money-calculators/networth/node_modules/@chirag127/oriz-design; run --apply with offline prerequisites installed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "missing",
+          "detail": "Missing subs/oriz-money/subs/oriz-money-calculators/networth/node_modules/@chirag127/oriz-shell; run --apply with offline prerequisites installed."
+        }
+      ],
+      "detail": "refresh-npm: npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nTimed out after 180000ms; subprocess terminated..  Recovery: installation=subs/oriz-money/subs/oriz-money-calculators/networth/node_modules; backup=subs/oriz-money/subs/oriz-money-calculators/networth/.runtime/oriz-kit-sync/95f24dd3-367b-4e63-8568-ca7d4d8a211d/previous-node_modules (not moved); replacement=subs/oriz-money/subs/oriz-money-calculators/networth/.runtime/oriz-kit-sync/95f24dd3-367b-4e63-8568-ca7d4d8a211d/failed-node_modules (retained at replacement recovery path); active=subs/oriz-money/subs/oriz-money-calculators/networth/.runtime/oriz-kit-sync/active (removed). Preserve native npm lock/configuration; provision missing offline cache or reconcile lock drift separately. No policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-calculators/portfolio-lab",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "missing",
+          "detail": "Missing subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/node_modules/@chirag127/oriz-design; run --apply with offline prerequisites installed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "missing",
+          "detail": "Missing subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/node_modules/@chirag127/oriz-shell; run --apply with offline prerequisites installed."
+        }
+      ],
+      "detail": "refresh-npm: npm warn reify invalid or damaged lockfile detected\nnpm warn reify please re-try this operation once it completes\nnpm warn reify so that the damage can be corrected, or perform\nnpm warn reify a fresh install with no lockfile if the problem persists.\nnpm warn reify invalid or damaged lockfile detected\nnpm warn reify please re-try this operation once it completes\nnpm warn reify so that the damage can be corrected, or perform\nnpm warn reify a fresh install with no lockfile if the problem persists.\nnpm warn reify invalid or damaged lockfile detected\nnpm warn reify please re-try this operation once it completes\nnpm warn reify so that the damage can be corrected, or perform\nnpm warn reify a fresh install with no lockfile if the problem persists.\nnpm warn reify invalid or damaged lockfile detected\nnpm warn reify please re-try this operation once it completes\nnpm warn reify so that the damage can be corrected, or perform\nnpm warn reify a fresh install with no lockfile if the problem persists.\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated @clerk/clerk-react@5.61.12: This package is no longer supported. Please use @clerk/react instead. See the upgrade guide for more info: https://clerk.com/docs/guides/development/upgrading/upgrade-guides/core-3\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nTimed out after 180000ms; subprocess terminated..  Recovery: installation=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/node_modules; backup=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/.runtime/oriz-kit-sync/c3e035bd-c314-4ff4-a148-b27475dd3162/previous-node_modules (not moved); replacement=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/.runtime/oriz-kit-sync/c3e035bd-c314-4ff4-a148-b27475dd3162/failed-node_modules (retained at replacement recovery path); active=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/.runtime/oriz-kit-sync/active (removed). Preserve native npm lock/configuration; provision missing offline cache or reconcile lock drift separately. No policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-nifty-signal/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": "npm@11.21.3 ci --offline --ignore-scripts --no-audit --no-fund; Recovery: installation=subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-nifty-signal/site/node_modules; backup=subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-nifty-signal/site/.runtime/oriz-kit-sync/1d5bd5cb-3d4d-4866-b063-f8422350d139/previous-node_modules (retained at backup); replacement=subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-nifty-signal/site/.runtime/oriz-kit-sync/1d5bd5cb-3d4d-4866-b063-f8422350d139/failed-node_modules (installed and verified); active=subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-nifty-signal/site/.runtime/oriz-kit-sync/active (removed)."
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-nifty-signal/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": "npm@11.21.3 ci --offline --ignore-scripts --no-audit --no-fund; Recovery: installation=subs/oriz-money/subs/oriz-money-nifty-signal/site/node_modules; backup=subs/oriz-money/subs/oriz-money-nifty-signal/site/.runtime/oriz-kit-sync/72ea7fc6-e8a8-422a-b9fd-4981976cbde6/previous-node_modules (retained at backup); replacement=subs/oriz-money/subs/oriz-money-nifty-signal/site/.runtime/oriz-kit-sync/72ea7fc6-e8a8-422a-b9fd-4981976cbde6/failed-node_modules (installed and verified); active=subs/oriz-money/subs/oriz-money-nifty-signal/site/.runtime/oriz-kit-sync/active (removed)."
+    }
+  ],
+  "static": [],
+  "issues": []
+}

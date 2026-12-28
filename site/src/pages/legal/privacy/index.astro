@@ -4,13 +4,23 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Legal', href: '/legal/' 
 ---
 
 <SiteLayout title="Privacy policy | Oriz" description="Privacy policy for Oriz, free tools and guides for India." breadcrumbs={crumbs}>
-  <article class="max-w-3xl space-y-4">
+  <article class="oriz-reading max-w-3xl space-y-4">
     <h1 class="text-3xl font-bold tracking-tight">Privacy policy</h1>
-    <p>Tools process data in your browser. We do not run a server that stores your files or inputs.</p>
-    <p>If you sign in, your settings, favorites and history are saved to your own Google Drive app folder.</p>
-    <p>This site may show ads from Google AdSense. Google and its partners may use cookies to show ads based on your visits. You can opt out at <a class="underline" href="https://adssettings.google.com">Google Ad Settings</a>.</p>
-    <p>We may use privacy-friendly analytics that count page views.</p>
-    <p>Messages sent with the contact form go through Web3Forms to our inbox. We use them only to reply.</p>
+    <h2 class="text-xl font-semibold">Local tools and preferences</h2>
+    <p>Local tools process their inputs in your browser. Notes, theme and text-size preferences can be stored in this browser. Optional services described below can send data outside your device when you choose to use them; local processing is not a promise that every feature is offline.</p>
+    <h2 class="text-xl font-semibold">Optional accounts and Google Drive sync</h2>
+    <p>Account sign-in, where configured, is optional and separate from Google Drive authorization and tracking consent. Signing in does not automatically sync your data.</p>
+    <p>When Google Drive sync is configured and you explicitly choose a manual sync, it sends notes and your theme and text-size settings to hidden snapshots in your own Google Drive app folder. Local notes work without Google. The first action loads Google authorization; choose sync again when it is ready.</p>
+    <p>Retained Drive snapshots may contain older content, including deleted notes. There is no automatic pruning or supported history compaction. Signing out or disconnecting does not delete local notes or your Drive copy. Export your notes before managing retained Drive data; manage existing Google access in your Google account.</p>
+    <h2 class="text-xl font-semibold">Contact messages</h2>
+    <p>If the <a class="underline" href="/legal/contact/">contact form</a> is configured, submitting it sends your name, email address and message through Web3Forms to our inbox so we can respond. If it is not configured, the page shows an alternative contact route. Do not include passwords or other sensitive information.</p>
+    <h2 class="text-xl font-semibold">Optional analytics, recordings and advertising</h2>
+    <p>Google Analytics 4 (GA4) is an optional capability, not a statement that it is active on this build. It requires valid configuration and your analytics consent before its tags or requests load, and is limited to eligible public pages, not sensitive or children's routes. Analytics consent does not grant advertising consent.</p>
+    <p>Microsoft Clarity session recordings require separate recording consent, configuration and an explicit eligibility decision. They are limited to eligible public pages, excluding sensitive and children's routes, and must not be enabled on services targeting under-18s. Masking and provider settings must be configured before use; recording consent is separate from account access and Drive sync.</p>
+    <p>Advertising may be enabled only after provider approval, configuration and advertising consent. This policy does not mean ads or any provider are currently activated.</p>
+    <h2 class="text-xl font-semibold">Your choices</h2>
+    <p>Visit <a class="underline" href="/settings/">Settings</a> for preferences, manual sync and local data controls. Optional tracking choices are separate and may be withdrawn through the preferences control when available. Withdrawal stops future local dispatch and signals denial to the provider; it does not undo data already sent or guarantee that an already loaded provider script is removed.</p>
+    <p>Clearing browser site data affects this browser, not copies already sent to Drive or a contact provider. No fixed retention period is promised here for those external copies.</p>
     <p>Questions about privacy: <a class="underline" href="mailto:grievance@oriz.in">grievance@oriz.in</a>. See also the <a class="underline" href="/legal/cookies/">Cookies page</a>.</p>
   </article>
 </SiteLayout>

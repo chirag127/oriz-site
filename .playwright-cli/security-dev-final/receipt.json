@@ -1,0 +1,229 @@
+{
+  "command": "node --input-type=module (scoped Edge capture via root site createRequire)",
+  "variants": [
+    {
+      "name": "security",
+      "width": 1280,
+      "colorScheme": "light",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Security tools"
+        ],
+        "scheme": "light"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/security-1280-light.png",
+      "axe": [],
+      "search": "Pages\nHash generator\nMore tools\nPassword strength checker\nClose",
+      "escapeFocus": true
+    },
+    {
+      "name": "security",
+      "width": 1280,
+      "colorScheme": "dark",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Security tools"
+        ],
+        "scheme": "dark"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/security-1280-dark.png",
+      "axe": [],
+      "search": "Pages\nHash generator\nMore tools\nPassword strength checker\nClose",
+      "escapeFocus": true
+    },
+    {
+      "name": "security",
+      "width": 390,
+      "colorScheme": "light",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Security tools"
+        ],
+        "scheme": "light"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/security-390-light.png",
+      "axe": [],
+      "search": "Pages\nHash generator\nMore tools\nPassword strength checker\nClose",
+      "escapeFocus": true,
+      "menuOpen": true,
+      "menuClosed": true,
+      "focusRing": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(247, 249, 252) 0px 0px 0px 2px, oklab(0.510931 -0.0854972 -0.00957102 / 0.5) 0px 0px 0px 5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "name": "security",
+      "width": 390,
+      "colorScheme": "dark",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Security tools"
+        ],
+        "scheme": "dark"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/security-390-dark.png",
+      "axe": [],
+      "search": "Pages\nHash generator\nMore tools\nPassword strength checker\nClose",
+      "escapeFocus": true,
+      "menuOpen": true,
+      "menuClosed": true,
+      "focusRing": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(16, 24, 39) 0px 0px 0px 2px, oklab(0.854872 -0.125014 -0.00232285 / 0.5) 0px 0px 0px 5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "name": "dev",
+      "width": 1280,
+      "colorScheme": "light",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Free developer multitool"
+        ],
+        "scheme": "light"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/dev-1280-light.png",
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r11R_1_-trigger-json"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r11R_1_-content-json\""
+            }
+          ]
+        }
+      ],
+      "search": "More tools\nHash\nClose",
+      "escapeFocus": true
+    },
+    {
+      "name": "dev",
+      "width": 1280,
+      "colorScheme": "dark",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Free developer multitool"
+        ],
+        "scheme": "dark"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/dev-1280-dark.png",
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r11R_1_-trigger-json"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r11R_1_-content-json\""
+            }
+          ]
+        }
+      ],
+      "search": "More tools\nHash\nClose",
+      "escapeFocus": true
+    },
+    {
+      "name": "dev",
+      "width": 390,
+      "colorScheme": "light",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Free developer multitool"
+        ],
+        "scheme": "light"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/dev-390-light.png",
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r11R_1_-trigger-json"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r11R_1_-content-json\""
+            }
+          ]
+        }
+      ],
+      "search": "More tools\nHash\nClose",
+      "escapeFocus": true,
+      "menuOpen": true,
+      "menuClosed": true,
+      "focusRing": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(247, 249, 252) 0px 0px 0px 2px, oklab(0.510931 -0.0854972 -0.00957102 / 0.5) 0px 0px 0px 5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "name": "dev",
+      "width": 390,
+      "colorScheme": "dark",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failedRequests": [],
+      "layout": {
+        "overflow": 0,
+        "headings": [
+          "Free developer multitool"
+        ],
+        "scheme": "dark"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/security-dev-final/dev-390-dark.png",
+      "axe": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "nodes": [
+            {
+              "target": [
+                "#radix-_r11R_1_-trigger-json"
+              ],
+              "summary": "Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"radix-_r11R_1_-content-json\""
+            }
+          ]
+        }
+      ],
+      "search": "More tools\nHash\nClose",
+      "escapeFocus": true,
+      "menuOpen": true,
+      "menuClosed": true,
+      "focusRing": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(16, 24, 39) 0px 0px 0px 2px, oklab(0.854872 -0.125014 -0.00232285 / 0.5) 0px 0px 0px 5px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    }
+  ],
+  "denials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 63
+    }
+  ]
+}

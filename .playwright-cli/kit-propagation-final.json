@@ -1,0 +1,2007 @@
+{
+  "ok": false,
+  "mode": "apply",
+  "build": {
+    "status": "current",
+    "detail": ""
+  },
+  "consumers": [
+    {
+      "path": "site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../subs/oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../subs/oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-apps/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-chat/muse",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-chat/persona",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-chat/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-desktop-oriz-screen-watch/site",
+      "status": "failed",
+      "packages": [],
+      "detail": "ENOENT: no such file or directory, realpath 'C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-apps\\subs\\oriz-apps-desktop-oriz-screen-watch\\site\\node_modules\\@chirag127\\oriz-design'"
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-oriz-cards/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-oriz-design/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-oriz-dev-tools/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-oriz-documents/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-oriz-images/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-oriz-text/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-screen-watch/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-books/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-causes/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-causes/subs/oriz-causes-support/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-civic/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-find/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-health/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-home-living/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-kit/examples/next-demo",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "workspace:*",
+          "status": "unsupported",
+          "detail": "Pinned/registry dependency is not enrolled; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-kit/site",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "workspace:*",
+          "status": "unsupported",
+          "detail": "Pinned/registry dependency is not enrolled; no migration performed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "workspace:*",
+          "status": "unsupported",
+          "detail": "Pinned/registry dependency is not enrolled; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-learn/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-learn/subs/oriz-learn-study-aids-flashcards/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-learn/subs/oriz-learn-study-aids-learning/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-learn/subs/oriz-learn-study-aids-notes-solutions/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 10.34.3 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-misc/subs/oriz-kit/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "workspace:*",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "workspace:*",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-misc/subs/oriz-status/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-kit/packages/oriz-design",
+          "status": "missing",
+          "detail": "Missing subs/oriz-misc/subs/oriz-status/site/node_modules/@chirag127/oriz-design; run --apply with offline prerequisites installed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-kit/packages/oriz-shell",
+          "status": "missing",
+          "detail": "Missing subs/oriz-misc/subs/oriz-status/site/node_modules/@chirag127/oriz-shell; run --apply with offline prerequisites installed."
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 10.34.3 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-money/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-broker-compare/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-calculators/networth",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../oriz-kit/packages/oriz-design",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../oriz-kit/packages/oriz-shell",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-calculators/portfolio-lab",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../oriz-kit/packages/oriz-design",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../oriz-kit/packages/oriz-shell",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-calculators/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-cards/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-finance-compare/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-ipo/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-markets/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-ipo/site",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../kit/packages/oriz-design",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../kit/packages/oriz-shell",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-mmi/site",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../../../../../oriz-kit/packages/oriz-design",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../../../../../oriz-kit/packages/oriz-shell",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-markets/subs/oriz-money-markets-nifty-signal/site",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../kit/packages/oriz-design",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../kit/packages/oriz-shell",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-mmi/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-money/subs/oriz-money-nifty-signal/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/static.css, package.json, README.md, src/globals.css"
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, package.json, README.md, src/astro/BaseLayout.astro, src/astro/Footer.astro, src/astro/Header.astro, src/shell/classes.ts, src/shell/model.ts"
+        }
+      ],
+      "detail": "Missing offline prerequisite subs/oriz-money/subs/oriz-money-nifty-signal/site/pnpm-lock.yaml; supply the consumer-local frozen lock separately. An ancestor lock must not be substituted."
+    },
+    {
+      "path": "subs/oriz-personal/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-personal/subs/oriz-personal-me",
+      "status": "needs-attention",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:vendor/chirag127-oriz-design-0.1.0.tgz",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:vendor/chirag127-oriz-shell-0.1.0.tgz",
+          "status": "unsupported",
+          "detail": "Alternate local package is not canonical Kit; no migration performed."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-play/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js, dist/ui/command-palette.js, dist/ui/command.d.ts, dist/ui/command.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-play/subs/oriz-play-games/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-banking/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-careers/site/business",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-careers/site/careers",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-gov/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-health/site/family",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-health/site/health",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-home/site/food",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-home/site/home",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-home/site/style",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/invest",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/tax",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-learn/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-livestock/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-tech/site/ai",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-tech/site/tech/astro",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-tech/site/tech",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/shell/classes.d.ts, dist/shell/classes.js, dist/shell/model.d.ts, dist/shell/model.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-travel/site/leisure",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-travel/site/travel",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-screen-watch/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error --ignore-workspace"
+    },
+    {
+      "path": "subs/oriz-shop/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-shop/subs/oriz-shop-janaushadhi/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-social/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-status/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 10.34.3 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-tech/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-tools/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-ai/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-audio/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-calc/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-convert/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-converters-convert/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-design-color/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-design-diagram/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-design/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-dev/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../subs/oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../subs/oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-files-pdf/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-files/site",
+      "status": "failed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "stale",
+          "detail": "Snapshot differs: dist/client.d.ts, dist/client.js, dist/react/header.js, dist/ui/button.js"
+        }
+      ],
+      "detail": "refresh-snapshot: Error: ERR_PNPM_BAD_PM_VERSION\n\n  × This project is configured to use 12.28.0 of pnpm. Your current pnpm is v12.31.0\n  help: If you want to bypass this version check, you can set the \"pmOnFail\" configuration to \"warn\" or \"ignore\" (e.g. via --pm-on-fail=ignore). If using \"devEngines.packageManager\", you can set its \"onFail\" to \"warn\" or \"ignore\"; preserve the local yaml/lock and provision missing offline cache or the exact declared pnpm version separately. No force/policy bypass attempted."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-generators-qr/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-images/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-media-img/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-media-tts/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-productivity-invoice/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error --ignore-workspace"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-productivity-resume/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-security-hash/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-security/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-text-md/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-text/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-video/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-web-dev-dev/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-web-dev-json/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../../subs/oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../../subs/oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-web/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-travel/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    },
+    {
+      "path": "subs/oriz-watch/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-watch/subs/oriz-watch-order/site",
+      "status": "current",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "link:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-work/site",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "current",
+          "detail": "All 5 shipped/exported files match."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "current",
+          "detail": "All 93 shipped/exported files match."
+        }
+      ],
+      "detail": "pnpm install --offline --frozen-lockfile --ignore-scripts --config.recursive-install=false --pm-on-fail=error"
+    }
+  ],
+  "static": [
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-chat/muse/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-chat/persona/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-apps/subs/oriz-apps-chat/site/gh-info/oriz-design.css",
+      "status": "current",
+      "detail": ""
+    },
+    {
+      "path": "subs/oriz-status/docs/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-converters-convert/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-design-color/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-design-diagram/site/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-generators-qr/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-media-img/site/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-productivity-invoice/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-productivity-resume/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-security-hash/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-text-md/site/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-web-dev-dev/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    },
+    {
+      "path": "subs/oriz-tools/subs/oriz-tools-web-dev-json/gh-info/oriz-design.css",
+      "status": "refreshed",
+      "detail": "Copied canonical generated bytes atomically."
+    }
+  ],
+  "issues": []
+}

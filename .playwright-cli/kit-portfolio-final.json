@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "mode": "apply",
+  "build": {
+    "status": "current",
+    "detail": ""
+  },
+  "consumers": [
+    {
+      "path": "subs/oriz-money/subs/oriz-money-calculators/portfolio-lab",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": "npm@11.21.3 ci --offline --ignore-scripts --no-audit --no-fund; Recovery: installation=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/node_modules; backup=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/.runtime/oriz-kit-sync/eeff7799-f662-4c37-9db9-ce9c512c1290/previous-node_modules (not moved); replacement=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/.runtime/oriz-kit-sync/eeff7799-f662-4c37-9db9-ce9c512c1290/failed-node_modules (installed and verified); active=subs/oriz-money/subs/oriz-money-calculators/portfolio-lab/.runtime/oriz-kit-sync/active (removed)."
+    }
+  ],
+  "static": [],
+  "issues": []
+}

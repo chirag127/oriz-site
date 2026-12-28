@@ -25,11 +25,14 @@ Build the linked shell package in `subs/oriz-misc/subs/oriz-kit` first. Full pre
 
 ## Working rules
 
+- Keep `main` as the default branch and preserve linear history. Short-lived topic branches may prepare a PR; an already-open PR is not required. This permission does not authorize publishing, worktrees, destructive commands, or switching a shared checkout with unrelated work.
+
 - Make changes in the owning child repository. Commit and push the child before updating its immediate parent's pointer; work upward to this umbrella. Never commit someone else's changes.
 - Keep Next.js migration history as history. Current family direction is Astro with React islands, default shadcn/ui, Tailwind v4, and Lucide. Existing Vite/native children retain their documented builds.
 - Use one origin with path-based sections and trailing slashes. Preserve redirect behavior when moving URLs.
 - Static assets are the default. Portable Hono, plain SQL, environment configuration, and Docker server parts are allowed with host fallback. The home Worker `oriz-in` remains assets only.
 - Free plans only. Keep the planning target below 70 Workers; see [decisions](./okf/decisions.md) for the conflicting recorded quota guidance. Never assume live account capacity from a repo count.
+- Before charts, ads, hosting or service changes, read [free-only services](./okf/free-only-services.md): Recharts migration target, provider-neutral automated advertising on eligible sites, Firebase Hosting Spark first, explicit Cloudflare Free fallback, and no automatic charges/upgrades even with a card on file. Existing private/no-ads exclusions remain.
 - Cite official sources. Unknown facts stay unknown. Keep tool files on-device when claiming no upload; check analytics and error reporting too.
 - Keep credentials out of tracked files. Push permission is opt-in, never requested on load. Current root analytics uses only the cookieless Cloudflare beacon.
 - Keep `AGENTS.md` command-first and lean. Put durable details in the owning `okf/` bundle, not workspace notes. Do not create `CLAUDE.md` or `log.md`.

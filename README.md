@@ -99,8 +99,12 @@ node scripts/build-subs.mjs <worker-name>
 websites. The root build and selected umbrella child builds run targeted preparation automatically;
 no per-website refresh list is required. Direct leaf build commands outside this umbrella workflow
 must be preceded by central preparation. Missing offline prerequisites or unsupported package
-sources are reported, not bypassed. Live sites still require their normal authorized build and
-publication process; changing local packages does not deploy them.
+sources are reported, not bypassed. The synchronizer selects already-installed exact package-manager
+versions and never downloads tooling during ordinary preparation. Native npm consumers use frozen,
+script-disabled installation with the previous installation retained under `.runtime/oriz-kit-sync/`;
+a failed replacement is retained separately and the prior installation is restored when safe.
+Live sites still require their normal authorized build and publication process; changing local
+packages does not deploy them.
 
 ## Optional Google Drive sync (current Astro home site)
 

@@ -1,0 +1,1866 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "eyebrow": {
+        "transform": "none",
+        "size": "13px"
+      },
+      "footer": {
+        "height": 622,
+        "columns": "220.797px 220.797px 220.797px 220.797px 220.812px",
+        "links": [
+          {
+            "href": "/blog/",
+            "width": 30.65625,
+            "height": 32,
+            "right": 307.453125,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/watch/",
+            "width": 38.796875,
+            "height": 32,
+            "right": 315.59375,
+            "scroll": 39,
+            "client": 39
+          },
+          {
+            "href": "/tools/",
+            "width": 31.71875,
+            "height": 32,
+            "right": 308.515625,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/apps/",
+            "width": 31.4375,
+            "height": 32,
+            "right": 308.234375,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/find/",
+            "width": 26.40625,
+            "height": 32,
+            "right": 303.203125,
+            "scroll": 26,
+            "client": 26
+          },
+          {
+            "href": "/shop/",
+            "width": 31.796875,
+            "height": 32,
+            "right": 308.59375,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/money/",
+            "width": 42.796875,
+            "height": 32,
+            "right": 319.59375,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/work/",
+            "width": 32.5625,
+            "height": 32,
+            "right": 309.359375,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "/causes/",
+            "width": 42.921875,
+            "height": 32,
+            "right": 319.71875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/travel/",
+            "width": 35.53125,
+            "height": 32,
+            "right": 312.328125,
+            "scroll": 36,
+            "client": 36
+          },
+          {
+            "href": "/home/",
+            "width": 37.53125,
+            "height": 32,
+            "right": 314.328125,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/tech/",
+            "width": 27.6875,
+            "height": 32,
+            "right": 304.484375,
+            "scroll": 28,
+            "client": 28
+          },
+          {
+            "href": "/personal/",
+            "width": 52.09375,
+            "height": 32,
+            "right": 328.890625,
+            "scroll": 52,
+            "client": 52
+          },
+          {
+            "href": "/help/",
+            "width": 28.890625,
+            "height": 32,
+            "right": 558.484375,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/settings/",
+            "width": 49.75,
+            "height": 32,
+            "right": 579.34375,
+            "scroll": 50,
+            "client": 50
+          },
+          {
+            "href": "/notes/",
+            "width": 36.6875,
+            "height": 32,
+            "right": 566.28125,
+            "scroll": 37,
+            "client": 37
+          },
+          {
+            "href": "/data/",
+            "width": 28.8125,
+            "height": 32,
+            "right": 558.40625,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/about/",
+            "width": 38.140625,
+            "height": 32,
+            "right": 567.734375,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/contact/",
+            "width": 47.875,
+            "height": 32,
+            "right": 577.46875,
+            "scroll": 48,
+            "client": 48
+          },
+          {
+            "href": "/legal/",
+            "width": 32.671875,
+            "height": 32,
+            "right": 562.265625,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "https://oriz.in/",
+            "width": 64.484375,
+            "height": 32,
+            "right": 846.875,
+            "scroll": 64,
+            "client": 64
+          },
+          {
+            "href": "https://github.com/chirag127/oriz-root",
+            "width": 76.296875,
+            "height": 32,
+            "right": 858.6875,
+            "scroll": 76,
+            "client": 76
+          },
+          {
+            "href": "/legal/privacy/",
+            "width": 83.46875,
+            "height": 32,
+            "right": 1118.65625,
+            "scroll": 83,
+            "client": 83
+          },
+          {
+            "href": "/legal/terms/",
+            "width": 77.609375,
+            "height": 32,
+            "right": 1112.796875,
+            "scroll": 78,
+            "client": 78
+          },
+          {
+            "href": "/legal/cookies/",
+            "width": 48.6875,
+            "height": 32,
+            "right": 1083.875,
+            "scroll": 49,
+            "client": 49
+          }
+        ]
+      },
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(6, 95, 70)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "eyebrow": {
+        "transform": "none",
+        "size": "13px"
+      },
+      "footer": {
+        "height": 622,
+        "columns": "220.797px 220.797px 220.797px 220.797px 220.812px",
+        "links": [
+          {
+            "href": "/blog/",
+            "width": 30.65625,
+            "height": 32,
+            "right": 307.453125,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/watch/",
+            "width": 38.796875,
+            "height": 32,
+            "right": 315.59375,
+            "scroll": 39,
+            "client": 39
+          },
+          {
+            "href": "/tools/",
+            "width": 31.71875,
+            "height": 32,
+            "right": 308.515625,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/apps/",
+            "width": 31.4375,
+            "height": 32,
+            "right": 308.234375,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/find/",
+            "width": 26.40625,
+            "height": 32,
+            "right": 303.203125,
+            "scroll": 26,
+            "client": 26
+          },
+          {
+            "href": "/shop/",
+            "width": 31.796875,
+            "height": 32,
+            "right": 308.59375,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/money/",
+            "width": 42.796875,
+            "height": 32,
+            "right": 319.59375,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/work/",
+            "width": 32.5625,
+            "height": 32,
+            "right": 309.359375,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "/causes/",
+            "width": 42.921875,
+            "height": 32,
+            "right": 319.71875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/travel/",
+            "width": 35.53125,
+            "height": 32,
+            "right": 312.328125,
+            "scroll": 36,
+            "client": 36
+          },
+          {
+            "href": "/home/",
+            "width": 37.53125,
+            "height": 32,
+            "right": 314.328125,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/tech/",
+            "width": 27.6875,
+            "height": 32,
+            "right": 304.484375,
+            "scroll": 28,
+            "client": 28
+          },
+          {
+            "href": "/personal/",
+            "width": 52.09375,
+            "height": 32,
+            "right": 328.890625,
+            "scroll": 52,
+            "client": 52
+          },
+          {
+            "href": "/help/",
+            "width": 28.890625,
+            "height": 32,
+            "right": 558.484375,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/settings/",
+            "width": 49.75,
+            "height": 32,
+            "right": 579.34375,
+            "scroll": 50,
+            "client": 50
+          },
+          {
+            "href": "/notes/",
+            "width": 36.6875,
+            "height": 32,
+            "right": 566.28125,
+            "scroll": 37,
+            "client": 37
+          },
+          {
+            "href": "/data/",
+            "width": 28.8125,
+            "height": 32,
+            "right": 558.40625,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/about/",
+            "width": 38.140625,
+            "height": 32,
+            "right": 567.734375,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/contact/",
+            "width": 47.875,
+            "height": 32,
+            "right": 577.46875,
+            "scroll": 48,
+            "client": 48
+          },
+          {
+            "href": "/legal/",
+            "width": 32.671875,
+            "height": 32,
+            "right": 562.265625,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "https://oriz.in/",
+            "width": 64.484375,
+            "height": 32,
+            "right": 846.875,
+            "scroll": 64,
+            "client": 64
+          },
+          {
+            "href": "https://github.com/chirag127/oriz-root",
+            "width": 76.296875,
+            "height": 32,
+            "right": 858.6875,
+            "scroll": 76,
+            "client": 76
+          },
+          {
+            "href": "/legal/privacy/",
+            "width": 83.46875,
+            "height": 32,
+            "right": 1118.65625,
+            "scroll": 83,
+            "client": 83
+          },
+          {
+            "href": "/legal/terms/",
+            "width": 77.609375,
+            "height": 32,
+            "right": 1112.796875,
+            "scroll": 78,
+            "client": 78
+          },
+          {
+            "href": "/legal/cookies/",
+            "width": 48.6875,
+            "height": 32,
+            "right": 1083.875,
+            "scroll": 49,
+            "client": 49
+          }
+        ]
+      },
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(167, 243, 208)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 390,
+        "scroll": 390,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "eyebrow": {
+        "transform": "none",
+        "size": "13px"
+      },
+      "footer": {
+        "height": 1083.5,
+        "columns": "169px 169px",
+        "links": [
+          {
+            "href": "/blog/",
+            "width": 30.65625,
+            "height": 44,
+            "right": 46.65625,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/watch/",
+            "width": 38.796875,
+            "height": 44,
+            "right": 54.796875,
+            "scroll": 39,
+            "client": 39
+          },
+          {
+            "href": "/tools/",
+            "width": 31.71875,
+            "height": 44,
+            "right": 47.71875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/apps/",
+            "width": 31.4375,
+            "height": 44,
+            "right": 47.4375,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/find/",
+            "width": 26.40625,
+            "height": 44,
+            "right": 42.40625,
+            "scroll": 26,
+            "client": 26
+          },
+          {
+            "href": "/shop/",
+            "width": 31.796875,
+            "height": 44,
+            "right": 47.796875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/money/",
+            "width": 42.796875,
+            "height": 44,
+            "right": 58.796875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/work/",
+            "width": 32.5625,
+            "height": 44,
+            "right": 48.5625,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "/causes/",
+            "width": 42.921875,
+            "height": 44,
+            "right": 58.921875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/travel/",
+            "width": 35.53125,
+            "height": 44,
+            "right": 51.53125,
+            "scroll": 36,
+            "client": 36
+          },
+          {
+            "href": "/home/",
+            "width": 37.53125,
+            "height": 44,
+            "right": 53.53125,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/tech/",
+            "width": 27.6875,
+            "height": 44,
+            "right": 43.6875,
+            "scroll": 28,
+            "client": 28
+          },
+          {
+            "href": "/personal/",
+            "width": 52.09375,
+            "height": 44,
+            "right": 68.09375,
+            "scroll": 52,
+            "client": 52
+          },
+          {
+            "href": "/help/",
+            "width": 28.890625,
+            "height": 44,
+            "right": 233.890625,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/settings/",
+            "width": 49.75,
+            "height": 44,
+            "right": 254.75,
+            "scroll": 50,
+            "client": 50
+          },
+          {
+            "href": "/notes/",
+            "width": 36.6875,
+            "height": 44,
+            "right": 241.6875,
+            "scroll": 37,
+            "client": 37
+          },
+          {
+            "href": "/data/",
+            "width": 28.8125,
+            "height": 44,
+            "right": 233.8125,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/about/",
+            "width": 38.140625,
+            "height": 44,
+            "right": 243.140625,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/contact/",
+            "width": 47.875,
+            "height": 44,
+            "right": 252.875,
+            "scroll": 48,
+            "client": 48
+          },
+          {
+            "href": "/legal/",
+            "width": 32.671875,
+            "height": 44,
+            "right": 237.671875,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "https://oriz.in/",
+            "width": 64.484375,
+            "height": 44,
+            "right": 80.484375,
+            "scroll": 64,
+            "client": 64
+          },
+          {
+            "href": "https://github.com/chirag127/oriz-root",
+            "width": 76.296875,
+            "height": 44,
+            "right": 92.296875,
+            "scroll": 76,
+            "client": 76
+          },
+          {
+            "href": "/legal/privacy/",
+            "width": 83.46875,
+            "height": 44,
+            "right": 288.46875,
+            "scroll": 83,
+            "client": 83
+          },
+          {
+            "href": "/legal/terms/",
+            "width": 77.609375,
+            "height": 44,
+            "right": 282.609375,
+            "scroll": 78,
+            "client": 78
+          },
+          {
+            "href": "/legal/cookies/",
+            "width": 48.6875,
+            "height": 44,
+            "right": 253.6875,
+            "scroll": 49,
+            "client": 49
+          }
+        ]
+      },
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(6, 95, 70)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 390,
+        "scroll": 390,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "eyebrow": {
+        "transform": "none",
+        "size": "13px"
+      },
+      "footer": {
+        "height": 1083.5,
+        "columns": "169px 169px",
+        "links": [
+          {
+            "href": "/blog/",
+            "width": 30.65625,
+            "height": 44,
+            "right": 46.65625,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/watch/",
+            "width": 38.796875,
+            "height": 44,
+            "right": 54.796875,
+            "scroll": 39,
+            "client": 39
+          },
+          {
+            "href": "/tools/",
+            "width": 31.71875,
+            "height": 44,
+            "right": 47.71875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/apps/",
+            "width": 31.4375,
+            "height": 44,
+            "right": 47.4375,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/find/",
+            "width": 26.40625,
+            "height": 44,
+            "right": 42.40625,
+            "scroll": 26,
+            "client": 26
+          },
+          {
+            "href": "/shop/",
+            "width": 31.796875,
+            "height": 44,
+            "right": 47.796875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/money/",
+            "width": 42.796875,
+            "height": 44,
+            "right": 58.796875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/work/",
+            "width": 32.5625,
+            "height": 44,
+            "right": 48.5625,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "/causes/",
+            "width": 42.921875,
+            "height": 44,
+            "right": 58.921875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/travel/",
+            "width": 35.53125,
+            "height": 44,
+            "right": 51.53125,
+            "scroll": 36,
+            "client": 36
+          },
+          {
+            "href": "/home/",
+            "width": 37.53125,
+            "height": 44,
+            "right": 53.53125,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/tech/",
+            "width": 27.6875,
+            "height": 44,
+            "right": 43.6875,
+            "scroll": 28,
+            "client": 28
+          },
+          {
+            "href": "/personal/",
+            "width": 52.09375,
+            "height": 44,
+            "right": 68.09375,
+            "scroll": 52,
+            "client": 52
+          },
+          {
+            "href": "/help/",
+            "width": 28.890625,
+            "height": 44,
+            "right": 233.890625,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/settings/",
+            "width": 49.75,
+            "height": 44,
+            "right": 254.75,
+            "scroll": 50,
+            "client": 50
+          },
+          {
+            "href": "/notes/",
+            "width": 36.6875,
+            "height": 44,
+            "right": 241.6875,
+            "scroll": 37,
+            "client": 37
+          },
+          {
+            "href": "/data/",
+            "width": 28.8125,
+            "height": 44,
+            "right": 233.8125,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/about/",
+            "width": 38.140625,
+            "height": 44,
+            "right": 243.140625,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/contact/",
+            "width": 47.875,
+            "height": 44,
+            "right": 252.875,
+            "scroll": 48,
+            "client": 48
+          },
+          {
+            "href": "/legal/",
+            "width": 32.671875,
+            "height": 44,
+            "right": 237.671875,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "https://oriz.in/",
+            "width": 64.484375,
+            "height": 44,
+            "right": 80.484375,
+            "scroll": 64,
+            "client": 64
+          },
+          {
+            "href": "https://github.com/chirag127/oriz-root",
+            "width": 76.296875,
+            "height": 44,
+            "right": 92.296875,
+            "scroll": 76,
+            "client": 76
+          },
+          {
+            "href": "/legal/privacy/",
+            "width": 83.46875,
+            "height": 44,
+            "right": 288.46875,
+            "scroll": 83,
+            "client": 83
+          },
+          {
+            "href": "/legal/terms/",
+            "width": 77.609375,
+            "height": 44,
+            "right": 282.609375,
+            "scroll": 78,
+            "client": 78
+          },
+          {
+            "href": "/legal/cookies/",
+            "width": 48.6875,
+            "height": 44,
+            "right": 253.6875,
+            "scroll": 49,
+            "client": 49
+          }
+        ]
+      },
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(167, 243, 208)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 320,
+        "scroll": 320,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "eyebrow": {
+        "transform": "none",
+        "size": "13px"
+      },
+      "footer": {
+        "height": 1099.5,
+        "columns": "134px 134px",
+        "links": [
+          {
+            "href": "/blog/",
+            "width": 30.65625,
+            "height": 44,
+            "right": 46.65625,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/watch/",
+            "width": 38.796875,
+            "height": 44,
+            "right": 54.796875,
+            "scroll": 39,
+            "client": 39
+          },
+          {
+            "href": "/tools/",
+            "width": 31.71875,
+            "height": 44,
+            "right": 47.71875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/apps/",
+            "width": 31.4375,
+            "height": 44,
+            "right": 47.4375,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/find/",
+            "width": 26.40625,
+            "height": 44,
+            "right": 42.40625,
+            "scroll": 26,
+            "client": 26
+          },
+          {
+            "href": "/shop/",
+            "width": 31.796875,
+            "height": 44,
+            "right": 47.796875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/money/",
+            "width": 42.796875,
+            "height": 44,
+            "right": 58.796875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/work/",
+            "width": 32.5625,
+            "height": 44,
+            "right": 48.5625,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "/causes/",
+            "width": 42.921875,
+            "height": 44,
+            "right": 58.921875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/travel/",
+            "width": 35.53125,
+            "height": 44,
+            "right": 51.53125,
+            "scroll": 36,
+            "client": 36
+          },
+          {
+            "href": "/home/",
+            "width": 37.53125,
+            "height": 44,
+            "right": 53.53125,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/tech/",
+            "width": 27.6875,
+            "height": 44,
+            "right": 43.6875,
+            "scroll": 28,
+            "client": 28
+          },
+          {
+            "href": "/personal/",
+            "width": 52.09375,
+            "height": 44,
+            "right": 68.09375,
+            "scroll": 52,
+            "client": 52
+          },
+          {
+            "href": "/help/",
+            "width": 28.890625,
+            "height": 44,
+            "right": 198.890625,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/settings/",
+            "width": 49.75,
+            "height": 44,
+            "right": 219.75,
+            "scroll": 50,
+            "client": 50
+          },
+          {
+            "href": "/notes/",
+            "width": 36.6875,
+            "height": 44,
+            "right": 206.6875,
+            "scroll": 37,
+            "client": 37
+          },
+          {
+            "href": "/data/",
+            "width": 28.8125,
+            "height": 44,
+            "right": 198.8125,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/about/",
+            "width": 38.140625,
+            "height": 44,
+            "right": 208.140625,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/contact/",
+            "width": 47.875,
+            "height": 44,
+            "right": 217.875,
+            "scroll": 48,
+            "client": 48
+          },
+          {
+            "href": "/legal/",
+            "width": 32.671875,
+            "height": 44,
+            "right": 202.671875,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "https://oriz.in/",
+            "width": 64.484375,
+            "height": 44,
+            "right": 80.484375,
+            "scroll": 64,
+            "client": 64
+          },
+          {
+            "href": "https://github.com/chirag127/oriz-root",
+            "width": 76.296875,
+            "height": 44,
+            "right": 92.296875,
+            "scroll": 76,
+            "client": 76
+          },
+          {
+            "href": "/legal/privacy/",
+            "width": 83.46875,
+            "height": 44,
+            "right": 253.46875,
+            "scroll": 83,
+            "client": 83
+          },
+          {
+            "href": "/legal/terms/",
+            "width": 77.609375,
+            "height": 44,
+            "right": 247.609375,
+            "scroll": 78,
+            "client": 78
+          },
+          {
+            "href": "/legal/cookies/",
+            "width": 48.6875,
+            "height": 44,
+            "right": 218.6875,
+            "scroll": 49,
+            "client": 49
+          }
+        ]
+      },
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(6, 95, 70)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 320,
+        "scroll": 320,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "eyebrow": {
+        "transform": "none",
+        "size": "13px"
+      },
+      "footer": {
+        "height": 1099.5,
+        "columns": "134px 134px",
+        "links": [
+          {
+            "href": "/blog/",
+            "width": 30.65625,
+            "height": 44,
+            "right": 46.65625,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/watch/",
+            "width": 38.796875,
+            "height": 44,
+            "right": 54.796875,
+            "scroll": 39,
+            "client": 39
+          },
+          {
+            "href": "/tools/",
+            "width": 31.71875,
+            "height": 44,
+            "right": 47.71875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/apps/",
+            "width": 31.4375,
+            "height": 44,
+            "right": 47.4375,
+            "scroll": 31,
+            "client": 31
+          },
+          {
+            "href": "/find/",
+            "width": 26.40625,
+            "height": 44,
+            "right": 42.40625,
+            "scroll": 26,
+            "client": 26
+          },
+          {
+            "href": "/shop/",
+            "width": 31.796875,
+            "height": 44,
+            "right": 47.796875,
+            "scroll": 32,
+            "client": 32
+          },
+          {
+            "href": "/money/",
+            "width": 42.796875,
+            "height": 44,
+            "right": 58.796875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/work/",
+            "width": 32.5625,
+            "height": 44,
+            "right": 48.5625,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "/causes/",
+            "width": 42.921875,
+            "height": 44,
+            "right": 58.921875,
+            "scroll": 43,
+            "client": 43
+          },
+          {
+            "href": "/travel/",
+            "width": 35.53125,
+            "height": 44,
+            "right": 51.53125,
+            "scroll": 36,
+            "client": 36
+          },
+          {
+            "href": "/home/",
+            "width": 37.53125,
+            "height": 44,
+            "right": 53.53125,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/tech/",
+            "width": 27.6875,
+            "height": 44,
+            "right": 43.6875,
+            "scroll": 28,
+            "client": 28
+          },
+          {
+            "href": "/personal/",
+            "width": 52.09375,
+            "height": 44,
+            "right": 68.09375,
+            "scroll": 52,
+            "client": 52
+          },
+          {
+            "href": "/help/",
+            "width": 28.890625,
+            "height": 44,
+            "right": 198.890625,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/settings/",
+            "width": 49.75,
+            "height": 44,
+            "right": 219.75,
+            "scroll": 50,
+            "client": 50
+          },
+          {
+            "href": "/notes/",
+            "width": 36.6875,
+            "height": 44,
+            "right": 206.6875,
+            "scroll": 37,
+            "client": 37
+          },
+          {
+            "href": "/data/",
+            "width": 28.8125,
+            "height": 44,
+            "right": 198.8125,
+            "scroll": 29,
+            "client": 29
+          },
+          {
+            "href": "/about/",
+            "width": 38.140625,
+            "height": 44,
+            "right": 208.140625,
+            "scroll": 38,
+            "client": 38
+          },
+          {
+            "href": "/contact/",
+            "width": 47.875,
+            "height": 44,
+            "right": 217.875,
+            "scroll": 48,
+            "client": 48
+          },
+          {
+            "href": "/legal/",
+            "width": 32.671875,
+            "height": 44,
+            "right": 202.671875,
+            "scroll": 33,
+            "client": 33
+          },
+          {
+            "href": "https://oriz.in/",
+            "width": 64.484375,
+            "height": 44,
+            "right": 80.484375,
+            "scroll": 64,
+            "client": 64
+          },
+          {
+            "href": "https://github.com/chirag127/oriz-root",
+            "width": 76.296875,
+            "height": 44,
+            "right": 92.296875,
+            "scroll": 76,
+            "client": 76
+          },
+          {
+            "href": "/legal/privacy/",
+            "width": 83.46875,
+            "height": 44,
+            "right": 253.46875,
+            "scroll": 83,
+            "client": 83
+          },
+          {
+            "href": "/legal/terms/",
+            "width": 77.609375,
+            "height": 44,
+            "right": 247.609375,
+            "scroll": 78,
+            "client": 78
+          },
+          {
+            "href": "/legal/cookies/",
+            "width": 48.6875,
+            "height": 44,
+            "right": 218.6875,
+            "scroll": 49,
+            "client": 49
+          }
+        ]
+      },
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(167, 243, 208)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    }
+  ],
+  "proxyDenials": [],
+  "cleanup": true
+}

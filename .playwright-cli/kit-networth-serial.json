@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "mode": "apply",
+  "build": {
+    "status": "current",
+    "detail": ""
+  },
+  "consumers": [
+    {
+      "path": "subs/oriz-money/subs/oriz-money-calculators/networth",
+      "status": "refreshed",
+      "packages": [
+        {
+          "name": "@chirag127/oriz-design",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        },
+        {
+          "name": "@chirag127/oriz-shell",
+          "spec": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
+          "status": "linked",
+          "detail": "Direct canonical link; no install required."
+        }
+      ],
+      "detail": "npm@11.21.3 ci --offline --ignore-scripts --no-audit --no-fund; Recovery: installation=subs/oriz-money/subs/oriz-money-calculators/networth/node_modules; backup=subs/oriz-money/subs/oriz-money-calculators/networth/.runtime/oriz-kit-sync/47275b48-6570-4734-ad99-fd0254669cce/previous-node_modules (not moved); replacement=subs/oriz-money/subs/oriz-money-calculators/networth/.runtime/oriz-kit-sync/47275b48-6570-4734-ad99-fd0254669cce/failed-node_modules (installed and verified); active=subs/oriz-money/subs/oriz-money-calculators/networth/.runtime/oriz-kit-sync/active (removed)."
+    }
+  ],
+  "static": [],
+  "issues": []
+}

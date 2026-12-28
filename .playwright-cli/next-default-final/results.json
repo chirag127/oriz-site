@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "name": "design",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "failure": "page.goto: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:55643/design/\", waiting until \"networkidle\"\u001b[22m\n\n    at C:\\ws\\repos\\own\\public\\oriz-site\\.playwright-cli\\next-default-proof.mjs:18:23"
+    }
+  ],
+  "proxyDenials": []
+}

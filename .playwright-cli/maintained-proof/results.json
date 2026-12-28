@@ -1,0 +1,459 @@
+{
+  "results": [
+    {
+      "name": "images",
+      "width": 1280,
+      "colorScheme": "light",
+      "identity": {
+        "buildId": "5_Kr62jIB-pzz_PQoZAT6",
+        "indexMtime": "2026-12-28T11:27:55.995Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free image tools in your browser",
+        "Optimize & convert",
+        "Photos & privacy",
+        "OCR & AI vision",
+        "QR & barcodes"
+      ],
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "tokens": {
+          "--background": "#f7f9fc",
+          "--foreground": "#172b46",
+          "--primary": "#0f766e",
+          "--ring": "#0f766e",
+          "--muted-foreground": "#52647d"
+        }
+      },
+      "axe": [],
+      "searchDisabled": true
+    },
+    {
+      "name": "images",
+      "width": 1280,
+      "colorScheme": "dark",
+      "identity": {
+        "buildId": "5_Kr62jIB-pzz_PQoZAT6",
+        "indexMtime": "2026-12-28T11:27:55.995Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free image tools in your browser",
+        "Optimize & convert",
+        "Photos & privacy",
+        "OCR & AI vision",
+        "QR & barcodes"
+      ],
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "tokens": {
+          "--background": "#101827",
+          "--foreground": "#ecf3fc",
+          "--primary": "#5eead4",
+          "--ring": "#5eead4",
+          "--muted-foreground": "#b7c7dd"
+        }
+      },
+      "axe": [],
+      "searchDisabled": true
+    },
+    {
+      "name": "images",
+      "width": 390,
+      "colorScheme": "light",
+      "identity": {
+        "buildId": "5_Kr62jIB-pzz_PQoZAT6",
+        "indexMtime": "2026-12-28T11:27:55.995Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free image tools in your browser",
+        "Optimize & convert",
+        "Photos & privacy",
+        "OCR & AI vision",
+        "QR & barcodes"
+      ],
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "tokens": {
+          "--background": "#f7f9fc",
+          "--foreground": "#172b46",
+          "--primary": "#0f766e",
+          "--ring": "#0f766e",
+          "--muted-foreground": "#52647d"
+        }
+      },
+      "axe": [],
+      "menuLink": {
+        "tag": "A",
+        "href": "/images/"
+      },
+      "menuReturned": true,
+      "searchDisabled": true
+    },
+    {
+      "name": "images",
+      "width": 390,
+      "colorScheme": "dark",
+      "identity": {
+        "buildId": "5_Kr62jIB-pzz_PQoZAT6",
+        "indexMtime": "2026-12-28T11:27:55.995Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free image tools in your browser",
+        "Optimize & convert",
+        "Photos & privacy",
+        "OCR & AI vision",
+        "QR & barcodes"
+      ],
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "tokens": {
+          "--background": "#101827",
+          "--foreground": "#ecf3fc",
+          "--primary": "#5eead4",
+          "--ring": "#5eead4",
+          "--muted-foreground": "#b7c7dd"
+        }
+      },
+      "axe": [],
+      "menuLink": {
+        "tag": "A",
+        "href": "/images/"
+      },
+      "menuReturned": true,
+      "searchDisabled": true
+    },
+    {
+      "name": "design",
+      "width": 1280,
+      "colorScheme": "light",
+      "identity": {
+        "buildId": "g5q_Lz4vF9lcZt7V_4xoh",
+        "indexMtime": "2026-12-28T11:28:20.668Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free design tools",
+        "Color",
+        "Accessibility",
+        "Typography",
+        "CSS effects",
+        "Brand and icons",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "tokens": {
+          "--background": "#f7f9fc",
+          "--foreground": "#172b46",
+          "--primary": "#0f766e",
+          "--ring": "#0f766e",
+          "--muted-foreground": "#52647d"
+        }
+      },
+      "axe": [],
+      "searchDisabled": true
+    },
+    {
+      "name": "design",
+      "width": 1280,
+      "colorScheme": "dark",
+      "identity": {
+        "buildId": "g5q_Lz4vF9lcZt7V_4xoh",
+        "indexMtime": "2026-12-28T11:28:20.668Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free design tools",
+        "Color",
+        "Accessibility",
+        "Typography",
+        "CSS effects",
+        "Brand and icons",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "tokens": {
+          "--background": "#101827",
+          "--foreground": "#ecf3fc",
+          "--primary": "#5eead4",
+          "--ring": "#5eead4",
+          "--muted-foreground": "#b7c7dd"
+        }
+      },
+      "axe": [],
+      "searchDisabled": true
+    },
+    {
+      "name": "design",
+      "width": 390,
+      "colorScheme": "light",
+      "identity": {
+        "buildId": "g5q_Lz4vF9lcZt7V_4xoh",
+        "indexMtime": "2026-12-28T11:28:20.668Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free design tools",
+        "Color",
+        "Accessibility",
+        "Typography",
+        "CSS effects",
+        "Brand and icons",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "tokens": {
+          "--background": "#f7f9fc",
+          "--foreground": "#172b46",
+          "--primary": "#0f766e",
+          "--ring": "#0f766e",
+          "--muted-foreground": "#52647d"
+        }
+      },
+      "axe": [],
+      "menuLink": {
+        "tag": "A",
+        "href": "/design/"
+      },
+      "menuReturned": true,
+      "searchDisabled": true
+    },
+    {
+      "name": "design",
+      "width": 390,
+      "colorScheme": "dark",
+      "identity": {
+        "buildId": "g5q_Lz4vF9lcZt7V_4xoh",
+        "indexMtime": "2026-12-28T11:28:20.668Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Free design tools",
+        "Color",
+        "Accessibility",
+        "Typography",
+        "CSS effects",
+        "Brand and icons",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "tokens": {
+          "--background": "#101827",
+          "--foreground": "#ecf3fc",
+          "--primary": "#5eead4",
+          "--ring": "#5eead4",
+          "--muted-foreground": "#b7c7dd"
+        }
+      },
+      "axe": [],
+      "menuLink": {
+        "tag": "A",
+        "href": "/design/"
+      },
+      "menuReturned": true,
+      "searchDisabled": true
+    },
+    {
+      "name": "dev-tools",
+      "width": 1280,
+      "colorScheme": "light",
+      "identity": {
+        "buildId": "hSkjkUMPzGvJGWDSAfbuT",
+        "indexMtime": "2026-12-28T11:28:52.362Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Search",
+        "Free developer tools in your browser",
+        "JSON & Data",
+        "Encoding & Security",
+        "Patterns, SQL & Cron",
+        "Network, Time & Diagrams",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "",
+        "tokens": {
+          "--background": "#f7f9fc",
+          "--foreground": "#172b46",
+          "--primary": "#0f766e",
+          "--ring": "#0f766e",
+          "--muted-foreground": "#52647d"
+        }
+      },
+      "axe": [],
+      "searchReturned": true
+    },
+    {
+      "name": "dev-tools",
+      "width": 1280,
+      "colorScheme": "dark",
+      "identity": {
+        "buildId": "hSkjkUMPzGvJGWDSAfbuT",
+        "indexMtime": "2026-12-28T11:28:52.362Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Search",
+        "Free developer tools in your browser",
+        "JSON & Data",
+        "Encoding & Security",
+        "Patterns, SQL & Cron",
+        "Network, Time & Diagrams",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "tokens": {
+          "--background": "#101827",
+          "--foreground": "#ecf3fc",
+          "--primary": "#5eead4",
+          "--ring": "#5eead4",
+          "--muted-foreground": "#b7c7dd"
+        }
+      },
+      "axe": [],
+      "searchReturned": true
+    },
+    {
+      "name": "dev-tools",
+      "width": 390,
+      "colorScheme": "light",
+      "identity": {
+        "buildId": "hSkjkUMPzGvJGWDSAfbuT",
+        "indexMtime": "2026-12-28T11:28:52.362Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Search",
+        "Free developer tools in your browser",
+        "JSON & Data",
+        "Encoding & Security",
+        "Patterns, SQL & Cron",
+        "Network, Time & Diagrams",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "",
+        "tokens": {
+          "--background": "#f7f9fc",
+          "--foreground": "#172b46",
+          "--primary": "#0f766e",
+          "--ring": "#0f766e",
+          "--muted-foreground": "#52647d"
+        }
+      },
+      "axe": [],
+      "menuLink": {
+        "tag": "A",
+        "href": "/dev-tools/"
+      },
+      "menuReturned": true,
+      "searchReturned": true
+    },
+    {
+      "name": "dev-tools",
+      "width": 390,
+      "colorScheme": "dark",
+      "identity": {
+        "buildId": "hSkjkUMPzGvJGWDSAfbuT",
+        "indexMtime": "2026-12-28T11:28:52.362Z",
+        "kind": "selected homepage export, not deployable complete build"
+      },
+      "blocked": [],
+      "errors": [],
+      "status": 200,
+      "headings": [
+        "Search",
+        "Free developer tools in your browser",
+        "JSON & Data",
+        "Encoding & Security",
+        "Patterns, SQL & Cron",
+        "Network, Time & Diagrams",
+        "Your privacy choices"
+      ],
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "tokens": {
+          "--background": "#101827",
+          "--foreground": "#ecf3fc",
+          "--primary": "#5eead4",
+          "--ring": "#5eead4",
+          "--muted-foreground": "#b7c7dd"
+        }
+      },
+      "axe": [],
+      "menuLink": {
+        "tag": "A",
+        "href": "/dev-tools/"
+      },
+      "menuReturned": true,
+      "searchReturned": true
+    }
+  ],
+  "proxyDenials": []
+}

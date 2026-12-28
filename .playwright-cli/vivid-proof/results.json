@@ -1,0 +1,97 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "focus": {
+        "text": "Skip to main content",
+        "outline": "auto"
+      },
+      "forced": {
+        "border": "solid",
+        "background": "none"
+      }
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "focus": {
+        "text": "Skip to main content",
+        "outline": "auto"
+      },
+      "forced": {
+        "border": "solid",
+        "background": "none"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 390,
+        "scroll": 390,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "focus": {
+        "text": "Skip to main content",
+        "outline": "auto"
+      },
+      "forced": {
+        "border": "solid",
+        "background": "none"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 390,
+        "scroll": 390,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "focus": {
+        "text": "Skip to main content",
+        "outline": "auto"
+      },
+      "forced": {
+        "border": "solid",
+        "background": "none"
+      }
+    }
+  ],
+  "proxyDenials": []
+}

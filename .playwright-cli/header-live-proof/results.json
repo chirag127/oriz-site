@@ -1,0 +1,670 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": false,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 184.125,
+        "right": 536.125,
+        "width": 1280
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 1280,
+        "scroll": 1280
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": false,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 184.125,
+        "right": 536.125,
+        "width": 1280
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 1280,
+        "scroll": 1280
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "width": 900,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 597,
+        "right": 867,
+        "width": 900
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 900,
+        "scroll": 900
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "width": 900,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 597,
+        "right": 867,
+        "width": 900
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 900,
+        "scroll": 900
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 95,
+        "right": 365,
+        "width": 390
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 95,
+        "right": 365,
+        "width": 390
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 25,
+        "right": 295,
+        "width": 320
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 320,
+        "scroll": 320
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "groups": [
+        {
+          "name": "Tools",
+          "hrefs": [
+            "/tools/",
+            "/tools/ai/",
+            "/tools/audio/",
+            "/tools/calc/",
+            "/tools/convert/",
+            "/tools/design/",
+            "/tools/dev/",
+            "/tools/files/",
+            "/tools/images/",
+            "/tools/security/",
+            "/tools/text/",
+            "/tools/video/",
+            "/tools/web/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Guides",
+          "hrefs": [
+            "/blog/",
+            "/blog/invest/",
+            "/blog/tax/",
+            "/blog/banking/",
+            "/blog/careers/",
+            "/blog/business/",
+            "/blog/tech/",
+            "/blog/ai/",
+            "/blog/gov/",
+            "/blog/learn/",
+            "/blog/health/",
+            "/blog/family/",
+            "/blog/home/",
+            "/blog/food/",
+            "/blog/travel/",
+            "/blog/style/",
+            "/blog/leisure/"
+          ],
+          "keyboard": true
+        },
+        {
+          "name": "Explore",
+          "hrefs": [
+            "/watch/",
+            "/apps/",
+            "/find/",
+            "/shop/",
+            "/money/",
+            "/work/",
+            "/causes/",
+            "/travel/",
+            "/home/",
+            "/tech/",
+            "/personal/"
+          ],
+          "keyboard": true
+        }
+      ],
+      "mobile": true,
+      "openAxe": [],
+      "openGeometry": {
+        "left": 25,
+        "right": 295,
+        "width": 320
+      },
+      "closedAxe": [],
+      "overflow": {
+        "client": 320,
+        "scroll": 320
+      },
+      "forced": {
+        "outline": "solid",
+        "width": "2px"
+      }
+    }
+  ],
+  "proxyDenials": [],
+  "cleanup": true
+}

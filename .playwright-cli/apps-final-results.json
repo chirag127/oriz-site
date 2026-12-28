@@ -1,0 +1,580 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "status": 200,
+      "headings": [
+        "Search",
+        "Oriz Apps",
+        "Oriz Chat",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Oriz Chat free?",
+        "Do I need an account?",
+        "Where are my chats stored?",
+        "Can I use my own API key?",
+        "Screen watch",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Screen watch free?",
+        "Is this investment advice?",
+        "Where does the data come from?",
+        "Do I need Telegram?",
+        "Looking for an old app?",
+        "Privacy"
+      ],
+      "sections": 4,
+      "buttons": [
+        {
+          "name": "SearchCtrl K",
+          "expanded": null
+        },
+        {
+          "name": "Is Oriz Chat free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need an account?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where are my chats stored?",
+          "expanded": "false"
+        },
+        {
+          "name": "Can I use my own API key?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is Screen watch free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is this investment advice?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where does the data come from?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need Telegram?",
+          "expanded": "false"
+        }
+      ],
+      "layout": {
+        "scroll": 1280,
+        "width": 1280,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "errors": [],
+      "blocked": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/apps-1280-light.png",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizApps"
+        },
+        {
+          "tag": "A",
+          "text": "Apps"
+        },
+        {
+          "tag": "A",
+          "text": "Oriz Chat"
+        },
+        {
+          "tag": "A",
+          "text": "Screen watch"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "Apps"
+        },
+        {
+          "tag": "A",
+          "text": "Oriz Chat"
+        },
+        {
+          "tag": "A",
+          "text": "Screen watch"
+        },
+        {
+          "tag": "A",
+          "text": "Tools"
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": "Tools",
+        "closed": true
+      },
+      "search": {
+        "dialogVisible": true,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "text": "Pages\nOriz Chat\nScreen watch\nClose",
+        "closed": false
+      }
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "status": 200,
+      "headings": [
+        "Search",
+        "Oriz Apps",
+        "Oriz Chat",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Oriz Chat free?",
+        "Do I need an account?",
+        "Where are my chats stored?",
+        "Can I use my own API key?",
+        "Screen watch",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Screen watch free?",
+        "Is this investment advice?",
+        "Where does the data come from?",
+        "Do I need Telegram?",
+        "Looking for an old app?",
+        "Privacy"
+      ],
+      "sections": 4,
+      "buttons": [
+        {
+          "name": "SearchCtrl K",
+          "expanded": null
+        },
+        {
+          "name": "Is Oriz Chat free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need an account?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where are my chats stored?",
+          "expanded": "false"
+        },
+        {
+          "name": "Can I use my own API key?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is Screen watch free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is this investment advice?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where does the data come from?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need Telegram?",
+          "expanded": "false"
+        }
+      ],
+      "layout": {
+        "scroll": 1280,
+        "width": 1280,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "errors": [],
+      "blocked": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/apps-1280-dark.png",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizApps"
+        },
+        {
+          "tag": "A",
+          "text": "Apps"
+        },
+        {
+          "tag": "A",
+          "text": "Oriz Chat"
+        },
+        {
+          "tag": "A",
+          "text": "Screen watch"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "More tools"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "A",
+          "text": "Apps"
+        },
+        {
+          "tag": "A",
+          "text": "Oriz Chat"
+        },
+        {
+          "tag": "A",
+          "text": "Screen watch"
+        },
+        {
+          "tag": "A",
+          "text": "Tools"
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": "Tools",
+        "closed": true
+      },
+      "search": {
+        "dialogVisible": true,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "text": "Pages\nOriz Chat\nScreen watch\nClose",
+        "closed": false
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "status": 200,
+      "headings": [
+        "Search",
+        "Oriz Apps",
+        "Oriz Chat",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Oriz Chat free?",
+        "Do I need an account?",
+        "Where are my chats stored?",
+        "Can I use my own API key?",
+        "Screen watch",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Screen watch free?",
+        "Is this investment advice?",
+        "Where does the data come from?",
+        "Do I need Telegram?",
+        "Looking for an old app?",
+        "Privacy"
+      ],
+      "sections": 4,
+      "buttons": [
+        {
+          "name": "SearchCtrl K",
+          "expanded": null
+        },
+        {
+          "name": "Is Oriz Chat free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need an account?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where are my chats stored?",
+          "expanded": "false"
+        },
+        {
+          "name": "Can I use my own API key?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is Screen watch free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is this investment advice?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where does the data come from?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need Telegram?",
+          "expanded": "false"
+        }
+      ],
+      "layout": {
+        "scroll": 390,
+        "width": 390,
+        "theme": "",
+        "background": "rgb(247, 249, 252)"
+      },
+      "errors": [],
+      "blocked": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/apps-390-light.png",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizApps"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Home"
+        },
+        {
+          "tag": "A",
+          "text": "Oriz ChatFreeA free AI chat that runs in your browser. No sign-up and no server of ours."
+        },
+        {
+          "tag": "A",
+          "text": "Screen watchFreeA value-stock tracker. It reads screener.in ratios, ranks a watchlist cheapest first"
+        },
+        {
+          "tag": "A",
+          "text": "Open Oriz Chat"
+        },
+        {
+          "tag": "A",
+          "text": "AI toolsFree AI helpers that run in your browser."
+        },
+        {
+          "tag": "A",
+          "text": "Text toolsCount, clean up and convert text."
+        },
+        {
+          "tag": "A",
+          "text": "AI guidesPlain guides to AI tools and models."
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": "Home",
+        "closed": true
+      },
+      "search": {
+        "dialogVisible": true,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "text": "Pages\nOriz Chat\nScreen watch\nClose",
+        "closed": false
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "status": 200,
+      "headings": [
+        "Search",
+        "Oriz Apps",
+        "Oriz Chat",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Oriz Chat free?",
+        "Do I need an account?",
+        "Where are my chats stored?",
+        "Can I use my own API key?",
+        "Screen watch",
+        "How to use it",
+        "Key features",
+        "Related",
+        "Questions",
+        "Is Screen watch free?",
+        "Is this investment advice?",
+        "Where does the data come from?",
+        "Do I need Telegram?",
+        "Looking for an old app?",
+        "Privacy"
+      ],
+      "sections": 4,
+      "buttons": [
+        {
+          "name": "SearchCtrl K",
+          "expanded": null
+        },
+        {
+          "name": "Is Oriz Chat free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need an account?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where are my chats stored?",
+          "expanded": "false"
+        },
+        {
+          "name": "Can I use my own API key?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is Screen watch free?",
+          "expanded": "false"
+        },
+        {
+          "name": "Is this investment advice?",
+          "expanded": "false"
+        },
+        {
+          "name": "Where does the data come from?",
+          "expanded": "false"
+        },
+        {
+          "name": "Do I need Telegram?",
+          "expanded": "false"
+        }
+      ],
+      "layout": {
+        "scroll": 390,
+        "width": 390,
+        "theme": "dark",
+        "background": "rgb(16, 24, 39)"
+      },
+      "errors": [],
+      "blocked": [],
+      "axe": [],
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/apps-390-dark.png",
+      "tabOrder": [
+        {
+          "tag": "A",
+          "text": "Skip to main content"
+        },
+        {
+          "tag": "A",
+          "text": "OOrizApps"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "SearchCtrl K"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Theme"
+        },
+        {
+          "tag": "SUMMARY",
+          "text": "Open menu"
+        },
+        {
+          "tag": "A",
+          "text": "Home"
+        },
+        {
+          "tag": "A",
+          "text": "Oriz ChatFreeA free AI chat that runs in your browser. No sign-up and no server of ours."
+        },
+        {
+          "tag": "A",
+          "text": "Screen watchFreeA value-stock tracker. It reads screener.in ratios, ranks a watchlist cheapest first"
+        },
+        {
+          "tag": "A",
+          "text": "Open Oriz Chat"
+        },
+        {
+          "tag": "A",
+          "text": "AI toolsFree AI helpers that run in your browser."
+        },
+        {
+          "tag": "A",
+          "text": "Text toolsCount, clean up and convert text."
+        },
+        {
+          "tag": "A",
+          "text": "AI guidesPlain guides to AI tools and models."
+        }
+      ],
+      "menu": {
+        "opened": true,
+        "nextFocus": "Home",
+        "closed": true
+      },
+      "search": {
+        "dialogVisible": true,
+        "focus": {
+          "tag": "INPUT",
+          "placeholder": "Type to search pages and tools"
+        },
+        "text": "Pages\nOriz Chat\nScreen watch\nClose",
+        "closed": false
+      }
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 35
+    }
+  ]
+}

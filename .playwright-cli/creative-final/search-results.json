@@ -1,0 +1,318 @@
+{
+  "command": "node C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/search-only.mjs",
+  "results": [
+    {
+      "site": "design-color",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-color-1280-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "design-color",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-color-1280-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "design-color",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-color-390-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "design-color",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-color-390-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "design-diagram",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-1280-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "design-diagram",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-1280-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "design-diagram",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-390-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "design-diagram",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/design-diagram-390-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-1280-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-1280-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-390-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-invoice",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-invoice-390-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-resume",
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-resume-1280-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-resume",
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-resume-1280-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-resume",
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-resume-390-light-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    },
+    {
+      "site": "productivity-resume",
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "reachedByTab": true,
+      "openFocus": {
+        "tag": "INPUT",
+        "role": "combobox",
+        "placeholder": "Type to search pages and tools"
+      },
+      "screenshot": "C:/ws/repos/own/public/oriz-site/.playwright-cli/creative-final/productivity-resume-390-dark-search.png",
+      "closed": true,
+      "returnFocus": {
+        "tag": "BUTTON",
+        "text": "SearchCtrl K"
+      }
+    }
+  ],
+  "proxyDenials": [
+    {
+      "owner": null,
+      "category": "connect",
+      "method": "CONNECT",
+      "count": 96
+    }
+  ],
+  "cleanup": "Owned Edge, contexts, servers and proxy closed"
+}

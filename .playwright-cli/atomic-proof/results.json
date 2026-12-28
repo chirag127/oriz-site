@@ -1,0 +1,606 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(6, 95, 70)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(167, 243, 208)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 390,
+        "scroll": 390,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(6, 95, 70)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 390,
+        "scroll": 390,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(167, 243, 208)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "",
+        "width": 320,
+        "scroll": 320,
+        "background": "#fffaf5",
+        "primary": "#6d28d9",
+        "meta": "#fffaf5"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(6, 95, 70)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(136, 19, 55)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(120, 53, 15)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(30, 58, 138)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(88, 28, 135)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "surface": {
+        "theme": "dark",
+        "width": 320,
+        "scroll": 320,
+        "background": "#171122",
+        "primary": "#c4a1ff",
+        "meta": "#171122"
+      },
+      "headings": [
+        "Everyday tasks. Made simpler.",
+        "What brings you here?",
+        "Find your corner",
+        "Everyday tools",
+        "Go a little deeper",
+        "Recently updated guides"
+      ],
+      "axe": [],
+      "skip": {
+        "text": "Skip to main content",
+        "outline": "auto",
+        "shadow": "none"
+      },
+      "searchFocusRestored": true,
+      "categoryLinks": [
+        {
+          "href": "/blog/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        },
+        {
+          "href": "/watch/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/tools/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/apps/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/find/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/shop/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/money/",
+          "tone": "oriz-tone-emerald",
+          "iconColor": "rgb(167, 243, 208)"
+        },
+        {
+          "href": "/work/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/causes/",
+          "tone": "oriz-tone-rose",
+          "iconColor": "rgb(254, 205, 211)"
+        },
+        {
+          "href": "/travel/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/home/",
+          "tone": "oriz-tone-amber",
+          "iconColor": "rgb(253, 230, 138)"
+        },
+        {
+          "href": "/tech/",
+          "tone": "oriz-tone-blue",
+          "iconColor": "rgb(191, 219, 254)"
+        },
+        {
+          "href": "/personal/",
+          "tone": "oriz-tone-violet",
+          "iconColor": "rgb(233, 213, 255)"
+        }
+      ],
+      "forced": {
+        "border": "solid",
+        "heroBackground": "none"
+      }
+    }
+  ],
+  "proxyDenials": [],
+  "cleanup": true
+}

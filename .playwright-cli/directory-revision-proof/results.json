@@ -1,0 +1,394 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Explore Oriz",
+            "href": "#cats",
+            "height": 50
+          },
+          {
+            "text": "Find a tool",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Try something usefulDiscover apps for work and everyday life.",
+            "href": "/apps/",
+            "height": 78.4375
+          },
+          {
+            "text": "Make sense of your moneyCompare options, calculate and plan.",
+            "href": "/money/",
+            "height": 78.4375
+          },
+          {
+            "text": "Follow your curiosityRead practical ideas across many subjects.",
+            "href": "/blog/",
+            "height": 78.4375
+          },
+          {
+            "text": "Plan your next tripFind travel guides and planning checklists.",
+            "href": "/travel/",
+            "height": 78.4375
+          },
+          {
+            "text": "Browse every category",
+            "href": "#cats",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(36, 27, 53)",
+          "rgb(36, 27, 53)"
+        ]
+      },
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#fffaf5",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Explore Oriz",
+            "href": "#cats",
+            "height": 50
+          },
+          {
+            "text": "Find a tool",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Try something usefulDiscover apps for work and everyday life.",
+            "href": "/apps/",
+            "height": 78.4375
+          },
+          {
+            "text": "Make sense of your moneyCompare options, calculate and plan.",
+            "href": "/money/",
+            "height": 78.4375
+          },
+          {
+            "text": "Follow your curiosityRead practical ideas across many subjects.",
+            "href": "/blog/",
+            "height": 78.4375
+          },
+          {
+            "text": "Plan your next tripFind travel guides and planning checklists.",
+            "href": "/travel/",
+            "height": 78.4375
+          },
+          {
+            "text": "Browse every category",
+            "href": "#cats",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(247, 239, 255)",
+          "rgb(247, 239, 255)"
+        ]
+      },
+      "surface": {
+        "width": 1280,
+        "scroll": 1280,
+        "background": "#171122",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Explore Oriz",
+            "href": "#cats",
+            "height": 50
+          },
+          {
+            "text": "Find a tool",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Try something usefulDiscover apps for work and everyday life.",
+            "href": "/apps/",
+            "height": 78.4375
+          },
+          {
+            "text": "Make sense of your moneyCompare options, calculate and plan.",
+            "href": "/money/",
+            "height": 78.4375
+          },
+          {
+            "text": "Follow your curiosityRead practical ideas across many subjects.",
+            "href": "/blog/",
+            "height": 101.6875
+          },
+          {
+            "text": "Plan your next tripFind travel guides and planning checklists.",
+            "href": "/travel/",
+            "height": 101.6875
+          },
+          {
+            "text": "Browse every category",
+            "href": "#cats",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(36, 27, 53)",
+          "rgb(36, 27, 53)"
+        ]
+      },
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "#fffaf5",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "mobileDestinations": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Explore Oriz",
+            "href": "#cats",
+            "height": 50
+          },
+          {
+            "text": "Find a tool",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Try something usefulDiscover apps for work and everyday life.",
+            "href": "/apps/",
+            "height": 78.4375
+          },
+          {
+            "text": "Make sense of your moneyCompare options, calculate and plan.",
+            "href": "/money/",
+            "height": 78.4375
+          },
+          {
+            "text": "Follow your curiosityRead practical ideas across many subjects.",
+            "href": "/blog/",
+            "height": 101.6875
+          },
+          {
+            "text": "Plan your next tripFind travel guides and planning checklists.",
+            "href": "/travel/",
+            "height": 101.6875
+          },
+          {
+            "text": "Browse every category",
+            "href": "#cats",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(247, 239, 255)",
+          "rgb(247, 239, 255)"
+        ]
+      },
+      "surface": {
+        "width": 390,
+        "scroll": 390,
+        "background": "#171122",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "mobileDestinations": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "light",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Explore Oriz",
+            "href": "#cats",
+            "height": 50
+          },
+          {
+            "text": "Find a tool",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Try something usefulDiscover apps for work and everyday life.",
+            "href": "/apps/",
+            "height": 101.6875
+          },
+          {
+            "text": "Make sense of your moneyCompare options, calculate and plan.",
+            "href": "/money/",
+            "height": 101.6875
+          },
+          {
+            "text": "Follow your curiosityRead practical ideas across many subjects.",
+            "href": "/blog/",
+            "height": 101.6875
+          },
+          {
+            "text": "Plan your next tripFind travel guides and planning checklists.",
+            "href": "/travel/",
+            "height": 101.6875
+          },
+          {
+            "text": "Browse every category",
+            "href": "#cats",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(36, 27, 53)",
+          "rgb(36, 27, 53)"
+        ]
+      },
+      "surface": {
+        "width": 320,
+        "scroll": 320,
+        "background": "#fffaf5",
+        "meta": "#fffaf5"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "mobileDestinations": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "blocked": [],
+      "errors": [],
+      "hero": {
+        "background": "none",
+        "links": [
+          {
+            "text": "Explore Oriz",
+            "href": "#cats",
+            "height": 50
+          },
+          {
+            "text": "Find a tool",
+            "href": "/tools/",
+            "height": 50
+          },
+          {
+            "text": "Try something usefulDiscover apps for work and everyday life.",
+            "href": "/apps/",
+            "height": 101.6875
+          },
+          {
+            "text": "Make sense of your moneyCompare options, calculate and plan.",
+            "href": "/money/",
+            "height": 101.6875
+          },
+          {
+            "text": "Follow your curiosityRead practical ideas across many subjects.",
+            "href": "/blog/",
+            "height": 101.6875
+          },
+          {
+            "text": "Plan your next tripFind travel guides and planning checklists.",
+            "href": "/travel/",
+            "height": 101.6875
+          },
+          {
+            "text": "Browse every category",
+            "href": "#cats",
+            "height": 48
+          }
+        ],
+        "stats": 0,
+        "titleColors": [
+          "rgb(247, 239, 255)",
+          "rgb(247, 239, 255)"
+        ]
+      },
+      "surface": {
+        "width": 320,
+        "scroll": 320,
+        "background": "#171122",
+        "meta": "#171122"
+      },
+      "axe": [],
+      "heroTabOrder": true,
+      "mobileDestinations": true,
+      "searchFocusRestored": true,
+      "forced": {
+        "background": "none",
+        "actionBorder": "solid"
+      }
+    }
+  ],
+  "proxyDenials": [],
+  "cleanup": true
+}
