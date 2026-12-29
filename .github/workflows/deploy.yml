@@ -1,10 +1,25 @@
 name: deploy
 
 on:
-  workflow_run:
-    workflows: [ci]
-    types: [completed]
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      approve_deploy:
+        description: Approve production deployment of the specified CI artifact
+        type: boolean
+        default: false
+        required: true
+      ci_run_id:
+        description: Successful main CI run ID
+        type: string
+        required: true
+      ci_sha:
+        description: Full commit SHA of that CI run
+        type: string
+        required: true
+      artifact_id:
+        description: ID of the out artifact from that CI run
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -16,13 +31,39 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approve_deploy
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Verify approved CI run and artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+          CI_SHA: ${{ inputs.ci_sha }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          [[ "$CI_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$CI_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID" > "$RUNNER_TEMP/ci-run.json"
+          jq -e --arg sha "$CI_SHA" --arg repo "$GITHUB_REPOSITORY" '
+            .status == "completed" and .conclusion == "success" and
+            .head_branch == "main" and .head_sha == $sha and
+            .path == ".github/workflows/ci.yml" and
+            (.event == "push" or .event == "workflow_dispatch" or .event == "repository_dispatch" or .event == "schedule") and
+            .repository.full_name == $repo and .head_repository.full_name == $repo
+          ' "$RUNNER_TEMP/ci-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/ci-artifact.json"
+          jq -e --arg sha "$CI_SHA" --arg run "$CI_RUN_ID" '
+            .name == "out" and .expired == false and
+            (.workflow_run.id | tostring) == $run and
+            .workflow_run.head_branch == "main" and .workflow_run.head_sha == $sha
+          ' "$RUNNER_TEMP/ci-artifact.json"
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ inputs.ci_sha }}
+          persist-credentials: false
           # The subs are separate builds; deploy uploads the CI artifact only.
           submodules: false
       - uses: pnpm/action-setup@v6
@@ -31,14 +72,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      # wrangler is a devDependency of site/. Linked kit packages are not needed to run it.
-      - run: pnpm install --frozen-lockfile --ignore-scripts
+      # Materialize linked package manifests from the approved commit before installation.
+      - name: Check out the pinned Kit dependencies
+        run: git submodule update --init --depth 1 subs/oriz-misc && git -C subs/oriz-misc submodule update --init --depth 1 subs/oriz-kit
+      - run: pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile
         working-directory: site
       - uses: actions/download-artifact@v5
         with:
-          name: out
+          artifact-ids: ${{ inputs.artifact_id }}
+          merge-multiple: true
           path: site/dist
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ inputs.ci_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       # Static assets only: no main script, so no request runs Worker code.
       # Real Worker `oriz-in` on the oriz.in custom domain (same config scripts/deploy.mjs oriz-in stages).
