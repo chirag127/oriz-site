@@ -1,4 +1,5 @@
-# Root redirects for oriz.in. Cloudflare limit: 100 rules; a splat or :placeholder rule beats static rules, so /pdf/<tool>/ stays static.
+# Root redirects for oriz.in. Cloudflare allows 2,000 static and 100 dynamic rules.
+# Keep exact rules before splats/placeholders so Wrangler can classify them as static.
 # Old Next.js app paths moved to /tools/ (Next.js audit, 2026-12-17)
 /design/brand-kit/ /tools/design/brand-kit/ 301
 /design/color-blind/ /tools/design/color-blind/ 301
@@ -51,14 +52,7 @@
 # Me site moved to chirag127.com (owner, 2026-12-20). Inert while the oriz.in/me routes exist.
 /me https://chirag127.com/ 301
 /me/ https://chirag127.com/ 301
-/app/settings/* /settings/ 301
-/chat/* /apps/chat/:splat 301
-/cards/* /money/cards/:splat 301
-/documents/invoice/* /tools/files/invoice/ 301
-/invoice/* /tools/files/invoice/ 301
-/resume/* /tools/files/resume/ 301
-# Old /pdf/<tool>/ links: one rule per tool, then a catch-all to the files hub.
-# Old /pdf/<tool> links (trailing slash or not) go to the matching tool, anything else to the files hub.
+# Old /pdf/ links: the hub and explicit trailing-slash tool paths only.
 /pdf/ /tools/files/ 301
 /pdf /tools/files/ 301
 /pdf/extract-text/ /tools/files/pdf-to-text/ 301
@@ -85,24 +79,7 @@
 /pdf/metadata/ /tools/files/pdf-metadata/ 301
 /pdf/page-numbers/ /tools/files/page-numbers/ 301
 /dev-tools/convert/ /tools/convert/ 301
-/markets/* /money/markets/:splat 301
-/learning/* /learn/:splat 301
-/support/* /causes/support/ 301
-/tools/productivity/invoice/* /tools/files/invoice/ 301
-/tools/productivity/resume/* /tools/files/resume/ 301
-/tools/media/img/* /tools/media/:splat 301
-/tools/generators/qr/* /tools/media/qr/ 301
-/tools/text/case/* /tools/text/case-converter/ 301
-/tools/text/md/* /tools/text/markdown-editor/ 301
-/tools/generators/name/* /tools/text/name-generator/ 301
-/tools/web-dev/json/* /tools/dev/json/ 301
-/tools/web-dev/* /tools/dev/ 301
-/tools/security/hash/* /tools/dev/hash/ 301
-/tools/design/diagram/* /tools/dev/diagram/ 301
 /tools/converters/convert/word-counter/ /tools/text/word-counter/ 301
-/tools/converters/* /tools/dev/convert/ 301
-/tools/design/palette-ai/* /tools/design/brand-kit/ 301
-/apps/documents/* /tools/files/:splat 301
 # Exact legacy image pages only; leave the independent Images mount and its assets alone.
 /apps/images/qr /tools/images/qr/ 301
 /apps/images/qr/ /tools/images/qr/ 301
@@ -113,16 +90,6 @@
 /apps/images/compress /tools/images/compress/ 301
 /apps/images/compress/ /tools/images/compress/ 301
 /apps/text/text-to-speech/ /tools/media/tts/ 301
-/apps/text/* /tools/text/:splat 301
-/apps/dev-tools/* /tools/dev/:splat 301
-/apps/design/* /tools/design/:splat 301
-/apps/markets/* /money/markets/:splat 301
-/apps/cards/* /money/cards/:splat 301
-/apps/learning/* /learn/:splat 301
-/apps/money/* /money/:splat 301
-/apps/play/* /play/:splat 301
-/learn/study-aids/learning/* /learn/:splat 301
-/learn/study-aids/* /learn/:splat 301
 # Old tool links (old Workers removed): explicit rules, no splats.
 /documents/merge/ /tools/files/merge-pdf/ 301
 /documents/pdf-merge/ /tools/files/merge-pdf/ 301
@@ -161,4 +128,38 @@
 /images/ocr/ /tools/images/ocr/ 301
 /dev-tools/json/ /tools/dev/json/ 301
 /dev-tools/base64/ /tools/dev/base64/ 301
+# Dynamic rules: keep specific patterns before broader patterns.
+/app/settings/* /settings/ 301
+/chat/* /apps/chat/:splat 301
+/cards/* /money/cards/:splat 301
+/documents/invoice/* /tools/files/invoice/ 301
+/invoice/* /tools/files/invoice/ 301
+/resume/* /tools/files/resume/ 301
+/markets/* /money/markets/:splat 301
+/learning/* /learn/:splat 301
+/support/* /causes/support/ 301
+/tools/productivity/invoice/* /tools/files/invoice/ 301
+/tools/productivity/resume/* /tools/files/resume/ 301
+/tools/media/img/* /tools/media/:splat 301
+/tools/generators/qr/* /tools/media/qr/ 301
+/tools/text/case/* /tools/text/case-converter/ 301
+/tools/text/md/* /tools/text/markdown-editor/ 301
+/tools/generators/name/* /tools/text/name-generator/ 301
+/tools/web-dev/json/* /tools/dev/json/ 301
+/tools/web-dev/* /tools/dev/ 301
+/tools/security/hash/* /tools/dev/hash/ 301
+/tools/design/diagram/* /tools/dev/diagram/ 301
+/tools/converters/* /tools/dev/convert/ 301
+/tools/design/palette-ai/* /tools/design/brand-kit/ 301
+/apps/documents/* /tools/files/:splat 301
+/apps/text/* /tools/text/:splat 301
+/apps/dev-tools/* /tools/dev/:splat 301
+/apps/design/* /tools/design/:splat 301
+/apps/markets/* /money/markets/:splat 301
+/apps/cards/* /money/cards/:splat 301
+/apps/learning/* /learn/:splat 301
+/apps/money/* /money/:splat 301
+/apps/play/* /play/:splat 301
+/learn/study-aids/learning/* /learn/:splat 301
+/learn/study-aids/* /learn/:splat 301
 /me/* https://chirag127.com/:splat 301
