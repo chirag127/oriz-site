@@ -3,7 +3,7 @@ const cat = (repo, prefix, extra = {}) => ({ name: `oriz-site-${prefix}`, dir: `
 const tool = (x, extra = {}) => ({ name: `oriz-site-tools-${x}`, dir: `subs/oriz-tools/subs/oriz-tools-${x}/site`, prefix: `tools/${x}`, ...extra });
 export const SITES = [
   { name: 'oriz-in', dir: 'site', prefix: '', asIs: true, noRoutes: true },
-  cat('oriz-apps', 'apps'),
+  cat('oriz-apps', 'apps', { asIs: true }),
   cat('oriz-causes', 'causes', { baseArg: '/causes' }),
   cat('oriz-civic', 'civic'),
   cat('oriz-find', 'find'),

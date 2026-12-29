@@ -64,6 +64,30 @@ test('one Worker stages all independent applications and only their exact dedica
   ].join('\n'));
 });
 
+test('Apps packaging preserves its mounted child, root redirects and distinct 404 files', (t) => {
+  const { root, put } = fixture(t);
+  const apps = SITES.find((entry) => entry.name === 'oriz-site-apps');
+  put(`${apps.dir}/dist-worker/apps/index.html`, '<main>Apps directory</main>');
+  put(`${apps.dir}/dist-worker/apps/404.html`, 'app missing');
+  put(`${apps.dir}/dist-worker/apps/screen-watch/index.html`, '<main>Screen watch</main>');
+  put(`${apps.dir}/dist-worker/apps/screen-watch/data/stocks.json`, '{"stocks":[]}');
+  put(`${apps.dir}/dist-worker/404.html`, 'root missing');
+  put(`${apps.dir}/dist-worker/_redirects`, '/apps/old /tools/ 301\n');
+  const staged = stageSite(apps, { root });
+  const assets = path.join(staged, 'assets');
+  assert.equal(readFileSync(path.join(assets, 'apps/index.html'), 'utf8'), '<main>Apps directory</main>');
+  assert.equal(readFileSync(path.join(assets, 'apps/screen-watch/index.html'), 'utf8'), '<main>Screen watch</main>');
+  assert.equal(readFileSync(path.join(assets, 'apps/screen-watch/data/stocks.json'), 'utf8'), '{"stocks":[]}');
+  assert.equal(readFileSync(path.join(assets, 'apps/404.html'), 'utf8'), 'app missing');
+  assert.equal(readFileSync(path.join(assets, '404.html'), 'utf8'), 'root missing');
+  assert.equal(readFileSync(path.join(assets, '_redirects'), 'utf8'), '/apps/old /tools/ 301\n');
+  assert.equal(existsSync(path.join(assets, 'apps/apps')), false);
+  assert.deepEqual(JSON.parse(readFileSync(path.join(staged, 'wrangler.jsonc'), 'utf8')).routes, [
+    { pattern: 'oriz.in/apps', zone_name: 'oriz.in' },
+    { pattern: 'oriz.in/apps/*', zone_name: 'oriz.in' },
+  ]);
+});
+
 const legacyHostSite = SITES.find((entry) => entry.name === 'oriz-legacy-app-hosts');
 const legacyHostModule = readFileSync(new URL('./legacy-app-hosts.mjs', import.meta.url), 'utf8');
 
