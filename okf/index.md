@@ -16,7 +16,7 @@ This bundle belongs to `chirag127/oriz-site`. It owns family-wide architecture, 
 * [Decisions](decisions.md) - Chronological ORIZ decisions distinguish the current Astro umbrella and portable services from retired Next.js and static-only policies.
 * [Site-type strategy](site-type-strategy.md) - Site-type guidance covers useful content, browser tools, shared design and sustainable hosting across the ORIZ categories.
 * [Portable adapters](adapters.md) - ORIZ services use common interfaces, environment-selected drivers and ordered fallback without splitting primary writes across stores.
-* [Shared services and free-only hosting](free-only-services.md) - Owner decisions for Recharts, provider-neutral automated advertising, Firebase-first hosting, and strict no-charge service boundaries across ORIZ.
+* [Shared services and free-only hosting](free-only-services.md) - Owner decisions for Recharts, purpose-gated services, website-specific Cloudflare Free hosting, and strict no-charge boundaries within the wider Firebase-first policy.
 * [Review lessons](review-lessons.md) - Recurring defects from earlier ORIZ reviews guide focused checks for sync, consent, datasets, tools, AI, and test quality.
 * [Push alerts](push-alerts.md) - Opt-in push policy preserves the historical FCM design and identifies the missing sender in the current Astro tree.
 

@@ -3,8 +3,26 @@ type: Policy
 title: ORIZ decisions
 description: Chronological ORIZ decisions distinguish the current Astro umbrella and portable services from retired Next.js and static-only policies.
 tags: [oriz, decisions, architecture, hosting]
-generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-28T16:16:03.579Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-29T01:16:50.264Z" }
 sources:
+  - id: owner-20261229
+    resource: Owner-authorized Oriz knowledge closure instructions on December 29 2026
+    title: Website-specific Cloudflare selection, privacy, design and package migration boundaries
+  - id: root-layout
+    resource: https://github.com/chirag127/oriz-site/blob/main/site/src/layouts/SiteLayout.astro
+    title: Locally inspected root layout with default analytics disabled
+  - id: root-optional
+    resource: https://github.com/chirag127/oriz-site/blob/main/site/src/lib/optional-services.ts
+    title: Locally inspected optional provider configuration and public route allowlist
+  - id: root-privacy
+    resource: https://github.com/chirag127/oriz-site/blob/main/site/src/components/PrivacyControls.astro
+    title: Locally inspected purpose-specific consent and analytics startup
+  - id: platform-20261229
+    resource: Owner-approved Oriz platform work in this session on December 29 2026
+    title: Website-specific hosting, richer design, optional services and package extraction decisions
+  - id: platform-source
+    resource: Local oriz-site site/src/layouts/SiteLayout.astro, site/src/lib/optional-services.ts, site/package.json and .github/workflows/deploy.yml inspected during the December 29 platform work
+    title: Current root integration and manual deployment boundary
   - id: services-20261228
     resource: /free-only-services.md
     title: Owner-requested Recharts, provider-neutral advertising and free-only hosting policy
@@ -84,7 +102,7 @@ Sixteen old routes for dev-tools, text, documents, design and images were remove
 - Free plans only. The December 20 root decision records a conservative target below 70 Workers. PRD NFR-3 separately says the owner raised that target and records 90/100 gates. This bundle retains the requested below-70 planning guardrail; neither number is a measurement of the live account.[^legacy][^prd]
 - `oriz-books-app` is the initial Hono/D1 case at `/books/`, with a six-hour sync cron. Its current README uses Firebase ID tokens and owner allowlisting for private APIs, not the Cloudflare Access description in the older root decision.[^books]
 - Standardize interfaces and ordered provider fallback through [adapters](adapters.md), rather than calling provider SDKs throughout application code.
-- The current root Astro config enables only the cookieless Cloudflare beacon and maps `NEXT_PUBLIC_CF_BEACON_TOKEN` to `PUBLIC_CF_BEACON`; it does not enable GA4 or a consent banner.[^astro]
+- Historical December 20 configuration enabled only the cookieless Cloudflare beacon. The [December 29 privacy decision](#2026-12-29-website-hosting-privacy-design-and-package-boundaries) supersedes that root default; it is not a description of the current optional-service integration.[^astro][^platform-source]
 
 ## 2026-12-24: MIT for original code
 
@@ -93,6 +111,31 @@ Original ORIZ code uses the MIT License. Existing third-party notices, historica
 ## 2026-12-28: Recharts, automated advertising and no-charge hosting
 
 [Shared services and free-only hosting](free-only-services.md) is the current policy: migrate application charts to Recharts and prefer provider-managed automatic advertising on eligible explicitly configured sites. The owner's subsequent clarification permits networks other than AdSense; no provider approval or activation is implied. Prefer classic Firebase Hosting on Spark, and consider Cloudflare Free through an explicit decision when Firebase limits do not fit. No automatic quota failover, billable resources, upgrades or charges are authorized, even with a card on file. This supersedes conflicting older Workers-first, automatic-fallback and AdSense-only directions; existing no-ads/privacy exceptions remain. Recording this policy does not complete migration or deployment.[^services-20261228]
+
+## 2026-12-29: website-specific platform direction
+
+- Retain Cloudflare Free for this Oriz website. This is a specific hosting choice, not a global reversal of the family's Firebase-first policy. Optional Firebase accounts remain Spark-only without billing linkage; no live provider activation, deployment or spending is implied.[^platform-20261229]
+- Retain useful Astro, Next static-export and Vite implementations. Share navigation, layouts and semantic tokens without forcing every consumer onto one framework. Use warm light (`#f7f5f0`, primary `#174f78`) and enriched navy dark (`#111820`, card `#192b40`, primary `#7dd3fc`) with violet, blue, emerald, amber and rose tones. Keep browser-default root sizing, generally `1rem` prose and `.875rem` secondary UI, readable line height, zoom and 44px targets. Prefer source-attributed imagery and grouped comparisons; preserve chart meanings, print output and unknown evidence.[^platform-20261229]
+- The root explicitly disables the default beacon. Optional analytics and recording require independent purpose-specific consent and eligible public routes; account sign-in grants neither permission. Advertising stays inactive without provider eligibility, explicit configuration and affirmative revision-matching advertising consent. Sensitive, private and children's routes remain ineligible. Personal-me keeps its separate-domain and no-ads exception.[^platform-source][^platform-20261229]
+- The extracted Kit has 21 active `@chirag127/oriz-*` packages under the public packages umbrella. Local tarball proof is separate from publication, complete caller migration and repository registration. The currently serving Kit under `oriz-misc` remains in place until verified cutover; do not delete an active legacy source merely because extraction builds.[^platform-20261229]
+- Deployments, version PR writes, package publication and cross-repository notifications require separate explicit manual approvals. The root deploy workflow binds an approved successful main CI run, SHA and artifact before deployment. Local verification and visual approval do not authorize those external operations.[^platform-source]
+
+[^platform-20261229]: Owner decisions preserved in this platform session; no human verification ID was supplied.
+[^platform-source]: Local implementation sources inspected during the platform work; this note records their contract, not live cloud acceptance.
+
+## 2026-12-29: website hosting, privacy, design and package boundaries
+
+- The owner selected Cloudflare Free for this Oriz website. This is a site-specific choice, not a global reversal of Firebase-first policy. Optional Firebase accounts remain Spark/no billing; quota exhaustion never authorizes charges or automatic failover. Personal-me retains its separate domain and no-ads exception.[^owner-20261229]
+- The current root passes `analytics={false}` to its shared frame, disabling the default beacon. Optional GA4 analytics and Clarity recording are separately purpose-gated, configured explicitly, and restricted to a public-page allowlist; unknown, sensitive and children-oriented routes fail closed. Account sign-in and Drive authorization do not grant analytics or recording consent. Advertising remains inactive without provider eligibility and explicit advertising consent matching the current revision; this policy does not activate any provider.[^root-layout][^root-optional][^root-privacy][^owner-20261229]
+- Keep useful Astro, Next.js static export and Vite frameworks. Shared design uses warm light `#f7f5f0` with primary `#174f78`, enriched navy dark `#111820` with card `#192b40` and primary `#7dd3fc`, and five semantic tones. Preserve browser-default root sizing, `1rem` prose, `.875rem` secondary text and 44px targets; use purposeful source-attributed imagery and grouped comparisons, not color-only meaning.[^owner-20261229]
+- Twenty-one packages are extracted at `../packages/subs/oriz-kit/subs/oriz-*` relative to this repository. Extraction is not publication or complete caller cutover. The serving Kit under `oriz-misc` remains until verified migration; all-site/caller ownership and catalog clean-checkout Kit registration gaps remain explicit. Release workflows gate deployment and publication; their existence is never permission to execute them.[^owner-20261229]
+
+These are authorized boundaries and local source observations, not a live provider audit, deployment receipt or human verification.[^owner-20261229]
+
+[^owner-20261229]: Owner-authorized knowledge closure inputs on December 29, 2026; framework, palette, package and hosting statements are decisions, not claims of all-site implementation.
+[^root-layout]: Checked-out `site/src/layouts/SiteLayout.astro`, inspected locally; its `PageFrame` explicitly receives `analytics={false}`. The URL identifies the source path, not verification of a published revision.
+[^root-optional]: Checked-out `site/src/lib/optional-services.ts`, inspected locally; validates provider configuration and classifies only an explicit public-path allowlist as public.
+[^root-privacy]: Checked-out `site/src/components/PrivacyControls.astro`, inspected locally; starts separate consent purposes and distinguishes account/Drive authorization.
 
 [^services-20261228]: Owner request recorded in the linked umbrella policy, with primary-source billing caveats.
 

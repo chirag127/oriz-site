@@ -19,10 +19,10 @@ for (const pathname of ['/children/', '/kids/story/', '/learn/', '/play/', '/abo
 test('missing configuration offers no optional purpose', () => {
   assert.deepEqual(optionalServices({}), { ga4Id: undefined, clarityId: undefined, clarityEligible: false, enabledPurposes: [] });
 });
-for (const id of ['', ' ', 'G-', 'g-ABC', 'UA-123', 'G-ABC<script>', 'G-A B', 'https://example.invalid']) {
+for (const id of ['', ' ', 'G-', 'G-ABC', `G-${'A'.repeat(33)}`, 'g-ABC', 'UA-123', 'G-ABC<script>', 'G-A B', 'https://example.invalid']) {
   test(`invalid GA4 ID: ${JSON.stringify(id)}`, () => assert.equal(optionalServices({ PUBLIC_GA4_ID: id }).ga4Id, undefined));
 }
-for (const id of ['', ' ', 'abc-def', 'abc/def', '<script>', 'a b']) {
+for (const id of ['', ' ', 'abc', 'a'.repeat(33), 'ABCD', 'abc-def', 'abc/def', '<script>', 'a b']) {
   test(`invalid Clarity ID: ${JSON.stringify(id)}`, () => assert.equal(optionalServices({ PUBLIC_CLARITY_ID: id, PUBLIC_CLARITY_ELIGIBLE: 'true' }).clarityId, undefined));
 }
 for (const eligibility of [undefined, '', 'false', 'TRUE', '1', ' true ']) {
@@ -31,6 +31,15 @@ for (const eligibility of [undefined, '', 'false', 'TRUE', '1', ' true ']) {
     assert.equal(result.clarityEligible, false);
     assert.equal(result.clarityId, undefined);
     assert.deepEqual(result.enabledPurposes, []);
+  });
+}
+for (const length of [4, 32]) {
+  test(`provider IDs accept the ${length}-character boundary`, () => {
+    const ga4Id = `G-${'A'.repeat(length)}`;
+    const clarityId = 'a'.repeat(length);
+    assert.deepEqual(optionalServices({ PUBLIC_GA4_ID: ga4Id, PUBLIC_CLARITY_ID: clarityId, PUBLIC_CLARITY_ELIGIBLE: 'true' }), {
+      ga4Id, clarityId, clarityEligible: true, enabledPurposes: ['analytics', 'recording'],
+    });
   });
 }
 test('configured purposes remain separate and never enable advertising', () => {

@@ -35,9 +35,9 @@ export interface OptionalServiceEnvironment {
 export function optionalServices(environment: OptionalServiceEnvironment) {
   const ga4 = environment.PUBLIC_GA4_ID?.trim();
   const clarity = environment.PUBLIC_CLARITY_ID?.trim();
-  const ga4Id = ga4 && /^G-[A-Z0-9]+$/.test(ga4) ? ga4 : undefined;
+  const ga4Id = ga4 && /^G-[A-Z0-9]{4,32}$/.test(ga4) ? ga4 : undefined;
   const clarityEligible = environment.PUBLIC_CLARITY_ELIGIBLE === 'true';
-  const clarityId = clarityEligible && clarity && /^[a-z0-9]+$/i.test(clarity) ? clarity : undefined;
+  const clarityId = clarityEligible && clarity && /^[a-z0-9]{4,32}$/.test(clarity) ? clarity : undefined;
   const enabledPurposes: ConsentPurpose[] = [];
   if (ga4Id) enabledPurposes.push('analytics');
   if (clarityId) enabledPurposes.push('recording');

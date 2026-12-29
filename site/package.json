@@ -15,9 +15,9 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
-    "@chirag127/oriz-consent": "link:../../packages/subs/oriz-kit/subs/oriz-consent",
-    "@chirag127/oriz-analytics": "link:../../packages/subs/oriz-kit/subs/oriz-analytics",
-    "@chirag127/oriz-auth": "link:../../packages/subs/oriz-kit/subs/oriz-auth",
+    "@chirag127/oriz-consent": "file:./vendor/chirag127-oriz-consent-0.1.0.tgz",
+    "@chirag127/oriz-analytics": "file:./vendor/chirag127-oriz-analytics-0.1.0.tgz",
+    "@chirag127/oriz-auth": "file:./vendor/chirag127-oriz-auth-0.1.0.tgz",
     "@chirag127/oriz-design": "link:../subs/oriz-misc/subs/oriz-kit/packages/oriz-design",
     "@chirag127/oriz-shell": "link:../subs/oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@tailwindcss/vite": "^4.1.0",

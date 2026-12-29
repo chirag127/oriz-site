@@ -13,8 +13,12 @@ import { FEATURED_POSTS, HUB_STATS } from '../lib/posts';
 
 const icons = { read: BookOpen, watch: PlayCircle, play: Gamepad2, learn: GraduationCap, tools: Wrench, apps: AppWindow, find: Search, shop: ShoppingBag, social: Users, money: IndianRupee, health: HeartPulse, work: Briefcase, civic: Landmark, causes: HandHeart, travel: Plane, home: House, tech: Code, personal: UserRound } as const;
 const iconOf = (id: string) => icons[id as keyof typeof icons];
-const tones: Partial<Record<keyof typeof icons, LinkCardTone>> = {
-  read: 'violet', tools: 'blue', tech: 'blue', money: 'emerald',
+const tones: Record<keyof typeof icons, LinkCardTone> = {
+  read: 'violet', watch: 'violet', play: 'violet', learn: 'violet',
+  tools: 'blue', apps: 'blue', find: 'blue', tech: 'blue',
+  money: 'emerald', work: 'emerald', civic: 'emerald',
+  shop: 'amber', travel: 'amber', home: 'amber',
+  social: 'rose', health: 'rose', causes: 'rose', personal: 'rose',
 };
 const toneOf = (id: string) => tones[id as keyof typeof tones];
 const n = (v: number) => v.toLocaleString('en-IN');

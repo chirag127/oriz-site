@@ -99,6 +99,12 @@ export const HUBS: readonly HubEntry[] = [
     ymyl: false,
   },
   {
+    slug: 'livestock',
+    name: 'Livestock',
+    summary: 'Livestock care, disease prevention, feed, dairy business and government schemes in India.',
+    ymyl: true,
+  },
+  {
     slug: 'food',
     name: 'Food',
     summary: 'Technique, Indian regional cooking, labels and safety, kitchen gear.',

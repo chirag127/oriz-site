@@ -38,7 +38,7 @@ for (const [name, file] of Object.entries(PAGES)) {
     assert.doesNotMatch(header, /class="[^"]*\bsticky\b/, 'header is not sticky');
     const desktop = between(header, '<nav aria-label="Sections"', '</nav>');
     assert.equal((desktop.match(/data-oriz-nav-group/g) ?? []).length, 3, 'three configured disclosure groups');
-    for (const href of ['/tools/', '/blog/', '/help/']) {
+    for (const href of ['/tools/', '/blog/', '/blog/livestock/', '/help/']) {
       assert.ok(desktop.includes(`href="${href}"`), `header reaches ${href}`);
     }
     assert.doesNotMatch(header, /role="(?:menu|menubar|menuitem)"/, 'native navigation, not an application menu');

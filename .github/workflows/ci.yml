@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  # Daily rebuild: reads every child repo oriz.json from GitHub, probes oriz.in, then deploy.yml publishes it.
+  # Daily rebuild refreshes the catalog and produces an artifact; deployment requires separate manual approval.
   schedule:
     - cron: "17 2 * * *"
   # Optional: a child repo can send repository_dispatch type oriz-child-updated after a push (needs a token secret there).
@@ -49,10 +49,10 @@ jobs:
           cache-dependency-path: |
             subs/oriz-misc/subs/oriz-kit/pnpm-lock.yaml
             site/pnpm-lock.yaml
-      # Kit step: install and build @chirag127/oriz-shell (site/ links it, and it ships dist/).
-      - run: pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."
+      # Include the Kit root build tools and both canonical linked packages.
+      - run: pnpm install --frozen-lockfile --filter oriz-kit --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."
         working-directory: subs/oriz-misc/subs/oriz-kit
-      - run: pnpm --filter "@chirag127/oriz-shell" build
+      - run: pnpm --filter "@chirag127/oriz-design" --filter "@chirag127/oriz-shell" build
         working-directory: subs/oriz-misc/subs/oriz-kit
       - run: pnpm install --frozen-lockfile
         working-directory: site
@@ -62,23 +62,7 @@ jobs:
         working-directory: site
       - run: pnpm build
         working-directory: site
-        env:
-          PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.PUBLIC_GOOGLE_CLIENT_ID }}
-          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
-          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
-          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
-          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET }}
-          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
-          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
-          NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID }}
-          NEXT_PUBLIC_CLARITY_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_ID }}
-          # Analytics (FR-85): only the cookieless Cloudflare beacon. astro.config.mjs maps it to PUBLIC_CF_BEACON.
-          NEXT_PUBLIC_CF_BEACON_TOKEN: ${{ secrets.NEXT_PUBLIC_CF_BEACON_TOKEN }}
-          NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
-          NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
-          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
-          NEXT_PUBLIC_SENTRY_RELEASE: oriz-in@${{ github.sha }}
-          NEXT_PUBLIC_FCM_VAPID_KEY: ${{ secrets.NEXT_PUBLIC_FCM_VAPID_KEY }}
+      # Optional services remain unconfigured; sign-in never grants tracking consent.
       - uses: actions/upload-artifact@v5
         if: github.event_name != 'pull_request'
         with:
