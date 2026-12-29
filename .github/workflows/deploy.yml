@@ -72,9 +72,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      # Materialize linked package manifests from the approved commit before installation.
-      - name: Check out the pinned Kit dependencies
-        run: git submodule update --init --depth 1 subs/oriz-misc && git -C subs/oriz-misc submodule update --init --depth 1 subs/oriz-kit
+      # Verified package archives are vendored in the approved site commit.
       - run: pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile
         working-directory: site
       - uses: actions/download-artifact@v5
