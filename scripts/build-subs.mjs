@@ -4,10 +4,21 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SITES } from './sites.mjs';
-import { selectSites } from './stage-sites.mjs';
+import { selectSites, siteSources } from './stage-sites.mjs';
 
 export function selectBuildSites(sites, names = []) {
-  return selectSites(sites, names).filter((site) => !site.noBuild && !site.redirectOnly && site.dir !== 'site');
+  const packages = new Map();
+  for (const site of selectSites(sites, names)) {
+    if (site.noBuild || site.redirectOnly) continue;
+    for (const source of siteSources(site)) {
+      if (source.noBuild || source.redirectOnly || source.dir === 'site') continue;
+      const dir = path.normalize(source.dir);
+      const previous = packages.get(dir);
+      if (previous && ((previous.prefix || '') !== (source.prefix || '') || previous.baseArg !== source.baseArg)) throw new Error(`Conflicting build options for ${dir}`);
+      if (!previous) packages.set(dir, site.sources ? { ...source, name: site.name } : source);
+    }
+  }
+  return [...packages.values()];
 }
 
 export function buildCommand(site, manifest) {

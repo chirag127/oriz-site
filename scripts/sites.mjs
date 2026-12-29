@@ -1,4 +1,4 @@
-// Deploy table: one static-assets Worker per site. Folder = repo name under subs/.
+// Deploy table: static-assets Workers plus explicit legacy-host redirects. Folder = repo name under subs/.
 const cat = (repo, prefix, extra = {}) => ({ name: `oriz-site-${prefix}`, dir: `subs/${repo}/site`, prefix, ...extra });
 const tool = (x, extra = {}) => ({ name: `oriz-site-tools-${x}`, dir: `subs/oriz-tools/subs/oriz-tools-${x}/site`, prefix: `tools/${x}`, ...extra });
 export const SITES = [
@@ -28,6 +28,37 @@ export const SITES = [
   { name: 'oriz-site-guides', dir: 'subs/oriz-read/subs/oriz-read-guides/site', prefix: '', asIs: true, patterns: ['blog', 'guides', 'notes', 'cards', 'dev-tools/cron', 'dev-tools/subnet', 'dev-tools/jwt', 'images/exif', 'images/qr', 'design/contrast', 'design/gradient'] },
   ...['ai', 'audio', 'calc', 'convert', 'design', 'dev', 'files', 'images', 'security', 'text', 'video', 'web'].map((x) => tool(x)),
   { name: 'oriz-site-tools-files-pdf', dir: 'subs/oriz-tools/subs/oriz-tools-files-pdf/site', prefix: 'tools/files/pdf' },
+  // Independent implementations share one Worker, with only their dedicated app routes.
+  { name: 'oriz-independent-apps', sources: [
+    ['subs/oriz-tools/subs/oriz-tools-converters-convert', 'convert'],
+    ['subs/oriz-tools/subs/oriz-tools-design-color', 'color'],
+    ['subs/oriz-tools/subs/oriz-tools-design-diagram', 'diagram'],
+    ['subs/oriz-tools/subs/oriz-tools-generators-qr', 'qr'],
+    ['subs/oriz-tools/subs/oriz-tools-media-img', 'images'],
+    ['subs/oriz-tools/subs/oriz-tools-productivity-invoice', 'invoice'],
+    ['subs/oriz-tools/subs/oriz-tools-productivity-resume', 'resume'],
+    ['subs/oriz-tools/subs/oriz-tools-security-hash', 'hash'],
+    ['subs/oriz-tools/subs/oriz-tools-text-md', 'markdown'],
+    ['subs/oriz-tools/subs/oriz-tools-web-dev-dev', 'dev'],
+    ['subs/oriz-tools/subs/oriz-tools-web-dev-json', 'json'],
+    ['subs/oriz-play/subs/oriz-play-games', 'games'],
+    ['subs/oriz-learn/subs/oriz-learn-study-aids-flashcards', 'flashcards'],
+  ].map(([repo, slug]) => ({ dir: `${repo}/site`, prefix: `apps/${slug}` })) },
+  { name: 'oriz-legacy-app-hosts', noBuild: true, worker: 'scripts/legacy-app-hosts.mjs', hostRedirects: {
+    'convert.oriz.in': 'apps/convert',
+    'color.oriz.in': 'apps/color',
+    'diagram.oriz.in': 'apps/diagram',
+    'qr.oriz.in': 'apps/qr',
+    'img.oriz.in': 'apps/images',
+    'invoice.oriz.in': 'apps/invoice',
+    'resume.oriz.in': 'apps/resume',
+    'hash.oriz.in': 'apps/hash',
+    'md.oriz.in': 'apps/markdown',
+    'dev.oriz.in': 'apps/dev',
+    'json.oriz.in': 'apps/json',
+    'play.oriz.in': 'apps/games',
+    'quiz.oriz.in': 'apps/flashcards',
+  } },
   // FR-113: screen watch moved to /apps/screen-watch/ (oriz-site-apps). This Worker only sends 301s, path kept.
   { name: 'oriz-site-screen-watch', dir: 'subs/oriz-screen-watch/site', prefix: '', host: 'screen-watch.oriz.in', redirectOnly: ['/ https://oriz.in/apps/screen-watch/ 301', '/* https://oriz.in/apps/screen-watch/:splat 301'] },
 ];
@@ -47,6 +78,12 @@ SITES.push(
   { name: 'oriz-site-apps-chat', dir: 'subs/oriz-apps/subs/oriz-apps-chat/site', prefix: 'apps/chat', noBuild: true },
 );
 const byName = Object.fromEntries(SITES.map((s) => [s.name, s]));
+byName['oriz-independent-apps'].sources.find((source) => source.prefix === 'apps/images').extraRedirects = () => [
+  ['qr', '/tools/images/qr/'],
+  ['alt-text', '/tools/ai/alt-text/'],
+  ['ai-generate', '/tools/ai/image-generate/'],
+  ['compress', '/tools/images/compress/'],
+].flatMap(([slug, destination]) => [`/apps/images/${slug} ${destination} 301`, `/apps/images/${slug}/ ${destination} 301`]);
 byName['oriz-site-guides'].extraRedirects = () => {
   const base = j(R, 'subs/oriz-read/subs/oriz-read-guides/site/out/blog/study');
   const seen = new Set(); const out = [];

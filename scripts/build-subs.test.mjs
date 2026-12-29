@@ -19,6 +19,52 @@ test('build selection excludes root, manually built, and redirect-only Workers',
   assert.throws(() => selectBuildSites(sites, ['typo']), /Unknown sites: typo/);
 });
 
+test('composite build selection includes owning packages once and retains source build options', () => {
+  const first = { dir: 'first', prefix: 'apps/first', baseArg: '/apps/first' };
+  const second = { dir: 'second', prefix: 'apps/second' };
+  const composite = { name: 'apps', sources: [
+    first, second,
+    { dir: 'site', prefix: 'apps/root' },
+    { dir: 'manual', prefix: 'apps/manual', noBuild: true },
+  ] };
+  const expected = [{ ...first, name: 'apps' }, { ...second, name: 'apps' }];
+  assert.deepEqual(selectBuildSites([...sites, composite], ['apps']), expected);
+  assert.deepEqual(selectBuildSites([composite, { name: 'first-again', ...first, dir: 'first/.' }]), expected);
+  assert.deepEqual(selectBuildSites([{ ...composite, noBuild: true }]), []);
+  assert.deepEqual(selectBuildSites([{ ...composite, redirectOnly: ['/ /elsewhere/ 301'] }]), []);
+  assert.throws(() => selectBuildSites([composite], ['first']), /Unknown sites: first/);
+});
+
+test('shared packages with incompatible mount or base options cannot build twice or silently reuse output', () => {
+  const first = { dir: 'consumer', prefix: 'apps/first', baseArg: '/apps/first' };
+  for (const change of [{ prefix: 'apps/second' }, { baseArg: '/apps/other' }]) {
+    assert.throws(() => selectBuildSites([{ name: 'apps', sources: [first] }, { name: 'other-apps', sources: [{ ...first, ...change }] }]), /Conflicting build options/);
+  }
+});
+
+test('malformed composite sources cannot silently select an empty build', () => {
+  for (const sources of [[], null]) {
+    assert.throws(() => selectBuildSites([{ name: 'apps', sources }]), /Composite Worker requires sources/);
+  }
+  assert.throws(() => selectBuildSites([{ name: 'apps', sources: [
+    { dir: 'first', prefix: 'apps/shared' },
+    { dir: 'second', prefix: 'apps/shared' },
+  ] }]), /Duplicate source prefix/);
+});
+
+test('a missing secondary composite manifest fails before any preparation or build', async (t) => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'oriz-build-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(path.join(root, 'first'));
+  writeFileSync(path.join(root, 'first/package.json'), JSON.stringify({ scripts: { build: 'node build.mjs' } }));
+  const composite = { name: 'apps', sources: [
+    { dir: 'first', prefix: 'apps/first' },
+    { dir: 'missing', prefix: 'apps/second' },
+  ] };
+  await assert.rejects(buildMain(['apps'], { root, sites: [composite] }), /ENOENT.*missing/);
+  assert.equal(await buildMain(['apps'], { root, sites: [{ ...composite, noBuild: true }] }), 0);
+});
+
 test('base forwarding uses the package script and enables its lifecycle prerequisites', (t) => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'oriz-build-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));

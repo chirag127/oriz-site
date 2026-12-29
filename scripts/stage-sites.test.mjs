@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, symlinkSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { stageSite, selectSites, scopeRules } from './stage-sites.mjs';
 import { deployMain } from './deploy.mjs';
+import { SITES } from './sites.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(path.join(os.tmpdir(), 'oriz-stage-'));
@@ -13,6 +15,266 @@ function fixture(t) {
   return { root, put };
 }
 const site = { name: 'fixture', dir: 'consumer', prefix: 'tools/text' };
+
+const composite = { name: 'fixture', sources: [
+  { dir: 'first', prefix: 'apps/first' },
+  { dir: 'second', prefix: 'apps/second' },
+] };
+
+test('one Worker stages all independent applications and only their exact dedicated routes', (t) => {
+  const { root, put } = fixture(t);
+  const slugs = ['convert', 'color', 'diagram', 'qr', 'images', 'invoice', 'resume', 'hash', 'markdown', 'dev', 'json', 'games', 'flashcards'];
+  const apps = SITES.find((entry) => entry.name === 'oriz-independent-apps');
+  assert.ok(apps);
+  assert.deepEqual(apps.sources.map((source) => source.prefix), slugs.map((slug) => `apps/${slug}`));
+  assert.ok(SITES.length < 70);
+  assert.equal(SITES.some((entry) => entry.name.startsWith('oriz-app-')), false);
+  for (const source of apps.sources) {
+    put(`${source.dir}/dist/index.html`, `<main>${source.prefix}</main>`);
+    put(`${source.dir}/dist/${source.prefix}/about/index.html`, `${source.prefix} page`);
+    put(`${source.dir}/dist/_astro/app.js`, `export const app = '${source.prefix}';`);
+    put(`${source.dir}/dist/404.html`, `${source.prefix} missing`);
+    if (source.prefix === 'apps/images') put(`${source.dir}/dist/qr/icon.svg`, '<svg/>');
+  }
+  const staged = stageSite(apps, { root });
+  const assets = path.join(staged, 'assets');
+  for (const { prefix } of apps.sources) {
+    assert.equal(readFileSync(path.join(assets, prefix, 'index.html'), 'utf8'), `<main>${prefix}</main>`);
+    assert.equal(readFileSync(path.join(assets, prefix, 'about/index.html'), 'utf8'), `${prefix} page`);
+    assert.equal(readFileSync(path.join(assets, prefix, '_astro/app.js'), 'utf8'), `export const app = '${prefix}';`);
+    assert.equal(readFileSync(path.join(assets, prefix, '404.html'), 'utf8'), `${prefix} missing`);
+  }
+  assert.match(readFileSync(path.join(assets, '404.html'), 'utf8'), /Page not found/);
+  assert.equal(readFileSync(path.join(assets, 'apps/images/qr/icon.svg'), 'utf8'), '<svg/>');
+  assert.deepEqual(JSON.parse(readFileSync(path.join(staged, 'wrangler.jsonc'), 'utf8')).routes, slugs.flatMap((slug) => [
+    { pattern: `oriz.in/apps/${slug}`, zone_name: 'oriz.in' },
+    { pattern: `oriz.in/apps/${slug}/*`, zone_name: 'oriz.in' },
+  ]));
+  assert.equal(existsSync(path.join(assets, 'tools')), false);
+  assert.equal(readFileSync(path.join(assets, '_redirects'), 'utf8'), [
+    '/apps/images/qr /tools/images/qr/ 301',
+    '/apps/images/qr/ /tools/images/qr/ 301',
+    '/apps/images/alt-text /tools/ai/alt-text/ 301',
+    '/apps/images/alt-text/ /tools/ai/alt-text/ 301',
+    '/apps/images/ai-generate /tools/ai/image-generate/ 301',
+    '/apps/images/ai-generate/ /tools/ai/image-generate/ 301',
+    '/apps/images/compress /tools/images/compress/ 301',
+    '/apps/images/compress/ /tools/images/compress/ 301',
+    '',
+  ].join('\n'));
+});
+
+const legacyHostSite = SITES.find((entry) => entry.name === 'oriz-legacy-app-hosts');
+const legacyHostModule = readFileSync(new URL('./legacy-app-hosts.mjs', import.meta.url), 'utf8');
+
+test('one staged legacy-host Worker copies its handler and serves exactly the approved custom domains', async (t) => {
+  const { root, put } = fixture(t);
+  put(legacyHostSite.worker, legacyHostModule);
+  put(`.stage/w/${legacyHostSite.name}/assets/obsolete.html`, 'old');
+  put('.stage/w/unrelated/assets/index.html', 'unrelated');
+  const sd = stageSite(legacyHostSite, { root });
+  const config = JSON.parse(readFileSync(path.join(sd, 'wrangler.jsonc'), 'utf8'));
+  assert.equal(config.main, './worker.mjs');
+  assert.equal(config.assets, undefined);
+  assert.deepEqual(config.routes, [
+    'convert', 'color', 'diagram', 'qr', 'img', 'invoice', 'resume', 'hash', 'md', 'dev', 'json', 'play', 'quiz',
+  ].map((host) => ({ pattern: `${host}.oriz.in`, custom_domain: true })));
+  assert.equal(readFileSync(path.join(sd, 'legacy-app-hosts.mjs'), 'utf8'), legacyHostModule);
+  const { default: worker } = await import(pathToFileURL(path.join(sd, config.main)).href);
+  assert.equal(worker.fetch(new Request('https://img.oriz.in/?x=1')).headers.get('location'), 'https://oriz.in/apps/images/?x=1');
+  assert.equal(worker.fetch(new Request('https://unknown.oriz.in/')).status, 404);
+  assert.equal(existsSync(path.join(sd, 'assets')), false);
+  assert.equal(readFileSync(path.join(root, '.stage/w/unrelated/assets/index.html'), 'utf8'), 'unrelated');
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w')).sort(), [legacyHostSite.name, 'unrelated'].sort());
+});
+
+test('legacy-host staging rejects wildcard hosts, unsafe destinations and mixed static configuration', (t) => {
+  const { root, put } = fixture(t);
+  put(legacyHostSite.worker, legacyHostModule);
+  put(`.stage/w/${legacyHostSite.name}/previous.txt`, 'keep');
+  for (const hostRedirects of [{}, [], { '*.oriz.in': 'apps/convert' }, { 'convert.oriz.in': 'https://evil.invalid' }, { 'convert.oriz.in': 'apps/../escape' }]) {
+    assert.throws(() => stageSite({ ...legacyHostSite, hostRedirects }, { root }), /exact host map|Invalid legacy host or app prefix/);
+  }
+  for (const change of [{ noBuild: false }, { sources: composite.sources }, { dir: 'consumer' }, { host: 'other.oriz.in' }]) {
+    assert.throws(() => stageSite({ ...legacyHostSite, ...change }, { root }), /standalone noBuild entry/);
+  }
+  assert.equal(readFileSync(path.join(root, `.stage/w/${legacyHostSite.name}/previous.txt`), 'utf8'), 'keep');
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w')), [legacyHostSite.name]);
+});
+
+test('missing or escaped legacy-host modules preserve the previous stage', (t) => {
+  const { root, put } = fixture(t);
+  const { root: outside, put: putOutside } = fixture(t);
+  put(`.stage/w/${legacyHostSite.name}/previous.txt`, 'keep');
+  putOutside('worker.mjs', legacyHostModule);
+  assert.throws(() => stageSite(legacyHostSite, { root }), /ENOENT/);
+  assert.throws(() => stageSite({ ...legacyHostSite, worker: path.relative(root, path.join(outside, 'worker.mjs')) }, { root }), /escapes owned root/);
+  assert.equal(readFileSync(path.join(outside, 'worker.mjs'), 'utf8'), legacyHostModule);
+  assert.equal(readFileSync(path.join(root, `.stage/w/${legacyHostSite.name}/previous.txt`), 'utf8'), 'keep');
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w')), [legacyHostSite.name]);
+});
+
+for (const linked of ['parent', 'entry']) {
+  test(`legacy-host staging rejects a linked ${linked} before touching its previous stage`, (t) => {
+    const { root, put } = fixture(t);
+    const { root: outside, put: putOutside } = fixture(t);
+    putOutside('legacy-app-hosts.mjs', legacyHostModule);
+    put(`.stage/w/${legacyHostSite.name}/previous.txt`, 'keep');
+    if (linked === 'entry') mkdirSync(path.join(root, 'scripts'));
+    symlinkSync(outside, path.join(root, linked === 'parent' ? 'scripts' : legacyHostSite.worker), directoryLinkType);
+    assert.throws(() => stageSite(legacyHostSite, { root }), /Symlink/);
+    assert.equal(readFileSync(path.join(outside, 'legacy-app-hosts.mjs'), 'utf8'), legacyHostModule);
+    assert.equal(readFileSync(path.join(root, `.stage/w/${legacyHostSite.name}/previous.txt`), 'utf8'), 'keep');
+    assert.deepEqual(readdirSync(path.join(root, '.stage/w')), [legacyHostSite.name]);
+  });
+}
+
+test('legacy-host staging cannot replace a maintained Worker source subdirectory', (t) => {
+  const { root, put } = fixture(t);
+  put(legacyHostSite.worker, legacyHostModule);
+  put('scripts/maintained/source.mjs', 'keep');
+  assert.throws(() => stageSite({ ...legacyHostSite, name: 'maintained' }, { root, stageRoot: path.join(root, 'scripts') }), /overlaps source directory/);
+  assert.equal(readFileSync(path.join(root, 'scripts/maintained/source.mjs'), 'utf8'), 'keep');
+  assert.equal(readFileSync(path.join(root, legacyHostSite.worker), 'utf8'), legacyHostModule);
+  assert.deepEqual(readdirSync(path.join(root, 'scripts')).sort(), ['legacy-app-hosts.mjs', 'maintained']);
+});
+
+test('composite rules and HTML rewrites remain source-scoped', (t) => {
+  const { root, put } = fixture(t);
+  for (const [index, { dir, prefix }] of composite.sources.entries()) {
+    const other = composite.sources[1 - index].prefix;
+    put(`${dir}/dist/index.html`, dir);
+    put(`${dir}/dist/_headers`, `/*\n  X-App: ${dir}\n/${other}/*\n  X-Leak: no\n/${prefix}-other/*\n  X-Leak: no\n`);
+    put(`${dir}/dist/_redirects`, `/${prefix}/old /${prefix}/new 301\n/${other}/old /wrong 302\n/* /index.html 200\n`);
+  }
+  const selected = { ...composite, sources: composite.sources.map((source) => ({
+    ...source,
+    rewrite: (html, out) => `${html}:${path.basename(path.dirname(out))}`,
+    extraRedirects: () => [`/${source.prefix}/extra /${source.prefix}/new 301`, '/elsewhere /wrong 301'],
+  })) };
+  const sd = stageSite(selected, { root });
+  const read = (file) => readFileSync(path.join(sd, 'assets', file), 'utf8');
+  assert.equal(read('apps/first/index.html'), 'first:first');
+  assert.equal(read('apps/second/index.html'), 'second:second');
+  assert.equal(read('_headers'), '/apps/first/*\n  X-App: first\n/apps/second/*\n  X-App: second\n');
+  assert.equal(read('_redirects'), '/apps/first/old /apps/first/new 301\n/apps/first/extra /apps/first/new 301\n/apps/second/old /apps/second/new 301\n/apps/second/extra /apps/second/new 301\n');
+});
+
+for (const collision of ['mapped file', 'file-directory', 'generated rules']) {
+  test(`composite ${collision} collisions preserve the previous stage`, (t) => {
+    const { root, put } = fixture(t);
+    const selected = { ...composite, sources: [
+      { dir: 'first', prefix: collision === 'generated rules' ? '_headers' : 'apps/first' },
+      { dir: 'second', prefix: 'apps/first/nested' },
+    ] };
+    put('first/dist/index.html', 'first');
+    put('second/dist/index.html', 'second');
+    if (collision === 'mapped file') put('first/dist/nested/index.html', 'collision');
+    if (collision === 'file-directory') put('first/dist/nested', 'collision');
+    if (collision === 'generated rules') put('second/dist/_headers', '/*\n  X-Test: yes\n');
+    put('.stage/w/fixture/assets/previous.html', 'keep');
+    put('.stage/w/fixture/wrangler.jsonc', 'previous config');
+    assert.throws(() => stageSite(selected, { root }), /Asset collision/);
+    assert.deepEqual(readdirSync(path.join(root, '.stage/w/fixture/assets')), ['previous.html']);
+    assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+    assert.equal(readFileSync(path.join(root, '.stage/w/fixture/wrangler.jsonc'), 'utf8'), 'previous config');
+  });
+}
+
+test('a missing composite output cannot omit an application or replace the prior stage', (t) => {
+  const { root, put } = fixture(t);
+  put('first/dist/index.html', 'first');
+  put('.stage/w/fixture/assets/previous.html', 'keep');
+  assert.throws(() => stageSite(composite, { root }), /No build output.*second/);
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w/fixture/assets')), ['previous.html']);
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+});
+
+for (const rulesOnly of [false, true]) {
+  test(`an empty composite source cannot disappear from the Worker, rulesOnly=${rulesOnly}`, (t) => {
+    const { root, put } = fixture(t);
+    put('first/dist/index.html', 'first');
+    mkdirSync(path.join(root, 'second/dist'), { recursive: true });
+    if (rulesOnly) put('second/dist/_headers', '/*\n  X-Test: yes\n');
+    put('.stage/w/fixture/assets/previous.html', 'keep');
+    assert.throws(() => stageSite(composite, { root }), /No build assets.*second/);
+    assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+    assert.deepEqual(readdirSync(path.join(root, '.stage/w')), ['fixture']);
+  });
+}
+
+test('composite sources select their own output format and prefer dist-worker', (t) => {
+  const { root, put } = fixture(t);
+  put('first/dist-worker/index.html', 'worker build');
+  put('first/dist/index.html', 'ordinary build');
+  put('second/out/index.html', 'export build');
+  const sd = stageSite(composite, { root });
+  assert.equal(readFileSync(path.join(sd, 'assets/apps/first/index.html'), 'utf8'), 'worker build');
+  assert.equal(readFileSync(path.join(sd, 'assets/apps/second/index.html'), 'utf8'), 'export build');
+});
+
+test('a composite transformation failure preserves the prior stage', (t) => {
+  const { root, put } = fixture(t);
+  put('first/dist/index.html', 'first');
+  put('second/dist/index.html', 'second');
+  put('.stage/w/fixture/assets/previous.html', 'keep');
+  const selected = { ...composite, sources: [composite.sources[0], { ...composite.sources[1], rewrite: () => { throw new Error('rewrite failed'); } }] };
+  assert.throws(() => stageSite(selected, { root }), /rewrite failed/);
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w/fixture/assets')), ['previous.html']);
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+});
+
+test('composite copies failing after planning keep the previous assets and config', (t) => {
+  const { root, put } = fixture(t);
+  put('first/dist/index.html', 'first');
+  put('second/dist/index.html', 'second');
+  put('.stage/w/fixture/assets/previous.html', 'keep');
+  put('.stage/w/fixture/wrangler.jsonc', 'previous config');
+  const selected = { ...composite, sources: [composite.sources[0], {
+    ...composite.sources[1],
+    rewrite: (html) => { rmSync(path.join(root, 'first/dist/index.html')); return html; },
+  }] };
+  assert.throws(() => stageSite(selected, { root }), /ENOENT/);
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/wrangler.jsonc'), 'utf8'), 'previous config');
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w')), ['fixture']);
+});
+
+test('a complete composite replaces only its previous Worker stage', (t) => {
+  const { root, put } = fixture(t);
+  put('first/dist/index.html', 'first');
+  put('second/dist/index.html', 'second');
+  put('.stage/w/fixture/assets/obsolete.html', 'old');
+  put('.stage/w/unrelated/assets/index.html', 'unrelated');
+  const sd = stageSite(composite, { root });
+  assert.equal(existsSync(path.join(sd, 'assets/obsolete.html')), false);
+  assert.equal(readFileSync(path.join(sd, 'assets/apps/first/index.html'), 'utf8'), 'first');
+  assert.equal(readFileSync(path.join(sd, 'assets/apps/second/index.html'), 'utf8'), 'second');
+  assert.equal(readFileSync(path.join(root, '.stage/w/unrelated/assets/index.html'), 'utf8'), 'unrelated');
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w')).sort(), ['fixture', 'unrelated']);
+});
+
+test('duplicate composite mount routes reject before replacing the old stage', (t) => {
+  const { root, put } = fixture(t);
+  put('first/dist/index.html', 'first');
+  put('second/dist/other.html', 'second');
+  put('.stage/w/fixture/assets/previous.html', 'keep');
+  const selected = { ...composite, sources: [composite.sources[0], { ...composite.sources[1], prefix: 'apps/first' }] };
+  assert.throws(() => stageSite(selected, { root }), /Duplicate source prefix/);
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+});
+
+test('composite routes cannot override or omit their source mounts', (t) => {
+  const { root, put } = fixture(t);
+  put('.stage/w/fixture/assets/previous.html', 'keep');
+  for (const change of [{ patterns: ['apps'] }, { prefix: 'apps' }, { host: 'apps.example.invalid' }, { noRoutes: true }]) {
+    assert.throws(() => stageSite({ ...composite, ...change }, { root }), /Composite Worker routes/);
+  }
+  for (const sources of [[], null]) {
+    assert.throws(() => stageSite({ ...composite, sources }, { root }), /Composite Worker requires sources/);
+  }
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+});
 
 test('mounts root and already-prefixed assets without dropping sibling directories', (t) => {
   const { root, put } = fixture(t);
@@ -102,6 +364,189 @@ test('missing output and unknown selected names fail instead of silently succeed
   await assert.rejects(deployMain(['--dry', 'typo'], { root, sites: [site] }), /Unknown sites/);
   assert.equal(await deployMain(['--dry', site.name], { root, sites: [site] }), 1);
 });
+
+const directoryLinkType = process.platform === 'win32' ? 'junction' : 'dir';
+
+for (const linked of ['second', 'parent', 'dist-worker', 'dist', 'out', 'nested']) {
+  test(`a composite rejects linked secondary source ${linked} before changing any stage`, (t) => {
+    const { root, put } = fixture(t);
+    const { root: outside, put: putOutside } = fixture(t);
+    put('first/dist/index.html', 'first');
+    putOutside('dist/index.html', 'outside-only');
+    putOutside('index.html', 'outside-only');
+    putOutside('second/dist/index.html', 'outside-only');
+    put('.stage/w/fixture/assets/previous.html', 'keep');
+    const source = { ...composite.sources[1], dir: linked === 'parent' ? 'parent/second' : 'second' };
+    const link = linked === 'second' || linked === 'parent' ? linked : linked === 'nested' ? 'second/dist/nested' : `second/${linked}`;
+    mkdirSync(path.dirname(path.join(root, link)), { recursive: true });
+    symlinkSync(outside, path.join(root, link), directoryLinkType);
+    assert.throws(() => stageSite({ ...composite, sources: [composite.sources[0], source] }, { root }), /Symlink/);
+    assert.equal(readFileSync(path.join(outside, 'index.html'), 'utf8'), 'outside-only');
+    assert.deepEqual(readdirSync(path.join(root, '.stage/w/fixture/assets')), ['previous.html']);
+    assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+  });
+}
+
+test('a composite rejects an escaped secondary source without changing the prior stage', (t) => {
+  const { root, put } = fixture(t);
+  const { root: outside, put: putOutside } = fixture(t);
+  put('first/dist/index.html', 'first');
+  putOutside('dist/index.html', 'outside-only');
+  put('.stage/w/fixture/assets/previous.html', 'keep');
+  const selected = { ...composite, sources: [composite.sources[0], { ...composite.sources[1], dir: path.relative(root, outside) }] };
+  assert.throws(() => stageSite(selected, { root }), /escapes owned root/);
+  assert.equal(readFileSync(path.join(outside, 'dist/index.html'), 'utf8'), 'outside-only');
+  assert.deepEqual(readdirSync(path.join(root, '.stage/w/fixture/assets')), ['previous.html']);
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+});
+
+for (const [dir, stage, name] of [
+  ['second', '.', 'second'],
+  ['second/nested', '.', 'second'],
+  ['second', 'second', 'dist'],
+  ['second', 'second/dist/staged', 'fixture'],
+]) {
+  test(`composite rejects secondary source overlap ${dir} -> ${stage}/${name}`, (t) => {
+    const { root, put } = fixture(t);
+    put('first/dist/index.html', 'first');
+    put(`${dir}/dist/index.html`, 'second');
+    put(`${stage}/${name}/previous.txt`, 'keep');
+    const selected = { ...composite, name, sources: [composite.sources[0], { ...composite.sources[1], dir }] };
+    assert.throws(() => stageSite(selected, { root, stageRoot: path.join(root, stage) }), /overlaps (source directory|build output)/);
+    assert.equal(readFileSync(path.join(root, stage, name, 'previous.txt'), 'utf8'), 'keep');
+    assert.equal(readFileSync(path.join(root, dir, 'dist/index.html'), 'utf8'), 'second');
+    assert.equal(existsSync(path.join(root, stage, name, 'assets')), false);
+  });
+}
+
+for (const mode of ['single', 'redirect-only', 'composite']) {
+  for (const [name, file] of [['src', 'module.mjs'], ['dist', 'index.html']]) {
+    test(`preserves source descendants when staging into ${name}, ${mode}`, (t) => {
+      const { root, put } = fixture(t);
+      const dir = mode === 'composite' ? 'second' : 'consumer';
+      put(`${dir}/dist-worker/index.html`, 'preferred build');
+      put(`${dir}/${name}/${file}`, 'maintained content');
+      put(`${dir}/source.txt`, 'source root');
+      if (mode === 'composite') put('first/dist/index.html', 'first');
+      const selected = mode === 'composite'
+        ? { ...composite, name }
+        : { ...site, name, ...(mode === 'redirect-only' ? { redirectOnly: ['/ https://example.invalid/ 301'] } : {}) };
+      const stageRoot = path.join(root, dir);
+      const before = readdirSync(stageRoot);
+      assert.throws(() => stageSite(selected, { root, stageRoot }), /overlaps source directory/);
+      assert.equal(readFileSync(path.join(stageRoot, name, file), 'utf8'), 'maintained content');
+      assert.equal(readFileSync(path.join(stageRoot, 'dist-worker/index.html'), 'utf8'), 'preferred build');
+      assert.equal(readFileSync(path.join(stageRoot, 'source.txt'), 'utf8'), 'source root');
+      assert.deepEqual(readdirSync(stageRoot), before);
+      assert.deepEqual(readdirSync(path.join(stageRoot, name)), [file]);
+      assert.equal(existsSync(path.join(stageRoot, name, 'assets')), false);
+      assert.equal(existsSync(path.join(stageRoot, name, 'wrangler.jsonc')), false);
+    });
+  }
+}
+
+for (const output of ['dist-worker', 'dist', 'out']) {
+  test(`rejects linked ${output} source roots without copying outside assets`, (t) => {
+    const { root, put } = fixture(t);
+    const { root: outside, put: putOutside } = fixture(t);
+    putOutside('secret.html', 'outside-only');
+    put('.stage/w/fixture/assets/previous.html', 'keep');
+    mkdirSync(path.join(root, 'consumer'));
+    symlinkSync(outside, path.join(root, 'consumer', output), directoryLinkType);
+    assert.throws(() => stageSite(site, { root }), /Symlink/);
+    assert.equal(readFileSync(path.join(outside, 'secret.html'), 'utf8'), 'outside-only');
+    assert.deepEqual(readdirSync(path.join(root, '.stage/w/fixture/assets')), ['previous.html']);
+  });
+}
+
+for (const linked of ['consumer', 'parent']) {
+  test(`rejects linked site directory component ${linked}`, (t) => {
+    const { root, put } = fixture(t);
+    const { root: outside, put: putOutside } = fixture(t);
+    const dir = linked === 'consumer' ? 'consumer' : 'parent/consumer';
+    putOutside(linked === 'consumer' ? 'dist/index.html' : 'consumer/dist/index.html', 'outside-only');
+    put('.stage/w/fixture/assets/previous.html', 'keep');
+    symlinkSync(outside, path.join(root, linked), directoryLinkType);
+    assert.throws(() => stageSite({ ...site, dir }, { root }), /Symlink/);
+    assert.equal(readFileSync(path.join(outside, linked === 'consumer' ? 'dist/index.html' : 'consumer/dist/index.html'), 'utf8'), 'outside-only');
+    assert.deepEqual(readdirSync(path.join(root, '.stage/w/fixture/assets')), ['previous.html']);
+  });
+}
+
+for (const linked of ['.stage', '.stage/w', '.stage/w/fixture', '.stage/w/fixture/assets']) {
+  for (const redirect of [false, true]) {
+    test(`rejects linked staging component ${linked}, redirect-only=${redirect}`, (t) => {
+      const { root, put } = fixture(t);
+      const { root: outside, put: putOutside } = fixture(t);
+      put('consumer/dist/index.html', 'inside');
+      putOutside('sentinel.txt', 'keep');
+      mkdirSync(path.dirname(path.join(root, linked)), { recursive: true });
+      symlinkSync(outside, path.join(root, linked), directoryLinkType);
+      const selected = redirect ? { name: site.name, redirectOnly: ['/ https://example.invalid/ 301'] } : site;
+      assert.throws(() => stageSite(selected, { root }), /Symlink/);
+      assert.equal(readFileSync(path.join(outside, 'sentinel.txt'), 'utf8'), 'keep');
+      assert.deepEqual(readdirSync(outside), ['sentinel.txt']);
+    });
+  }
+}
+
+test('rejects escaped source and staging roots without modifying outside files', (t) => {
+  const { root, put } = fixture(t);
+  const { root: outside, put: putOutside } = fixture(t);
+  put('consumer/dist/index.html', 'inside');
+  putOutside('dist/index.html', 'outside-only');
+  putOutside('fixture/assets/sentinel.txt', 'keep');
+  assert.throws(() => stageSite({ ...site, dir: path.relative(root, outside) }, { root }), /escapes owned root/);
+  for (const selected of [site, { name: site.name, redirectOnly: ['/ https://example.invalid/ 301'] }]) {
+    assert.throws(() => stageSite(selected, { root, stageRoot: outside }), /escapes owned root/);
+  }
+  assert.equal(readFileSync(path.join(outside, 'fixture/assets/sentinel.txt'), 'utf8'), 'keep');
+  assert.deepEqual(readdirSync(path.join(outside, 'fixture/assets')), ['sentinel.txt']);
+  assert.equal(existsSync(path.join(root, '.stage')), false);
+});
+
+for (const redirect of [false, true]) {
+  test(`rejects staging through the owned root's parent, redirect-only=${redirect}`, (t) => {
+    const { root: sandbox, put } = fixture(t);
+    const root = path.join(sandbox, 'owned');
+    put('owned/sentinel.txt', 'root');
+    put('owned/consumer/dist/index.html', 'source');
+    put('outside.txt', 'outside');
+    const selected = { ...site, name: 'owned', ...(redirect ? { redirectOnly: ['/ https://example.invalid/ 301'] } : {}) };
+    assert.throws(() => stageSite(selected, { root, stageRoot: sandbox }), /escapes owned root/);
+    assert.equal(readFileSync(path.join(root, 'sentinel.txt'), 'utf8'), 'root');
+    assert.equal(readFileSync(path.join(root, 'consumer/dist/index.html'), 'utf8'), 'source');
+    assert.equal(readFileSync(path.join(sandbox, 'outside.txt'), 'utf8'), 'outside');
+    assert.equal(existsSync(path.join(root, 'assets')), false);
+  });
+
+  for (const [label, dir, stage, name] of [
+    ['source equality', 'consumer', '.', 'consumer'],
+    ['source ancestor', 'consumer/nested', '.', 'consumer'],
+    ['build equality', 'consumer', 'consumer', 'dist'],
+    ['inside build output', 'consumer', 'consumer/dist/staged', 'fixture'],
+  ]) {
+    test(`rejects ${label} staging overlap, redirect-only=${redirect}`, (t) => {
+      const { root: sandbox, put } = fixture(t);
+      const root = path.join(sandbox, 'owned');
+      put('owned/sentinel.txt', 'root');
+      put(`owned/${dir}/source.txt`, 'source');
+      put(`owned/${dir}/dist/index.html`, 'build');
+      put('outside.txt', 'outside');
+      const destination = path.join(root, stage, name);
+      mkdirSync(destination, { recursive: true });
+      writeFileSync(path.join(destination, 'previous.txt'), 'previous');
+      const selected = { ...site, name, dir, ...(redirect ? { redirectOnly: ['/ https://example.invalid/ 301'] } : {}) };
+      assert.throws(() => stageSite(selected, { root, stageRoot: path.join(root, stage) }), /overlaps (source directory|build output)/);
+      assert.equal(readFileSync(path.join(root, 'sentinel.txt'), 'utf8'), 'root');
+      assert.equal(readFileSync(path.join(root, dir, 'source.txt'), 'utf8'), 'source');
+      assert.equal(readFileSync(path.join(root, dir, 'dist/index.html'), 'utf8'), 'build');
+      assert.equal(readFileSync(path.join(sandbox, 'outside.txt'), 'utf8'), 'outside');
+      assert.equal(readFileSync(path.join(destination, 'previous.txt'), 'utf8'), 'previous');
+      assert.equal(existsSync(path.join(destination, 'assets')), false);
+    });
+  }
+}
 
 test('dry staging works offline without credential files or a wrangler installation', async (t) => {
   const { root, put } = fixture(t);

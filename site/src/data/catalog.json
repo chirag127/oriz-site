@@ -109,7 +109,20 @@
           "path": "/apps/oriz-text/",
           "status": "live",
           "reachable": false
-        }
+        },
+        { "name": "Convert", "path": "/apps/convert/", "status": "planned", "reachable": null },
+        { "name": "Color studio", "path": "/apps/color/", "status": "planned", "reachable": null },
+        { "name": "Diagram editor", "path": "/apps/diagram/", "status": "planned", "reachable": null },
+        { "name": "QR studio", "path": "/apps/qr/", "status": "planned", "reachable": null },
+        { "name": "Image toolkit", "path": "/apps/images/", "status": "planned", "reachable": null },
+        { "name": "Invoice builder", "path": "/apps/invoice/", "status": "planned", "reachable": null },
+        { "name": "Resume builder", "path": "/apps/resume/", "status": "planned", "reachable": null },
+        { "name": "Hash toolkit", "path": "/apps/hash/", "status": "planned", "reachable": null },
+        { "name": "Markdown studio", "path": "/apps/markdown/", "status": "planned", "reachable": null },
+        { "name": "Developer multitool", "path": "/apps/dev/", "status": "planned", "reachable": null },
+        { "name": "JSON studio", "path": "/apps/json/", "status": "planned", "reachable": null },
+        { "name": "Creative games", "path": "/apps/games/", "status": "planned", "reachable": null },
+        { "name": "Quiz and flashcards", "path": "/apps/flashcards/", "status": "planned", "reachable": null }
       ],
       "liveCount": 1
     },
