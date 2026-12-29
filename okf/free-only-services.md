@@ -69,18 +69,12 @@ The root explicitly disables the shared frame's default beacon with `analytics={
 
 ## Firebase first; Cloudflare by deliberate choice
 
-The owner selected Cloudflare Free for this Oriz website. That explicit local choice does not reverse the wider Firebase-first policy below. Firebase accounts remain optional, Spark only and without linked billing; selecting Cloudflare hosting does not activate Firebase authentication or any optional service.[^owner-20261229]
+The owner selected Cloudflare Free for this Oriz website. That explicit local choice does not reverse the wider Firebase-first policy below. Firebase accounts remain optional, Spark only and without linked billing; selecting Cloudflare hosting does not activate Firebase authentication or any optional service, deploy, change DNS or approve spending.[^owner-20261229][^website-20261229]
 
 - Prefer classic Firebase Hosting on the no-cost Spark plan for ORIZ static output. This is not Firebase App Hosting and does not require a rewrite of Astro/React pages.[^owner-20261228][^firebase-plans]
 - Cloudflare Free is the alternate when Firebase's limits prevent the workload from fitting. Approaching or reaching a quota must produce a warning and an explicit decision, not an automatic provider switch, DNS change, deployment or paid upgrade.[^owner-20261228]
 - Firebase Hosting quotas are shared at project level, not independently assigned to each site or preview channel. Retained releases consume Hosting storage. On Spark, exhausted Hosting storage blocks new deployments; exhausted transfer can disable serving after the documented grace period rather than create paid overage.[^firebase-hosting]
 - Static Hosting does not run a Hono server. Keep Hono APIs separate and opt-in, on an explicitly approved free runtime such as Cloudflare Workers Free when its limits fit. Do not enable Blaze-only server products to make the Firebase frontend work. Keep one primary datastore; quota exhaustion is not permission to send writes to another provider.[^owner-20261228][^firebase-plans][^cloudflare-pricing]
-
-## Website-specific choice and permissions
-
-For this Oriz website, the owner selected Cloudflare Free. The Firebase-first family preference above remains applicable elsewhere unless the owning site records its own explicit choice. Optional accounts remain on Firebase Spark without billing linkage; this decision does not enable a provider, deploy, change DNS or approve spending.[^website-20261229]
-
-The root disables automatic beacon rendering. Analytics and recording are independent opt-in purposes on explicitly eligible public routes; signing in does not grant either. Advertising additionally needs provider eligibility, configuration and affirmative revision-matching advertising consent. Sensitive, private and children's routes remain ineligible. Personal-me retains its stronger no-ads and separate-domain exception. Local consent fixtures and package tests do not establish live provider approval or compliance.[^website-20261229][^personal-exclusion]
 
 ## Hard no-charge boundary
 
