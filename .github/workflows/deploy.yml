@@ -75,6 +75,8 @@ jobs:
       # Verified package archives are vendored in the approved site commit.
       - run: pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile
         working-directory: site
+      # Download into a clean directory so only the approved artifact is deployed.
+      - run: rm -rf site/dist
       - uses: actions/download-artifact@v5
         with:
           artifact-ids: ${{ inputs.artifact_id }}
