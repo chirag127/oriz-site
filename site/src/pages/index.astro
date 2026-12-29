@@ -7,7 +7,7 @@ import SectionHeading from '@chirag127/oriz-astro/SectionHeading.astro';
 import { shellClasses } from '@chirag127/oriz-core';
 import type { LandingHeroProps, LinkCardItem, LinkCardTone, TaskItem } from '@chirag127/oriz-astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { BookOpen, PlayCircle, Gamepad2, GraduationCap, Wrench, AppWindow, Search, ShoppingBag, Users, IndianRupee, HeartPulse, Briefcase, Landmark, HandHeart, Plane, House, Code, UserRound, ShieldCheck, WifiOff, BadgeCheck, Lock } from 'lucide-react';
+import { BookOpen, PlayCircle, Gamepad2, GraduationCap, Wrench, AppWindow, Search, ShoppingBag, Users, IndianRupee, HeartPulse, Briefcase, Landmark, HandHeart, Plane, House, Code, UserRound, ShieldCheck, WifiOff, BadgeCheck, Lock, FileText, Image, Calculator, Type } from 'lucide-react';
 import { AS_OF, CATEGORIES, blurbOf, liveItems, titleOf } from '../lib/catalog';
 import { HUBS, SITE, hubHref, postHref } from '../lib/site';
 import { FEATURED_POSTS, HUB_STATS } from '../lib/posts';
@@ -31,7 +31,18 @@ const liveCats: LinkCardItem[] = CATEGORIES.filter((c) => c.count > 0).map((c) =
 const soonCats: LinkCardItem[] = CATEGORIES.filter((c) => c.count === 0).map((c) => ({
   title: c.name, href: c.href, description: c.blurb, icon: iconOf(c.id), badge: 'Coming soon', tone: toneOf(c.id),
 }));
-const popular: LinkCardItem[] = liveItems('tools').slice(0, 8).map((t) => ({
+const tools = liveItems('tools');
+const taskChoices = [
+  { path: '/tools/files/', title: 'Work with files', icon: FileText },
+  { path: '/tools/images/', title: 'Edit images', icon: Image },
+  { path: '/tools/calc/', title: 'Calculate everyday numbers', icon: Calculator },
+  { path: '/tools/text/', title: 'Work with text', icon: Type },
+] as const;
+const quickTasks: readonly TaskItem[] = taskChoices.flatMap(({ path, title, icon }) => {
+  const item = tools.find((candidate) => candidate.path === path);
+  return item ? [{ title, href: item.path, description: blurbOf(item, 'Tools'), icon, tone: toneOf('tools') }] : [];
+});
+const moreTools: LinkCardItem[] = tools.filter((tool) => !taskChoices.some((task) => task.path === tool.path)).slice(0, 8).map((t) => ({
   title: titleOf(t.name), href: t.path, description: blurbOf(t, 'Tools'), arrow: true,
 }));
 const paths: LinkCardItem[] = HUBS.map((h) => ({ h, count: HUB_STATS[h.slug]?.count ?? 0 }))
@@ -40,30 +51,20 @@ const paths: LinkCardItem[] = HUBS.map((h) => ({ h, count: HUB_STATS[h.slug]?.co
   .map(({ h, count }) => ({ title: h.name, href: hubHref(h.slug), description: h.summary, badge: `${n(count)} ${count === 1 ? 'guide' : 'guides'}`, arrow: true }));
 const notes: LinkCardItem[] = [...FEATURED_POSTS].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 6)
   .map((p) => ({ title: p.title, href: postHref(p.hub, p.slug), description: `Updated ${p.updated}`, badge: p.hub }));
-const quickTasks: readonly TaskItem[] = [
-  { category: 'apps', title: 'Browse apps', description: 'Discover apps for work and everyday life.', icon: AppWindow, tone: toneOf('apps') },
-  { category: 'money', title: 'Make sense of your money', description: 'Compare options, calculate and plan.', icon: IndianRupee, tone: toneOf('money') },
-  { category: 'read', title: 'Follow your curiosity', description: 'Read practical ideas across many subjects.', icon: BookOpen, tone: toneOf('read') },
-  { category: 'travel', title: 'Plan your next trip', description: 'Find travel guides and planning checklists.', icon: Plane, tone: toneOf('travel') },
-].flatMap(({ category, ...task }) => {
-  const item = CATEGORIES.find((candidate) => candidate.id === category && candidate.count > 0);
-  return item ? [{ ...task, href: item.href }] : [];
-});
 const hero: LandingHeroProps = {
   variant: 'directory',
   titleId: 'home-title',
-  title: 'Many interests.',
-  titleAccent: 'One place to start.',
-  eyebrow: 'Apps, ideas and everyday life',
-  description: 'Apps to try, ideas to explore and practical help for everyday life—from money and technology to home and travel.',
+  title: 'Get something done.',
+  eyebrow: 'Tools, apps and guides',
+  description: 'Find practical tools for everyday tasks, then explore apps and guides across Oriz.',
   actions: [
-    { label: 'Explore Oriz', href: '#cats' },
-    { label: 'Find a tool', href: '/tools/', variant: 'secondary' },
+    { label: 'Find a tool', href: '/tools/' },
+    { label: 'Explore interests', href: '#cats', variant: 'secondary' },
   ],
   tasks: {
-    label: 'Where will you start?',
+    label: 'Start with a task',
     items: quickTasks,
-    link: { label: 'Browse every category', href: '#cats' },
+    link: { label: 'Browse all tools', href: '/tools/' },
   },
 };
 const trust = [
@@ -73,18 +74,18 @@ const trust = [
   { icon: WifiOff, text: 'Save pages for offline reading' },
 ];
 ---
-<SiteLayout title={`${SITE.name}: apps, ideas and everyday life`} description="Explore Oriz: apps, practical tools and reading across money, technology, travel, home and more." showSidebar={false}>
-  <LandingHero {...hero} />
+<SiteLayout title={`${SITE.name}: tools, apps and guides`} description="Find practical tools for everyday tasks and explore apps and guides across Oriz." showSidebar={false}>
+  <div class="oriz-home-hero"><LandingHero {...hero} /></div>
+
+  {moreTools.length > 0 && <section aria-labelledby="popular" class:list={[landing.section, landing.mutedSection]}>
+    <SectionHeading id="popular" title="More tools" link={{ label: 'See all tools', href: '/tools/', arrow: 'right' }} />
+    <div class={landing.list}><CardGrid items={moreTools} cols={4} label="More tool sections" /></div>
+  </section>}
 
   <section aria-labelledby="cats" class:list={[landing.section, 'oriz-home-categories']}>
     <SectionHeading id="cats" title="Explore your interests" description="Choose a subject. Find your next useful thing." />
     <CardGrid items={liveCats} cols={4} label="Live categories" />
     {soonCats.length > 0 && <details class={landing.disclosure}><summary>More on the way · {soonCats.length} categories</summary><div class="mt-4"><CardGrid items={soonCats} cols={4} label="Coming soon categories" /></div></details>}
-  </section>
-
-  <section aria-labelledby="popular" class:list={[landing.section, landing.mutedSection]}>
-    <SectionHeading id="popular" title="Get something done" link={{ label: 'See all tools', href: '/tools/', arrow: 'right' }} />
-    <div class={landing.list}><CardGrid items={popular} cols={4} label="Everyday tools" /></div>
   </section>
 
   <section aria-labelledby="paths" class={landing.section}>
@@ -104,5 +105,5 @@ const trust = [
       {trust.map((t) => <li class="flex min-w-0 items-center gap-3"><t.icon className="size-5 shrink-0 text-primary" aria-hidden="true" /><span class="min-w-0 text-sm font-medium leading-relaxed">{t.text}</span></li>)}
     </ul>
   </section>
-  <div class="mt-12"><ShareButtons title="Oriz: apps, ideas and everyday life" /></div>
+  <div class="mt-12"><ShareButtons title="Oriz: tools, apps and guides" /></div>
 </SiteLayout>

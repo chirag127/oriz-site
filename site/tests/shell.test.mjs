@@ -74,6 +74,35 @@ test('home: categories and every link grid use the kit LinkCard', () => {
   assert.match(main, /oriz-landing-hero-directory/, 'homepage opts into the shared directory presentation');
 });
 
+test('home: available tasks and tools come before interests', () => {
+  const main = between(read(PAGES.home), '<main', '</main>');
+  const hero = between(main, '<section class="oriz-landing-hero', '</section>');
+  assert.match(hero, /<a href="\/tools\/" class="oriz-landing-action oriz-landing-action-primary"/, 'primary action opens tools');
+  assert.match(hero, /<a href="#cats" class="oriz-landing-action oriz-landing-action-secondary"/, 'interests remain reachable');
+
+  const catalog = JSON.parse(readFileSync(resolve(import.meta.dirname, '../src/data/catalog.json'), 'utf8'));
+  const liveTools = (catalog.entries.find((entry) => entry.category === 'tools')?.items ?? [])
+    .filter((item) => item.status === 'live' && item.reachable !== false);
+  const taskPaths = ['/tools/files/', '/tools/images/', '/tools/calc/', '/tools/text/'];
+  const tasks = between(hero, '<nav class="oriz-task-panel"', '</nav>');
+  for (const path of taskPaths) {
+    assert.equal(tasks.includes(`href="${path}"`), liveTools.some((item) => item.path === path), `${path} follows catalog availability`);
+  }
+  if (taskPaths.some((path) => liveTools.some((item) => item.path === path))) {
+    assert.match(tasks, /<a href="\/tools\/" class="oriz-task-panel-footer"/, 'task panel reaches all tools');
+  } else {
+    assert.equal(tasks, '', 'no empty task panel when selected tools are unavailable');
+  }
+  const moreTools = liveTools.some((item) => !taskPaths.includes(item.path));
+  if (moreTools) {
+    assert.ok(main.indexOf('id="popular"') > main.indexOf('id="home-title"'), 'tool sections follow the hero');
+    assert.ok(main.indexOf('id="cats"') > main.indexOf('id="popular"'), 'interests follow tool sections');
+  } else {
+    assert.equal(main.indexOf('id="popular"'), -1, 'no empty tool section');
+    assert.ok(main.indexOf('id="cats"') > main.indexOf('id="home-title"'), 'interests follow the hero when there are no more tools');
+  }
+});
+
 test('legal index: kit link cards with descriptions', () => {
   const main = between(read(PAGES.legal), '<main', '</main>');
   assert.match(main, /<a href="\/legal\/privacy\/" class="group\/card/);

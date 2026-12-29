@@ -5,10 +5,31 @@
 
 @source "../../node_modules/@chirag127/oriz-auth/dist";
 
-/* The directory heading and its explanation form one left-aligned group. */
-.oriz-landing-hero-directory + .oriz-home-categories {
-  margin-top: clamp(1.25rem, 2vw, 1.75rem);
+/* Keep category color on icons and borders, not reading surfaces. */
+.oriz-home-hero .oriz-landing-hero-directory .oriz-task-panel-row,
+.oriz-home-categories .oriz-card-tone {
+  border-color: color-mix(in srgb, var(--oriz-tone-border) 45%, var(--border));
+  background: var(--card);
 }
+.oriz-home-hero .oriz-landing-hero-directory .oriz-task-panel-row:is(:hover, :focus-visible),
+.oriz-home-categories .oriz-card-tone:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--oriz-tone-border) 65%, var(--border));
+  background: var(--muted);
+}
+.oriz-home-hero .oriz-task-panel-arrow {
+  color: var(--muted-foreground);
+}
+@media (forced-colors: active) {
+  .oriz-home-hero .oriz-landing-hero-directory .oriz-task-panel-row,
+  .oriz-home-hero .oriz-landing-hero-directory .oriz-task-panel-row:is(:hover, :focus-visible),
+  .oriz-home-categories .oriz-card-tone,
+  .oriz-home-categories .oriz-card-tone:is(:hover, :focus-visible) {
+    border-color: CanvasText;
+  }
+  .oriz-home-hero .oriz-task-panel-arrow { color: CanvasText; }
+}
+
+/* The directory heading and its explanation form one left-aligned group. */
 .oriz-home-categories .oriz-section-heading {
   display: block;
   margin-bottom: 1rem;
