@@ -13,7 +13,7 @@ Run from this repository unless a directory is shown. Use Node 24 and pnpm 12.28
 | Shell checks | `pnpm --dir site test:shell` |
 | Preview home | `pnpm --dir site preview` (port 4340) |
 
-Build the linked shell package in `subs/oriz-misc/subs/oriz-kit` first. Full prerequisites and opt-in checks are in [commands](./okf/commands.md). Do not invent root package scripts: the package is in `site/`.
+The home site vendors extracted Oriz package tarballs in `site/vendor/`; it does not require a serving-Kit build. Full prerequisites and opt-in checks are in [commands](./okf/commands.md). Do not invent root package scripts: the package is in `site/`.
 
 ## Ownership and layout
 
@@ -21,7 +21,7 @@ Build the linked shell package in `subs/oriz-misc/subs/oriz-kit` first. Full pre
 - `.gitmodules` records 23 direct `subs/oriz-*` checkouts. They include category umbrellas, supporting repositories, and migration-era duplicates; they are not 23 categories.
 - This umbrella owns family rules, catalog assembly, shared-package integration, deployment routing, and links to child bundles. Each child owns its code, commands, architecture, and review lessons in its own `okf/`.
 - Read [./okf/index.md](./okf/index.md), [PRD.md](./PRD.md), and workspace rules in [C:/ws/AGENTS.md](../../../../AGENTS.md). Current manifests outrank retired `oriz-in` and `oriz-root` layout descriptions.
-- `scripts/build-catalog.mjs` reads child `oriz.json` files into `site/src/data/catalog.json`. `scripts/sites.mjs` defines staged site routes. Shared shell/design packages come from `subs/oriz-misc/subs/oriz-kit/packages/`.
+- `scripts/build-catalog.mjs` reads child `oriz.json` files into `site/src/data/catalog.json`. `scripts/sites.mjs` defines staged site routes. The root uses vendored extracted packages; legacy consumers still use `subs/oriz-misc/subs/oriz-kit/packages/` until their own verified cutover.
 
 ## Working rules
 

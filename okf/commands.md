@@ -3,7 +3,7 @@ type: Reference
 title: ORIZ umbrella commands
 description: Commands and prerequisites for the Astro home site, catalog, and scoped child operations.
 tags: [oriz, commands, astro, catalog]
-generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-29T08:49:34Z" }
 sources:
   - id: package
     resource: https://github.com/chirag127/oriz-site/blob/main/site/package.json
@@ -25,10 +25,9 @@ Run repository-level commands from `oriz-site/`. The Node package is in `site/`,
 
 ## First build prerequisites
 
-1. Initialize `subs/oriz-misc`, then its `subs/oriz-kit` child. The home site links the kit's shell and design packages.
-2. In `subs/oriz-misc/subs/oriz-kit`, run `pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."`, then `pnpm --filter "@chirag127/oriz-shell" build`.
-3. Run `pnpm --dir site install --frozen-lockfile`.
-4. Guide feed inputs normally come from `subs/oriz-read/subs/oriz-read-guides/site`. CI instead checks out `chirag127/oriz-read-guides` into `.oriz-guides` and sets `ORIZ_GUIDES_DIR` to `.oriz-guides/site`.[^ci]
+1. The root consumes the tarballs recorded in `site/package.json` from `site/vendor/`. `site/pnpm-workspace.yaml` maps their transitive Oriz dependencies to those same local artifacts; do not substitute serving-Kit links or registry aliases.
+2. Run `pnpm --dir site install --frozen-lockfile`. An offline install additionally requires the non-Oriz dependencies in the local package store. No serving-Kit initialization or build is required by the root CI.
+3. Guide feed inputs normally come from `subs/oriz-read/subs/oriz-read-guides/site`. CI instead checks out `chirag127/oriz-read-guides` into `.oriz-guides` and sets `ORIZ_GUIDES_DIR` to `.oriz-guides/site`.[^package][^ci]
 
 ## Home and catalog
 
@@ -48,8 +47,9 @@ The build's `prebuild` runs `clean-prerender.mjs`, catalog validation, and `node
 ## Child builds and deployment
 
 - `node scripts/build-subs.mjs <worker-name>` builds only the selected eligible `scripts/sites.mjs` entry. Without names it rebuilds the full configured fleet; do not use that as a routine scoped check.
-- `node scripts/deploy.mjs --dry <worker-name>` stages selected existing build output without publishing. The script reads credentials from local environment configuration; do not print them. Do not omit `--dry` unless deployment is explicitly authorized.
-- Normal root production deployment is `.github/workflows/deploy.yml`, after successful non-PR `ci` on `main`; it uploads the `site/dist` artifact with `wrangler.prod.jsonc`. It does not rebuild or deploy all children.[^scripts][^deploy]
+- `node scripts/deploy.mjs --dry <worker-name>` stages selected existing build output offline without reading deployment credentials. Do not omit `--dry` unless deployment is explicitly authorized.
+- `oriz-independent-apps` stages thirteen independent implementations at exact `/apps/<slug>/` mounts. `oriz-legacy-app-hosts` stages fixed-origin redirects for their thirteen former subdomains. Neither staging operation changes DNS or establishes live host ownership.
+- Root production deployment is manual-only in `.github/workflows/deploy.yml`. It requires explicit approval and a successful main CI run with bound SHA/artifact checks, then uploads `site/dist` using `wrangler.prod.jsonc`. Push CI alone does not deploy the root or its children.[^scripts][^deploy]
 
 Commit and push a child first, then update each parent pointer. See [architecture](architecture.md) for ownership and [decisions](decisions.md) for migration history.
 

@@ -3,7 +3,7 @@ type: Architecture
 title: ORIZ umbrella architecture
 description: Current repository ownership, Astro catalog build, path routing, and migration history for the ORIZ family.
 tags: [oriz, architecture, umbrella, routing, submodules]
-generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-29T08:49:34Z" }
 sources:
   - id: modules
     resource: https://github.com/chirag127/oriz-site/blob/main/.gitmodules
@@ -37,20 +37,20 @@ sources:
 
 The 23 direct entries are `oriz-apps`, `oriz-kit`, `oriz-read`, `oriz-watch`, `oriz-play`, `oriz-learn`, `oriz-tools`, `oriz-find`, `oriz-shop`, `oriz-social`, `oriz-money`, `oriz-health`, `oriz-work`, `oriz-civic`, `oriz-causes`, `oriz-travel`, `oriz-tech`, `oriz-personal`, `oriz-home-living`, `oriz-status`, `oriz-screen-watch`, `oriz-misc`, and `oriz-books`. The last folder maps to remote `chirag127/oriz-books-app`.[^modules]
 
-This is not a category count. The PRD has 18 categories. Supporting checkouts and migration duplicates remain: kit and status are present directly and under `oriz-misc`. `oriz-misc` is a container, not a site. Current home dependencies resolve to its nested kit. The old screen-watch checkout remains for migration/redirect history, while the active dashboard is under `oriz-apps`.[^modules][^prd][^package]
+This is not a category count. The PRD has 18 categories. Supporting checkouts and migration duplicates remain: kit and status are present directly and under `oriz-misc`. `oriz-misc` is a container, not a site. The root now consumes vendored extracted packages; the nested serving Kit remains for unmigrated consumers. The old screen-watch checkout remains for migration/redirect history, while the active dashboard is under `oriz-apps`.[^modules][^prd][^package]
 
 ## Build and shared packages
 
-- The home package uses Astro 7.5.1 with React 19.3.1 islands, Tailwind v4, shadcn/ui, and Lucide. It links `@chirag127/oriz-design` and `@chirag127/oriz-shell` from `subs/oriz-misc/subs/oriz-kit/packages/`.
+- The home package uses Astro 7.5.1 with React 19.3.1 islands, Tailwind v4, shadcn/ui, and Lucide. Its local tarball dependencies separate theme, core models, browser behavior, UI primitives, Astro renderers and explicit Oriz branding. Search is a transitive renderer dependency. Optional auth, consent and analytics remain independent packages.[^package]
 - `scripts/build-catalog.mjs` reads child `oriz.json` files, handles the `oriz-misc` container, merges duplicate paths, excludes placeholder items, and calculates counts. It writes `site/src/data/catalog.json`; page builds consume that catalog. `--remote` reads GitHub manifests and `--probe` checks URLs and sitemaps.
 - `scripts/sites.mjs` is the deployment mapping. `scripts/build-subs.mjs` selects named sites and builds them with the appropriate prefix. `scripts/deploy.mjs` stages static outputs and redirects under `.stage/w/`.
-- The root build outputs `site/dist/`. Root CI checks out the linked kit and a separate guides checkout; it does not recursively build every child. See [commands](commands.md).[^package][^build]
+- The root build outputs `site/dist/`. Root CI installs the vendored package closure and checks out the separate guides feed; it does not build serving Kit or recursively build every child. See [commands](commands.md).[^package][^build]
 
 ## URLs and deployment boundaries
 
 The root Worker `oriz-in` serves the home site and root pages, with Astro base `/` and trailing slashes. Category hubs use paths such as `/tools/`, `/money/`, `/learn/`, and `/apps/`. Tool groups use `/tools/<group>/<tool>/`; guide hubs retain `/blog/<hub>/`. The guides build also owns `/guides/`, `/blog/`, and other legacy routes explicitly recorded in `scripts/sites.mjs`.[^prd][^build]
 
-The docs build comes from the nested kit at `/docs/`. The old `screen-watch.oriz.in` entry is redirect-only to `/apps/screen-watch/`. Books is a portable server-enabled exception managed by its own repository. The personal Me site deploys from its own Hono repository at `chirag127.com`, not from this static-assets deploy table. Do not infer one Worker per leaf or a live account count from local checkouts.[^build]
+The docs build comes from the nested kit at `/docs/`. Thirteen independent apps retain their native implementations at dedicated `/apps/<slug>/` paths in one composite assets Worker; they do not alias the modern Tools collection. A separate legacy-host Worker preserves former subdomain paths and queries through exact-host redirects. These are local configuration contracts, not deployed routing evidence. The old `screen-watch.oriz.in` entry remains redirect-only to `/apps/screen-watch/`. Books is a portable server-enabled exception managed by its own repository. The personal Me site deploys from its own Hono repository at `chirag127.com`, not from this static-assets deploy table. Do not infer one Worker per leaf or a live account count from local checkouts.[^build]
 
 `sites.mjs` still includes migration-era names such as `oriz-money-tools`, while the checked-out child is `oriz-money-calculators`. Treat these as configuration discrepancies to inspect before selecting a build, not as evidence that the rename has not happened.[^modules][^build]
 

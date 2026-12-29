@@ -1,7 +1,7 @@
-import { applyTheme, readTheme, type ThemeChoice } from '@chirag127/oriz-shell/client';
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
-import { Label } from '@chirag127/oriz-shell/ui/label';
+import { applyTheme, readTheme, type ThemeChoice } from '@chirag127/oriz-browser';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Label } from '@chirag127/oriz-ui/label';
 import { useEffect, useRef, useState } from 'react';
 import {
   applyTextSize,

@@ -2,8 +2,9 @@
 // Root pages use the kit PageFrame; the homepage opts out of the duplicate desktop sidebar.
 import '../styles/global.css';
 import PrivacyControls from '../components/PrivacyControls.astro';
-import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
-import type { FooterProps, HeaderProps, NavItem, SidebarProps, TocItem } from '@chirag127/oriz-shell';
+import PageFrame from '@chirag127/oriz-astro/PageFrame.astro';
+import type { FooterProps, HeaderProps, NavItem, SidebarProps, TocItem } from '@chirag127/oriz-core';
+import { orizFooter, orizSite } from '@chirag127/oriz-brand';
 import { SITE, HUBS, hubHref } from '../lib/site';
 import { TEXT_SIZES } from '../lib/prefs';
 import { CATEGORIES, blurbOf, liveItems, titleOf } from '../lib/catalog';
@@ -74,7 +75,9 @@ const header: HeaderProps = {
   ],
 };
 
-const footer: FooterProps = {
+const footer: FooterProps & { copyright: string } = {
+  ...orizFooter,
+  copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `,
   name: SITE.name,
   blurb: SITE.tagline,
   sectionTitle: 'Explore',
@@ -86,6 +89,7 @@ const footer: FooterProps = {
 ---
 
 <PageFrame
+  {...orizSite}
   title={title}
   description={description}
   siteName={SITE.name}

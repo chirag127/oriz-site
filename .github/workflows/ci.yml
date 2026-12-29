@@ -28,12 +28,10 @@ jobs:
       # site/src/lib/posts.ts reads data/blog-feed.json from this checkout of the guides site.
       ORIZ_GUIDES_DIR: ${{ github.workspace }}/.oriz-guides/site
     steps:
-      # Only the kit submodule is needed (site/ links its packages). The other subs are separate builds.
+      # The site vendors verified package tarballs; other subs are separate builds.
       - uses: actions/checkout@v7
         with:
           submodules: false
-      - name: Check out the kit submodule
-        run: git submodule update --init --depth 1 subs/oriz-misc && git -C subs/oriz-misc submodule update --init --depth 1 subs/oriz-kit
       - uses: actions/checkout@v7
         with:
           repository: chirag127/oriz-read-guides
@@ -46,14 +44,7 @@ jobs:
         with:
           node-version: '24'
           cache: pnpm
-          cache-dependency-path: |
-            subs/oriz-misc/subs/oriz-kit/pnpm-lock.yaml
-            site/pnpm-lock.yaml
-      # Include the Kit root build tools and both canonical linked packages.
-      - run: pnpm install --frozen-lockfile --filter oriz-kit --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."
-        working-directory: subs/oriz-misc/subs/oriz-kit
-      - run: pnpm --filter "@chirag127/oriz-design" --filter "@chirag127/oriz-shell" build
-        working-directory: subs/oriz-misc/subs/oriz-kit
+          cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
         working-directory: site
       - name: Refresh the catalog from the child repos

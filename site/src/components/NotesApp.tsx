@@ -1,9 +1,9 @@
-import { applyTheme, readTheme } from '@chirag127/oriz-shell/client';
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { Label } from '@chirag127/oriz-shell/ui/label';
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { applyTheme, readTheme } from '@chirag127/oriz-browser';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent } from '@chirag127/oriz-ui/card';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useEffect, useRef, useState } from 'react';
 import { signOut, syncAvailable, syncNow } from '../lib/drive-sync';
 import { applyTextSize, createNotesEditor, downloadFile, type Note, type NotesEditor, NOTES_KEY, readTextSize } from '../lib/prefs';
