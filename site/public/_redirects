@@ -103,10 +103,15 @@
 /tools/converters/* /tools/dev/convert/ 301
 /tools/design/palette-ai/* /tools/design/brand-kit/ 301
 /apps/documents/* /tools/files/:splat 301
-/apps/images/qr/* /tools/images/qr/ 301
-/apps/images/alt-text/* /tools/ai/alt-text/ 301
-/apps/images/ai-generate/* /tools/ai/image-generate/ 301
-/apps/images/compress/* /tools/images/compress/ 301
+# Exact legacy image pages only; leave the independent Images mount and its assets alone.
+/apps/images/qr /tools/images/qr/ 301
+/apps/images/qr/ /tools/images/qr/ 301
+/apps/images/alt-text /tools/ai/alt-text/ 301
+/apps/images/alt-text/ /tools/ai/alt-text/ 301
+/apps/images/ai-generate /tools/ai/image-generate/ 301
+/apps/images/ai-generate/ /tools/ai/image-generate/ 301
+/apps/images/compress /tools/images/compress/ 301
+/apps/images/compress/ /tools/images/compress/ 301
 /apps/text/text-to-speech/ /tools/media/tts/ 301
 /apps/text/* /tools/text/:splat 301
 /apps/dev-tools/* /tools/dev/:splat 301

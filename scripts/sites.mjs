@@ -1,6 +1,20 @@
 // Deploy table: static-assets Workers plus explicit legacy-host redirects. Folder = repo name under subs/.
-const cat = (repo, prefix, extra = {}) => ({ name: `oriz-site-${prefix}`, dir: `subs/${repo}/site`, prefix, ...extra });
 const tool = (x, extra = {}) => ({ name: `oriz-site-tools-${x}`, dir: `subs/oriz-tools/subs/oriz-tools-${x}/site`, prefix: `tools/${x}`, ...extra });
+// Existing home-built articles packaged into their owning category Workers.
+export const ROOT_ARTICLE_PATHS = [
+  'watch/judge-a-video-explainer',
+  'find/find-the-official-source',
+  'shop/compare-before-you-buy',
+  'travel/domestic-trip-checklist',
+  'home/monthly-home-safety-check',
+  'tech/secure-your-accounts',
+  'work/one-page-cv-checklist',
+  'causes/check-a-charity-before-you-donate',
+];
+const cat = (repo, prefix, extra = {}) => {
+  const homeArticles = ROOT_ARTICLE_PATHS.filter((article) => article.startsWith(`${prefix}/`));
+  return { name: `oriz-site-${prefix}`, dir: `subs/${repo}/site`, prefix, ...(homeArticles.length ? { homeArticles } : {}), ...extra };
+};
 export const SITES = [
   { name: 'oriz-in', dir: 'site', prefix: '', asIs: true, noRoutes: true },
   cat('oriz-apps', 'apps', { asIs: true }),

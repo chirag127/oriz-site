@@ -13,12 +13,12 @@ const validPrefix = (prefix) => typeof prefix === 'string' && prefix.split('/').
 export function siteSources(site) {
   if (site.sources === undefined) return [site];
   if (!Array.isArray(site.sources) || !site.sources.length) throw new Error('Composite Worker requires sources');
-  if (site.dir !== undefined || site.prefix !== undefined || site.asIs || site.redirectOnly || site.host || site.noRoutes || site.patterns || site.rewrite || site.extraRedirects || site.worker !== undefined || site.hostRedirects !== undefined) throw new Error('Composite Worker routes and transformations must come from its sources');
+  if (site.dir !== undefined || site.prefix !== undefined || site.asIs || site.redirectOnly || site.host || site.noRoutes || site.patterns || site.homeArticles !== undefined || site.rewrite || site.extraRedirects || site.worker !== undefined || site.hostRedirects !== undefined) throw new Error('Composite Worker routes and transformations must come from its sources');
   const prefixes = new Set();
   for (const source of site.sources) {
     if (!source || typeof source.dir !== 'string' || !source.dir) throw new Error('Invalid site directory');
     if (!validPrefix(source.prefix)) throw new Error('Invalid URL prefix');
-    if (source.sources !== undefined || source.asIs || source.redirectOnly || source.host || source.noRoutes || source.patterns || source.worker !== undefined || source.hostRedirects !== undefined) throw new Error('Composite sources must be mounted build outputs');
+    if (source.sources !== undefined || source.asIs || source.redirectOnly || source.host || source.noRoutes || source.patterns || source.homeArticles !== undefined || source.worker !== undefined || source.hostRedirects !== undefined) throw new Error('Composite sources must be mounted build outputs');
     if (prefixes.has(source.prefix)) throw new Error(`Duplicate source prefix: ${source.prefix}`);
     prefixes.add(source.prefix);
   }
@@ -84,7 +84,7 @@ function filesIn(directory, relative = '') {
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 function legacyHostPlan(site, root, sd) {
-  if (!site.noBuild || site.sources !== undefined || site.dir !== undefined || site.prefix !== undefined || site.asIs || site.redirectOnly || site.host || site.noRoutes || site.patterns || site.rewrite || site.extraRedirects) throw new Error('Legacy-host Worker must be a standalone noBuild entry');
+  if (!site.noBuild || site.sources !== undefined || site.dir !== undefined || site.prefix !== undefined || site.asIs || site.redirectOnly || site.host || site.noRoutes || site.patterns || site.homeArticles !== undefined || site.rewrite || site.extraRedirects) throw new Error('Legacy-host Worker must be a standalone noBuild entry');
   if (!site.hostRedirects || typeof site.hostRedirects !== 'object' || Array.isArray(site.hostRedirects) || !Object.keys(site.hostRedirects).length) throw new Error('Legacy-host Worker requires an exact host map');
   for (const [host, prefix] of Object.entries(site.hostRedirects)) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.oriz\.in$/.test(host) || typeof prefix !== 'string' || !/^apps\/[a-zA-Z0-9_-]+$/.test(prefix)) throw new Error('Invalid legacy host or app prefix');
@@ -111,6 +111,7 @@ export function stageSite(site, { root, stageRoot = path.join(root, '.stage', 'w
   const composite = site.sources !== undefined;
   const legacyHosts = site.worker !== undefined || site.hostRedirects !== undefined;
   const sources = legacyHosts ? [] : siteSources(site);
+  if (site.homeArticles !== undefined && (composite || legacyHosts || site.asIs || site.redirectOnly || site.host || site.noRoutes || site.patterns || !validPrefix(site.prefix) || site.prefix.includes('/') || !Array.isArray(site.homeArticles) || !site.homeArticles.length || site.homeArticles.some((article) => !validPrefix(article) || article.split('/').length !== 2 || !article.startsWith(`${site.prefix}/`)) || new Set(site.homeArticles).size !== site.homeArticles.length)) throw new Error('Invalid home article configuration');
   for (const source of sources) {
     const prefix = source.prefix || '';
     if (typeof prefix !== 'string' || (prefix && !validPrefix(prefix))) throw new Error('Invalid URL prefix');
@@ -166,6 +167,20 @@ export function stageSite(site, { root, stageRoot = path.join(root, '.stage', 'w
         const previous = mapped.get('_redirects');
         previous.text = `${readFileSync(previous.from, 'utf8').trimEnd()}\n${text}`;
       } else rules._redirects = (rules._redirects ? `${rules._redirects.trimEnd()}\n` : '') + text;
+    }
+  }
+  if (site.homeArticles) {
+    const homeSource = path.join(root, 'site');
+    if (inside(sd, homeSource) || inside(homeSource, sd)) throw new Error(`Staging destination overlaps source directory: ${sd}`);
+    const homeOutput = path.join(homeSource, 'dist');
+    if (inside(sd, homeOutput) || inside(homeOutput, sd)) throw new Error(`Staging destination overlaps build output: ${sd}`);
+    if (!safeDirectory(root, homeOutput)) throw new Error('Missing home build output');
+    for (const article of site.homeArticles) {
+      const directory = path.join(homeOutput, article);
+      if (!safeDirectory(root, directory)) throw new Error(`Missing home article: ${article}`);
+      const files = filesIn(directory);
+      if (!files.includes('index.html')) throw new Error(`Missing home article: ${article}`);
+      for (const file of files) add(`${article}/${file}`, { from: path.join(directory, file) });
     }
   }
   if (site.redirectOnly) {

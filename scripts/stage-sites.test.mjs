@@ -6,7 +6,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { stageSite, selectSites, scopeRules } from './stage-sites.mjs';
 import { deployMain } from './deploy.mjs';
-import { SITES } from './sites.mjs';
+import { SITES, ROOT_ARTICLE_PATHS } from './sites.mjs';
+import { checkCatalog } from './build-catalog.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(path.join(os.tmpdir(), 'oriz-stage-'));
@@ -20,6 +21,137 @@ const composite = { name: 'fixture', sources: [
   { dir: 'first', prefix: 'apps/first' },
   { dir: 'second', prefix: 'apps/second' },
 ] };
+
+test('home articles package into category routes without taking over hubs or siblings', (t) => {
+  const { root, put } = fixture(t);
+  const home = SITES.find((entry) => entry.name === 'oriz-in');
+  const articles = [
+    'watch/judge-a-video-explainer', 'find/find-the-official-source',
+    'shop/compare-before-you-buy', 'travel/domestic-trip-checklist',
+    'home/monthly-home-safety-check', 'tech/secure-your-accounts',
+    'work/one-page-cv-checklist', 'causes/check-a-charity-before-you-donate',
+  ];
+  assert.deepEqual(ROOT_ARTICLE_PATHS, articles);
+  put(`${home.dir}/dist/index.html`, 'home');
+  put(`${home.dir}/dist/_astro/shared.css`, 'root stylesheet');
+  for (const article of articles) {
+    put(`${home.dir}/dist/${article}/index.html`, article);
+    put(`${home.dir}/dist/${article}/asset.txt`, `${article} asset`);
+  }
+  put(`${home.dir}/dist/personal/back-up-your-phone-and-documents/index.html`, 'peer');
+  const staged = stageSite(home, { root });
+  const routes = JSON.parse(readFileSync(path.join(staged, 'wrangler.jsonc'), 'utf8')).routes;
+  assert.deepEqual(routes, [{ pattern: 'oriz.in', custom_domain: true }]);
+  const production = JSON.parse(readFileSync(new URL('../site/wrangler.prod.jsonc', import.meta.url), 'utf8'));
+  assert.deepEqual(production.routes, routes);
+  assert.equal(production.name, home.name);
+  assert.deepEqual(production.assets, { directory: './dist', html_handling: 'auto-trailing-slash', not_found_handling: '404-page' });
+  assert.equal(readFileSync(path.join(staged, 'assets/_astro/shared.css'), 'utf8'), 'root stylesheet');
+  for (const article of articles) {
+    const category = article.split('/')[0];
+    const child = SITES.find((entry) => entry.prefix === category);
+    assert.deepEqual(child.homeArticles, [article]);
+    put(`${child.dir}/dist/index.html`, category);
+    put(`${child.dir}/dist/${article}-extra/index.html`, `${category} sibling`);
+    const childStage = stageSite(child, { root });
+    const config = JSON.parse(readFileSync(path.join(childStage, 'wrangler.jsonc'), 'utf8'));
+    assert.deepEqual(config.routes, [
+      { pattern: `oriz.in/${category}`, zone_name: 'oriz.in' },
+      { pattern: `oriz.in/${category}/*`, zone_name: 'oriz.in' },
+    ]);
+    assert.equal(config.assets.html_handling, 'auto-trailing-slash');
+    assert.equal(readFileSync(path.join(childStage, 'assets', category, 'index.html'), 'utf8'), category);
+    assert.equal(readFileSync(path.join(childStage, 'assets', `${article}-extra`, 'index.html'), 'utf8'), `${category} sibling`);
+    assert.equal(readFileSync(path.join(childStage, 'assets', article, 'asset.txt'), 'utf8'), `${article} asset`);
+    for (const suffix of ['', '/', '?utm=test', '/?utm=test']) {
+      const url = new URL(`https://oriz.in/${article}${suffix}`);
+      const request = `${url.host}${url.pathname}${url.search}`;
+      assert.ok(request.startsWith(config.routes[1].pattern.slice(0, -1)), request);
+      assert.equal(readFileSync(path.join(childStage, 'assets', url.pathname.replace(/^\/+|\/+$/g, ''), 'index.html'), 'utf8'), article);
+    }
+  }
+  for (const category of ['health', 'civic', 'personal']) {
+    assert.equal(SITES.find((entry) => entry.prefix === category).homeArticles, undefined);
+  }
+});
+
+test('home article staging rejects unsafe paths and preserves prior output on missing or colliding files', (t) => {
+  const { root, put } = fixture(t);
+  const child = { name: 'fixture', dir: 'consumer', prefix: 'watch', homeArticles: ['watch/article'] };
+  put('consumer/dist/index.html', 'category');
+  put('.stage/w/fixture/assets/previous.html', 'keep');
+  for (const homeArticles of [[], ['watch'], ['watch/*'], ['/watch/article'], ['watch/article/'], ['watch/../article'], ['other/article'], ['watch/article', 'watch/article']]) {
+    assert.throws(() => stageSite({ ...child, homeArticles }, { root }), /Invalid home article configuration/);
+  }
+  for (const change of [{ asIs: true }, { noRoutes: true }, { patterns: ['watch'] }, { host: 'watch.oriz.in' }, { redirectOnly: ['/ / 301'] }]) {
+    assert.throws(() => stageSite({ ...child, ...change }, { root }), /Invalid home article configuration/);
+  }
+  assert.throws(() => stageSite(child, { root }), /Missing home build output/);
+  put('site/dist/watch/article/other.txt', 'not an article');
+  assert.throws(() => stageSite(child, { root }), /Missing home article/);
+  put('site/dist/watch/article/index.html', 'home article');
+  put('consumer/dist/watch/article/index.html', 'category article');
+  assert.throws(() => stageSite(child, { root }), /Asset collision/);
+  assert.equal(readFileSync(path.join(root, 'consumer/dist/watch/article/index.html'), 'utf8'), 'category article');
+  assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+});
+
+test('home article staging preserves supplemental source descendants', (t) => {
+  const { root, put } = fixture(t);
+  const child = { name: 'src', dir: 'consumer', prefix: 'watch', homeArticles: ['watch/article'] };
+  put('consumer/dist/index.html', 'category');
+  put('site/dist/watch/article/index.html', 'article');
+  put('site/src/maintained.ts', 'maintained source');
+  assert.throws(() => stageSite(child, { root, stageRoot: path.join(root, 'site') }), /overlaps source directory/);
+  assert.equal(readFileSync(path.join(root, 'site/src/maintained.ts'), 'utf8'), 'maintained source');
+  assert.equal(readFileSync(path.join(root, 'site/dist/watch/article/index.html'), 'utf8'), 'article');
+  assert.deepEqual(readdirSync(path.join(root, 'site/src')), ['maintained.ts']);
+  assert.equal(existsSync(path.join(root, 'site/src/wrangler.jsonc')), false);
+});
+
+test('home article staging rejects linked source trees without replacing prior output', (t) => {
+  for (const linked of ['dist', 'article', 'nested']) {
+    const { root, put } = fixture(t);
+    const { root: outside, put: putOutside } = fixture(t);
+    const child = { name: 'fixture', dir: 'consumer', prefix: 'watch', homeArticles: ['watch/article'] };
+    put('consumer/dist/index.html', 'category');
+    put('.stage/w/fixture/assets/previous.html', 'keep');
+    putOutside('watch/article/index.html', 'outside');
+    putOutside('index.html', 'outside');
+    const link = linked === 'dist' ? 'site/dist' : linked === 'article' ? 'site/dist/watch/article' : 'site/dist/watch/article/nested';
+    if (linked === 'nested') put('site/dist/watch/article/index.html', 'article');
+    mkdirSync(path.dirname(path.join(root, link)), { recursive: true });
+    symlinkSync(outside, path.join(root, link), process.platform === 'win32' ? 'junction' : 'dir');
+    assert.throws(() => stageSite(child, { root }), /Symlink/);
+    assert.equal(readFileSync(path.join(root, '.stage/w/fixture/assets/previous.html'), 'utf8'), 'keep');
+    assert.equal(readFileSync(path.join(outside, 'index.html'), 'utf8'), 'outside');
+  }
+});
+
+test('home sitemap includes only the owned existing articles', async () => {
+  const { homeSitemap } = await import('../site/src/pages/sitemap-home.xml.ts');
+  const xml = homeSitemap(['./index.astro', './help/index.astro', './[cat]/[slug]/index.astro', './404/index.astro']);
+  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  for (const article of ROOT_ARTICLE_PATHS) assert.equal(locations.filter((url) => url === `https://oriz.in/${article}/`).length, 1);
+  assert.ok(locations.includes('https://oriz.in/help/'));
+  assert.ok(locations.includes('https://oriz.in/'));
+  assert.equal(locations.some((url) => /\/(?:health|civic|personal)\//.test(url)), false);
+  assert.equal(locations.some((url) => url.includes('[') || url.endsWith('/404/')), false);
+});
+
+test('catalog retains manifest-backed Find and Shop items without inventing probes', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../site/src/data/catalog.json', import.meta.url), 'utf8'));
+  checkCatalog(catalog);
+  for (const [category, name, itemPath] of [
+    ['/find/', 'Vet helplines', '/find/vet-helplines/'],
+    ['/shop/', 'Jan Aushadhi', '/shop/janaushadhi/'],
+  ]) {
+    const entry = catalog.entries.find((value) => value.path === category);
+    assert.deepEqual(entry.items.find((value) => value.path === itemPath), { name, path: itemPath, status: 'live', reachable: null });
+    assert.equal(entry.liveCount, entry.items.filter((item) => item.status === 'live' && item.reachable !== false).length);
+  }
+  assert.equal(catalog.items, catalog.entries.reduce((sum, entry) => sum + entry.liveCount, 0));
+});
 
 test('one Worker stages all independent applications and only their exact dedicated routes', (t) => {
   const { root, put } = fixture(t);
@@ -291,7 +423,7 @@ test('duplicate composite mount routes reject before replacing the old stage', (
 test('composite routes cannot override or omit their source mounts', (t) => {
   const { root, put } = fixture(t);
   put('.stage/w/fixture/assets/previous.html', 'keep');
-  for (const change of [{ patterns: ['apps'] }, { prefix: 'apps' }, { host: 'apps.example.invalid' }, { noRoutes: true }]) {
+  for (const change of [{ patterns: ['apps'] }, { prefix: 'apps' }, { host: 'apps.example.invalid' }, { noRoutes: true }, { homeArticles: ['apps/first'] }]) {
     assert.throws(() => stageSite({ ...composite, ...change }, { root }), /Composite Worker routes/);
   }
   for (const sources of [[], null]) {

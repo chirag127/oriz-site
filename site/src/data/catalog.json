@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-14",
   "categories": 20,
-  "items": 19,
+  "items": 22,
   "hubs": [
     "ai",
     "banking",
@@ -110,6 +110,12 @@
           "status": "live",
           "reachable": false
         },
+        {
+          "name": "screen watch",
+          "path": "/apps/screen-watch/",
+          "status": "live",
+          "reachable": null
+        },
         { "name": "Convert", "path": "/apps/convert/", "status": "planned", "reachable": null },
         { "name": "Color studio", "path": "/apps/color/", "status": "planned", "reachable": null },
         { "name": "Diagram editor", "path": "/apps/diagram/", "status": "planned", "reachable": null },
@@ -124,7 +130,7 @@
         { "name": "Creative games", "path": "/apps/games/", "status": "planned", "reachable": null },
         { "name": "Quiz and flashcards", "path": "/apps/flashcards/", "status": "planned", "reachable": null }
       ],
-      "liveCount": 1
+      "liveCount": 2
     },
     {
       "name": "Causes",
@@ -187,8 +193,15 @@
       "status": "live",
       "icon": "folder",
       "reachable": true,
-      "items": [],
-      "liveCount": 0
+      "items": [
+        {
+          "name": "Vet helplines",
+          "path": "/find/vet-helplines/",
+          "status": "live",
+          "reachable": null
+        }
+      ],
+      "liveCount": 1
     },
     {
       "name": "Health",
@@ -339,8 +352,15 @@
       "status": "live",
       "icon": "folder",
       "reachable": true,
-      "items": [],
-      "liveCount": 0
+      "items": [
+        {
+          "name": "Jan Aushadhi",
+          "path": "/shop/janaushadhi/",
+          "status": "live",
+          "reachable": null
+        }
+      ],
+      "liveCount": 1
     },
     {
       "name": "Social",
