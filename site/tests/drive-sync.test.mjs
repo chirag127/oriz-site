@@ -564,6 +564,24 @@ test('settings restoration chooses each newest non-null field and preserves expl
   assert.equal(f.storage.get('oriz-text-size'), 'normal');
 });
 
+test('explicit system theme survives import, upload and restoration on another device', async () => {
+  const source = fixture();
+  await source.api.importPreferences(JSON.stringify({ settings: { theme: 'system' }, notes: [] }));
+  assert.equal(source.storage.get('theme'), 'system');
+  assert.equal(source.calls.length + source.tokens.length, 0);
+  await authorize(source);
+  await source.sync();
+  const snapshot = uploadedDocument(source.calls.at(-1));
+  assert.equal(snapshot.settings.theme, 'system');
+
+  const target = fixture();
+  await authorize(target);
+  target.handler = (url, init) => init.method ? json({ id: 'snapshot' }) : url.includes('alt=media')
+    ? json(snapshot) : json({ files: [{ id: 'remote' }] });
+  await target.sync();
+  assert.equal(target.storage.get('theme'), 'system');
+});
+
 for (const listing of [
   { files: [], nextPageToken: 'more' }, { files: [], incompleteSearch: true },
   { files: Array.from({ length: 32 }, (_, i) => ({ id: `file-${i}` })) },

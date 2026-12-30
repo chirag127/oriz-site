@@ -25,7 +25,7 @@ const THEMES: { id: ThemeChoice; label: string }[] = [
 ];
 
 export default function SettingsPanel() {
-  const [theme, setTheme] = useState<ThemeChoice>('system');
+  const [theme, setTheme] = useState<ThemeChoice>('light');
   const [size, setSize] = useState<TextSizeId>('normal');
   const [sync, setSync] = useState(false);
   const [status, setStatus] = useState('');
@@ -34,10 +34,18 @@ export default function SettingsPanel() {
   const action = useRef(0);
 
   useEffect(() => {
+    const onThemeChange = (event: Event) => {
+      const choice = (event as CustomEvent<ThemeChoice>).detail;
+      if (choice === 'light' || choice === 'dark' || choice === 'system') setTheme(choice);
+    };
+    document.addEventListener('oriz-theme-change', onThemeChange);
     setTheme(readTheme());
     setSize(readTextSize());
     setSync(syncAuthorized());
-    return () => { action.current++; };
+    return () => {
+      action.current++;
+      document.removeEventListener('oriz-theme-change', onThemeChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -169,19 +177,24 @@ export default function SettingsPanel() {
     working.current = true;
     setBusy(true);
     let cleared = false;
+    let clearError = '';
     try { cleared = await clearPreferences(); }
-    catch (error) { setStatus(error instanceof Error ? error.message : 'Could not clear local data.'); }
-    applyTextSize('normal');
-    applyTheme(document.documentElement, 'system', window.matchMedia('(prefers-color-scheme: dark)').matches);
-    setTheme('system');
-    setSize('normal');
+    catch (error) { clearError = error instanceof Error ? error.message : 'Could not clear local data.'; }
+    if (action.current !== current) return;
+    const currentTheme = readTheme();
+    const currentSize = readTextSize();
+    applyTextSize(currentSize);
+    applyTheme(document.documentElement, currentTheme, window.matchMedia('(prefers-color-scheme: dark)').matches);
+    setTheme(currentTheme);
+    setSize(currentSize);
     setSync(false);
-    setStatus(cleared ? 'Local data cleared. Checking Google access revocation...' : 'Sync stopped, but this browser blocked clearing some local data.');
+    const result = cleared ? 'Local data cleared.' : clearError || 'Some local data could not be cleared.';
+    setStatus(`${result} Checking Google access revocation...`);
     const message = await stopped;
     if (action.current !== current) return;
     working.current = false;
     setBusy(false);
-    setStatus(`${cleared ? 'Local data cleared.' : 'Some local data could not be cleared.'} ${message}`);
+    setStatus(`${result} ${message}`);
   };
 
   const choice = (active: boolean) => (active ? 'default' : 'outline');
