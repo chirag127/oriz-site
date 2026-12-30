@@ -220,6 +220,47 @@ test('Apps packaging preserves its mounted child, root redirects and distinct 40
   ]);
 });
 
+for (const [name, prefix] of [
+  ['oriz-site-tools-files', 'tools/files'],
+  ['oriz-site-tools-files-pdf', 'tools/files/pdf'],
+]) {
+  test(`${name} preserves pre-mounted output and both 404s without remounting`, (t) => {
+    const { root, put } = fixture(t);
+    const entry = SITES.find((site) => site.name === name);
+    assert.equal(entry.prefix, prefix);
+    const base = `${entry.dir}/dist-worker`;
+    const headers = `/*\n  X-Content-Type-Options: nosniff\n/${prefix}/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`;
+    const redirects = `/pdf /${prefix}/ 301\n/pdf/* /${prefix}/:splat 301\n`;
+    put(`${entry.dir}/dist/index.html`, 'wrong output');
+    put(`${base}/index.html`, 'root redirect');
+    put(`${base}/404.html`, 'root missing');
+    put(`${base}/${prefix}/index.html`, 'mounted home');
+    put(`${base}/${prefix}/404.html`, 'mounted missing');
+    put(`${base}/${prefix}/_astro/site.css`, 'stylesheet');
+    put(`${base}/${prefix}/_astro/site.js`, 'script');
+    put(`${base}/${prefix}/pdfjs/wasm/pdf.wasm`, 'pdf asset');
+    put(`${base}/_headers`, headers);
+    put(`${base}/_redirects`, redirects);
+    const staged = stageSite(entry, { root });
+    const assets = path.join(staged, 'assets');
+    const read = (file) => readFileSync(path.join(assets, file), 'utf8');
+    assert.equal(read('index.html'), 'root redirect');
+    assert.equal(read('404.html'), 'root missing');
+    assert.equal(read(`${prefix}/index.html`), 'mounted home');
+    assert.equal(read(`${prefix}/404.html`), 'mounted missing');
+    assert.equal(read(`${prefix}/_astro/site.css`), 'stylesheet');
+    assert.equal(read(`${prefix}/_astro/site.js`), 'script');
+    assert.equal(read(`${prefix}/pdfjs/wasm/pdf.wasm`), 'pdf asset');
+    assert.equal(read('_headers'), headers);
+    assert.equal(read('_redirects'), redirects);
+    assert.equal(existsSync(path.join(assets, prefix, prefix)), false);
+    assert.deepEqual(JSON.parse(readFileSync(path.join(staged, 'wrangler.jsonc'), 'utf8')).routes, [
+      { pattern: `oriz.in/${prefix}`, zone_name: 'oriz.in' },
+      { pattern: `oriz.in/${prefix}/*`, zone_name: 'oriz.in' },
+    ]);
+  });
+}
+
 const legacyHostSite = SITES.find((entry) => entry.name === 'oriz-legacy-app-hosts');
 const legacyHostModule = readFileSync(new URL('./legacy-app-hosts.mjs', import.meta.url), 'utf8');
 

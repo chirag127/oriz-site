@@ -40,8 +40,8 @@ export const SITES = [
   cat('oriz-work', 'work'),
   { name: 'oriz-site-docs', dir: 'subs/oriz-misc/subs/oriz-kit/site', prefix: 'docs' },
   { name: 'oriz-site-guides', dir: 'subs/oriz-read/subs/oriz-read-guides/site', prefix: '', asIs: true, patterns: ['blog', 'guides', 'notes', 'cards', 'dev-tools/cron', 'dev-tools/subnet', 'dev-tools/jwt', 'images/exif', 'images/qr', 'design/contrast', 'design/gradient'] },
-  ...['ai', 'audio', 'calc', 'convert', 'design', 'dev', 'files', 'images', 'security', 'text', 'video', 'web'].map((x) => tool(x)),
-  { name: 'oriz-site-tools-files-pdf', dir: 'subs/oriz-tools/subs/oriz-tools-files-pdf/site', prefix: 'tools/files/pdf' },
+  ...['ai', 'audio', 'calc', 'convert', 'design', 'dev', 'files', 'images', 'security', 'text', 'video', 'web'].map((x) => tool(x, x === 'files' ? { asIs: true } : {})),
+  { name: 'oriz-site-tools-files-pdf', dir: 'subs/oriz-tools/subs/oriz-tools-files-pdf/site', prefix: 'tools/files/pdf', asIs: true },
   // Independent implementations share one Worker, with only their dedicated app routes.
   { name: 'oriz-independent-apps', sources: [
     ['subs/oriz-tools/subs/oriz-tools-converters-convert', 'convert'],
