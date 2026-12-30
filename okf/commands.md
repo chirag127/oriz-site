@@ -3,7 +3,7 @@ type: Reference
 title: ORIZ umbrella commands
 description: Commands and prerequisites for the Astro home site, catalog, and scoped child operations.
 tags: [oriz, commands, astro, catalog]
-generated: { by: "omp/sap-aic/gpt-6-astra", at: "2026-12-29T08:49:34Z" }
+generated: { by: "omp/sap-aic/gpt-6.1-terra", at: "2026-12-30T03:23:14Z" }
 sources:
   - id: package
     resource: https://github.com/chirag127/oriz-site/blob/main/site/package.json
@@ -33,14 +33,16 @@ Run repository-level commands from `oriz-site/`. The Node package is in `site/`,
 
 | Job | Command | Behavior |
 | --- | --- | --- |
-| Validate committed catalog | `node scripts/build-catalog.mjs --check` | Prints `catalog ok:` with derived counts and date. |
-| Refresh from local children | `node scripts/build-catalog.mjs` | Writes `site/src/data/catalog.json`. |
+| Validate committed catalog | `node scripts/build-catalog.mjs --check` | Validates the committed snapshot and prints its recorded counts and date; does not inspect child checkouts or refresh reachability. |
+| Refresh from local children | `node scripts/build-catalog.mjs` | Reads the declared contributor manifests and writes `site/src/data/catalog.json`. |
 | Refresh from GitHub | `node scripts/build-catalog.mjs --remote` | Reads child manifests using `.gitmodules`. |
 | Refresh with live probes | `node scripts/build-catalog.mjs --remote --probe` | Checks live item URLs and sitemaps; makes network requests. |
 | Build | `pnpm --dir site build` | Astro emits `site/dist/`; lifecycle scripts validate catalog and run script/shell checks. |
 | Shell checks | `pnpm --dir site test:shell` | Runs `node --test tests/shell.test.mjs` in `site/`. |
 | Preview | `pnpm --dir site preview` | Astro preview on port 4340. |
 | Browser smoke | `URL=<preview-url> pnpm --dir site test` | Requires a running site and installed Playwright browser; checks mobile/desktop, axe, and offline behavior. |
+
+Local refresh requires every direct contributor declared in root `.gitmodules` and every contributor declared by the `oriz-misc` container to be checked out with its `oriz.json`; the container itself must provide its `.gitmodules`. Direct and nested checkouts of the same repository must have matching catalog-relevant manifests. Reconcile differences before refreshing; unrelated directories are not contributors. These are manifest checkout prerequisites, not requirements to build child runtimes. A local refresh without `--probe` does not probe live URLs or retain earlier probe results.[^scripts]
 
 The build's `prebuild` runs `clean-prerender.mjs`, catalog validation, and `node --test ../scripts/*.test.mjs`; `postbuild` runs the shell checks. There is no current root `pnpm typecheck`, `pnpm lint`, or `pnpm check:budget` command.[^package][^scripts]
 

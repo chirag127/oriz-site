@@ -1,5 +1,5 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'; import { join } from 'node:path'; import { tmpdir } from 'node:os';
+import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync, rmSync } from 'node:fs'; import { join } from 'node:path'; import { tmpdir } from 'node:os';
 import { assemble, buildCatalog, buildRemote, checkCatalog, probe, repoNames } from './build-catalog.mjs';
 
 const entry = (over = {}) => ({ name: 'A', path: '/a/', category: 'a', description: 'x', status: 'live', icon: 'i', items: [], ...over });
@@ -49,6 +49,131 @@ test('local build reads the children of a container repo (oriz-misc)', () => {
     const c = buildCatalog(d, '2026-01-01');
     assert.deepEqual(c.entries.map((e) => e.path), ['/docs/', '/status/']);
   } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+const modules = (...rows) => rows.map(([path, url]) => `[submodule "${path}"]\n path = ${path}\n url = https://github.com/chirag127/${url}.git\n`).join('');
+
+test('declared local contributors must all be initialized, without requiring arbitrary directories', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cat-'));
+  try {
+    const subs = join(root, 'subs');
+    const topology = join(root, '.gitmodules');
+    mkdirSync(join(subs, 'a'), { recursive: true });
+    mkdirSync(join(subs, 'unrelated'));
+    writeFileSync(topology, modules(['subs/a', 'a'], ['subs/b', 'b']));
+    writeFileSync(join(subs, 'a/oriz.json'), JSON.stringify(entry()));
+    assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /Missing declared contributor manifests:[\s\S]*subs[\\/]b[\\/]oriz\.json[\s\S]*Initialize/);
+    mkdirSync(join(subs, 'b'));
+    writeFileSync(join(subs, 'b/oriz.json'), JSON.stringify(entry({ path: '/b/' })));
+    assert.deepEqual(buildCatalog(subs, '2026-01-01', topology).entries.map((e) => e.path), ['/a/', '/b/']);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('declared container requires its topology and every nested contributor', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cat-'));
+  try {
+    const subs = join(root, 'subs');
+    const topology = join(root, '.gitmodules');
+    const container = join(subs, 'oriz-misc');
+    mkdirSync(container, { recursive: true });
+    writeFileSync(topology, modules(['subs/oriz-misc', 'oriz-misc']));
+    assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /oriz-misc[\\/]\.gitmodules: missing submodule declaration/);
+    writeFileSync(join(container, '.gitmodules'), modules(['subs/oriz-kit', 'oriz-kit'], ['subs/oriz-status', 'oriz-status']));
+    mkdirSync(join(container, 'subs/oriz-kit'), { recursive: true });
+    writeFileSync(join(container, 'subs/oriz-kit/oriz.json'), JSON.stringify(entry({ path: '/docs/' })));
+    assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /oriz-status[\\/]oriz\.json/);
+    mkdirSync(join(container, 'subs/oriz-status'));
+    writeFileSync(join(container, 'subs/oriz-status/oriz.json'), JSON.stringify(entry({ path: '/status/' })));
+    assert.deepEqual(buildCatalog(subs, '2026-01-01', topology).entries.map((e) => e.path), ['/docs/', '/status/']);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('duplicate repository checkouts must agree rather than restore removed items', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cat-'));
+  try {
+    const subs = join(root, 'subs');
+    const topology = join(root, '.gitmodules');
+    const direct = join(subs, 'oriz-kit/oriz.json');
+    const container = join(subs, 'oriz-misc');
+    const nested = join(container, 'subs/oriz-kit/oriz.json');
+    mkdirSync(join(subs, 'oriz-kit'), { recursive: true });
+    mkdirSync(join(container, 'subs/oriz-kit'), { recursive: true });
+    writeFileSync(topology, modules(['subs/oriz-kit', 'oriz-kit'], ['subs/oriz-misc', 'oriz-misc']));
+    writeFileSync(join(container, '.gitmodules'), modules(['subs/oriz-kit', 'oriz-kit']));
+    const docs = entry({ path: '/docs/', items: [{ name: 'api', path: '/docs/api/', status: 'live' }] });
+    writeFileSync(direct, JSON.stringify(docs));
+    writeFileSync(nested, JSON.stringify(docs));
+    assert.deepEqual(buildCatalog(subs, '2026-01-01', topology).entries[0].items.map((i) => i.path), ['/docs/api/']);
+    writeFileSync(nested, JSON.stringify({ ...docs, items: [...docs.items, { name: 'retired', path: '/docs/retired/', status: 'live' }] }));
+    assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /Conflicting manifests[\s\S]*oriz-kit[\\/]oriz\.json[\s\S]*oriz-misc[\\/]subs[\\/]oriz-kit[\\/]oriz\.json[\s\S]*reconcile/);
+    writeFileSync(nested, JSON.stringify({ ...docs, items: [{ ...docs.items[0], status: 'hold' }] }));
+    assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /Conflicting manifests/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('declared paths reject absolute, drive, UNC and parent traversal without reading them', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cat-'));
+  try {
+    const subs = join(root, 'subs');
+    const topology = join(root, '.gitmodules');
+    for (const path of ['/outside', 'C:/outside', 'C:outside', 'subs/D:/outside', 'subs/D:outside', 'subs\\D:\\outside', '\\\\server\\share', '../outside', 'subs/../../outside', 'subs\\..\\outside']) {
+      writeFileSync(topology, modules([path, 'outside']));
+      assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /unsafe submodule path/, path);
+    }
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('declared contributor and container junctions cannot escape their checkout', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cat-'));
+  const outside = mkdtempSync(join(tmpdir(), 'cat-outside-'));
+  try {
+    const subs = join(root, 'subs');
+    const topology = join(root, '.gitmodules');
+    mkdirSync(subs);
+    writeFileSync(join(outside, 'oriz.json'), JSON.stringify(entry()));
+    writeFileSync(join(outside, '.gitmodules'), modules(['subs/child', 'child']));
+    for (const name of ['child', 'oriz-misc']) {
+      const link = join(subs, name);
+      symlinkSync(outside, link, process.platform === 'win32' ? 'junction' : 'dir');
+      writeFileSync(topology, modules([`subs/${name}`, name]));
+      assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /linked path.*not allowed/);
+      rmSync(link, { recursive: true, force: true });
+    }
+    const container = join(subs, 'oriz-misc');
+    mkdirSync(container);
+    symlinkSync(root, join(container, 'cycle'), process.platform === 'win32' ? 'junction' : 'dir');
+    writeFileSync(join(container, '.gitmodules'), modules(['cycle/oriz-misc', 'oriz-misc']));
+    writeFileSync(topology, modules(['subs/oriz-misc', 'oriz-misc']));
+    assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /linked path.*not allowed/);
+  } finally { rmSync(root, { recursive: true, force: true }); rmSync(outside, { recursive: true, force: true }); }
+});
+
+test('duplicate canonical container declarations are rejected', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cat-'));
+  try {
+    const subs = join(root, 'subs');
+    const topology = join(root, '.gitmodules');
+    const container = join(subs, 'oriz-misc');
+    mkdirSync(join(container, 'subs/child'), { recursive: true });
+    writeFileSync(join(container, '.gitmodules'), modules(['subs/child', 'child']));
+    writeFileSync(join(container, 'subs/child/oriz.json'), JSON.stringify(entry()));
+    writeFileSync(topology, modules(['subs/oriz-misc', 'oriz-misc'], ['subs/./oriz-misc', 'oriz-misc']));
+    assert.throws(() => buildCatalog(subs, '2026-01-01', topology), /repeated container checkout/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('distinct repositories can contribute to one category', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cat-'));
+  try {
+    const subs = join(root, 'subs');
+    const topology = join(root, '.gitmodules');
+    mkdirSync(join(subs, 'apps'), { recursive: true });
+    mkdirSync(join(subs, 'legacy'));
+    writeFileSync(topology, modules(['subs/apps', 'apps'], ['subs/legacy', 'legacy']));
+    writeFileSync(join(subs, 'apps/oriz.json'), JSON.stringify(entry({ items: [{ name: 'app', path: '/a/app/', status: 'live' }] })));
+    writeFileSync(join(subs, 'legacy/oriz.json'), JSON.stringify(entry({ description: 'legacy', items: [] })));
+    assert.equal(buildCatalog(subs, '2026-01-01', topology).entries[0].items[0].path, '/a/app/');
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
 test('remote build reads a container repo .gitmodules instead of its oriz.json', async () => {

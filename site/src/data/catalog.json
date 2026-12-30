@@ -171,12 +171,6 @@
       "reachable": true,
       "items": [
         {
-          "name": "packages ai",
-          "path": "/docs/packages-ai/",
-          "status": "live",
-          "reachable": false
-        },
-        {
           "name": "api",
           "path": "/docs/api/",
           "status": "live",
